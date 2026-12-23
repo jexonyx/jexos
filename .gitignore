@@ -5,3 +5,9 @@ dist/
 .dev.vars*
 .env*
 .DS_Store
+
+worker-configuration.d.ts
+
+!.dev.vars.example
+!.env.example
+.cloudflare/
