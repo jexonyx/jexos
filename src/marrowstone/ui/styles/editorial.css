@@ -1,0 +1,824 @@
+/* ==========================================================================
+   MARROWSTONE — Editorial, Math, Code & Proof Primitives (v2.0)
+   ReadingSlab, MarginNote, CantileveredSlab, CodeSlab, EquationSlab,
+   AxiomCallout, DispatchEntry.
+   Zero hardcoded colors, 0px radius, 0px-blur cantilever exception only.
+   ========================================================================== */
+
+/* --- 1. READING SLAB & MARGIN RAIL LAYOUT --- */
+.ms-reading-slab {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: 32px;
+  align-items: start;
+  width: 100%;
+}
+
+.ms-reading-main {
+  grid-column: 1 / span 8;
+  min-width: 0;
+}
+
+.ms-reading-rail {
+  grid-column: 9 / span 4;
+  min-width: 0;
+  border-left: 1px solid var(--border-datum);
+  padding-left: 24px;
+}
+
+.ms-reading-wide {
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+
+.ms-reading-slab > .ms-margin-note {
+  grid-column: 9 / span 4;
+  min-width: 0;
+  align-self: start;
+}
+
+.ms-reading-slab > .ms-code-slab,
+.ms-reading-slab > .ms-equation-slab,
+.ms-reading-slab > .ms-axiom {
+  grid-column: 1 / span 8;
+  min-width: 0;
+}
+
+@media (max-width: 959px) {
+  .ms-reading-slab {
+    grid-template-columns: minmax(0, 1fr);
+    column-gap: 0;
+  }
+
+  .ms-reading-main,
+  .ms-reading-rail,
+  .ms-reading-wide,
+  .ms-reading-slab > .ms-margin-note,
+  .ms-reading-slab > .ms-code-slab,
+  .ms-reading-slab > .ms-equation-slab,
+  .ms-reading-slab > .ms-axiom {
+    grid-column: 1 / -1;
+  }
+
+  .ms-reading-rail {
+    border-left: none;
+    border-top: 1px solid var(--border-datum);
+    padding-left: 0;
+    padding-top: 20px;
+    margin-top: 20px;
+  }
+}
+
+/* --- 2. CANTILEVERED MARGIN SLAB (Approved 0px-Blur Elevation Exception) --- */
+.ms-cite-trigger {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 2px;
+  padding: 0 4px;
+  margin: 0 2px;
+  border: 1px solid transparent;
+  border-bottom: 1px solid var(--accent-signal);
+  border-radius: var(--radius-structure);
+  background-color: var(--accent-signal-fill);
+  color: var(--accent-signal);
+  font-family: var(--font-mono);
+  font-size: 0.78em;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  line-height: 1.35;
+  vertical-align: baseline;
+  cursor: pointer;
+  transition: background-color var(--motion-snap), color var(--motion-snap), border-color var(--motion-snap);
+}
+
+.ms-cite-trigger:hover {
+  border-color: var(--accent-signal);
+}
+
+.ms-cite-trigger[aria-expanded="true"] {
+  background-color: var(--accent-signal);
+  color: var(--ink-on-accent);
+  border-color: var(--accent-signal);
+}
+
+.ms-cite-trigger[data-tone="organic"] {
+  border-bottom-color: var(--accent-organic);
+  background-color: var(--accent-organic-fill);
+  color: var(--accent-organic);
+}
+
+.ms-cite-trigger[data-tone="organic"]:hover {
+  border-color: var(--accent-organic);
+}
+
+.ms-cite-trigger[data-tone="organic"][aria-expanded="true"] {
+  background-color: var(--accent-organic);
+  color: var(--ink-on-accent);
+  border-color: var(--accent-organic);
+}
+
+.ms-cantilever-anchor {
+  position: relative;
+  min-width: 0;
+}
+
+.ms-cantilever-slab {
+  position: relative;
+  z-index: 30;
+  background-color: var(--surface-elevated);
+  border: 1px solid var(--border-strong);
+  border-top: var(--cantilever-beam-weight) solid var(--accent-signal);
+  border-radius: var(--radius-structure);
+  color: var(--ink-primary);
+  box-shadow: none;
+  animation: ms-cantilever-extend var(--motion-snap) forwards;
+}
+
+.ms-cantilever-slab[data-tone="organic"] {
+  border-top-color: var(--accent-organic);
+}
+
+/* Desktop projection: slab cantilevers over the datum seam with 0px-blur raking shadow */
+.ms-cantilever-slab[data-mode="cantilevered"] {
+  position: sticky;
+  top: 76px;
+  margin-left: -48px;
+  width: calc(100% + 48px);
+  box-shadow: 10px 10px 0px 0px var(--shadow-cantilever);
+}
+
+/* Flat Inline mode: flush 2D architectural insertion with zero shadow */
+.ms-cantilever-slab[data-mode="inline"] {
+  position: relative;
+  top: auto;
+  margin: 20px 0;
+  margin-left: 0;
+  width: 100%;
+  box-shadow: none;
+  border-color: var(--border-datum);
+  border-top: var(--cantilever-beam-weight) solid var(--accent-signal);
+  background-color: var(--surface-slab);
+}
+
+.ms-cantilever-slab[data-mode="inline"][data-tone="organic"] {
+  border-top-color: var(--accent-organic);
+}
+
+@keyframes ms-cantilever-extend {
+  from {
+    opacity: 0;
+    transform: translate3d(10px, -4px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.ms-cantilever-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--border-datum);
+  background-color: var(--surface-slab);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.ms-cantilever-id {
+  color: var(--accent-signal);
+  font-weight: 600;
+}
+
+.ms-cantilever-slab[data-tone="organic"] .ms-cantilever-id {
+  color: var(--accent-organic);
+}
+
+.ms-cantilever-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ms-cantilever-close {
+  padding: 3px 8px;
+  border: 1px solid var(--border-datum);
+  border-radius: var(--radius-structure);
+  background-color: var(--surface-canvas);
+  color: var(--ink-primary);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: background-color var(--motion-snap), color var(--motion-snap), border-color var(--motion-snap);
+}
+
+.ms-cantilever-close:hover {
+  background-color: var(--accent-signal);
+  border-color: var(--accent-signal);
+  color: var(--ink-on-accent);
+}
+
+.ms-cantilever-slab[data-tone="organic"] .ms-cantilever-close:hover {
+  background-color: var(--accent-organic);
+  border-color: var(--accent-organic);
+  color: var(--ink-on-accent);
+}
+
+.ms-cantilever-body {
+  padding: 18px 20px;
+}
+
+.ms-cantilever-title {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  margin: 0 0 10px 0;
+  color: var(--ink-primary);
+}
+
+.ms-cantilever-prose {
+  font-family: var(--font-sans);
+  font-size: 0.94rem;
+  line-height: 1.6;
+  color: var(--ink-primary);
+  margin: 0 0 14px 0;
+}
+
+.ms-cantilever-prose:last-child {
+  margin-bottom: 0;
+}
+
+.ms-cantilever-code {
+  margin: 12px 0 0 0;
+  padding: 12px 14px;
+  border: 1px solid var(--border-datum);
+  border-radius: var(--radius-structure);
+  background-color: var(--surface-canvas);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.55;
+  overflow-x: auto;
+  color: var(--ink-primary);
+}
+
+.ms-cantilever-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 16px;
+  padding: 10px 16px;
+  border-top: 1px solid var(--border-datum);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.ms-cantilever-idle {
+  padding: 16px;
+  border: 1px dashed var(--border-datum);
+  border-radius: var(--radius-structure);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1.6;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+/* Automatic degradation below 960px: collapses to Flat Inline with zero shadow */
+@media (max-width: 959px) {
+  .ms-cantilever-slab[data-mode="cantilevered"] {
+    position: relative;
+    top: auto;
+    margin: 16px 0 0 0;
+    margin-left: 0;
+    width: 100%;
+    box-shadow: none;
+    border-color: var(--border-datum);
+    background-color: var(--surface-slab);
+  }
+}
+
+/* --- 3. MARGIN NOTE (Desktop Right-Rail Sidenote / Mobile Expandable Drawer) --- */
+.ms-margin-note {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--ink-muted);
+  padding: 14px 16px;
+  margin: 0 0 16px 0;
+  border-left: 2px solid var(--border-datum);
+  border-radius: var(--radius-structure);
+  background-color: transparent;
+  min-width: 0;
+}
+
+.ms-margin-note-toggle {
+  display: none;
+}
+
+.ms-margin-note-id {
+  display: block;
+  color: var(--accent-signal);
+  font-weight: 600;
+  margin-bottom: 6px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.ms-margin-note-body {
+  overflow-wrap: anywhere;
+}
+
+.ms-margin-note-body p {
+  margin: 0 0 0.75em 0;
+}
+
+.ms-margin-note-body p:last-child {
+  margin-bottom: 0;
+}
+
+@media (max-width: 959px) {
+  .ms-margin-note {
+    padding: 0;
+    margin: 14px 0;
+    border-left: none;
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .ms-margin-note-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 10px;
+    border: 1px solid var(--border-datum);
+    border-radius: var(--radius-structure);
+    background-color: var(--surface-slab);
+    color: var(--accent-signal);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    line-height: 1.25;
+    cursor: pointer;
+    transition: background-color var(--motion-snap), color var(--motion-snap), border-color var(--motion-snap);
+  }
+
+  .ms-margin-note-toggle:hover {
+    border-color: var(--accent-signal);
+  }
+
+  .ms-margin-note-toggle[aria-expanded="true"] {
+    background-color: var(--accent-signal);
+    border-color: var(--accent-signal);
+    color: var(--ink-on-accent);
+  }
+
+  .ms-margin-note-toggle-indicator {
+    font-weight: 600;
+  }
+
+  .ms-margin-note[data-open="false"] .ms-margin-note-content {
+    display: none;
+  }
+
+  .ms-margin-note[data-open="true"] .ms-margin-note-content {
+    display: block;
+    margin-top: 8px;
+    padding: 12px 14px;
+    border: 1px solid var(--border-datum);
+    border-left: 2px solid var(--accent-signal);
+    border-radius: var(--radius-structure);
+    background-color: var(--surface-slab);
+    color: var(--ink-primary);
+  }
+
+  .ms-margin-note-id {
+    display: none;
+  }
+}
+
+/* --- 4. AXIOM CALLOUT (0px Radius, 3px Left-Bordered Invariant Block) --- */
+.ms-axiom {
+  padding: 18px 22px;
+  margin: 28px 0;
+  background-color: var(--surface-slab);
+  border: 1px solid var(--border-datum);
+  border-left: 3px solid var(--accent-organic);
+  border-radius: var(--radius-structure);
+}
+
+.ms-axiom[data-tone="signal"] {
+  border-left-color: var(--accent-signal);
+}
+
+.ms-axiom-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--accent-organic);
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.ms-axiom[data-tone="signal"] .ms-axiom-label {
+  color: var(--accent-signal);
+}
+
+.ms-axiom-body {
+  font-family: var(--font-sans);
+  font-size: 0.98rem;
+  line-height: 1.62;
+  color: var(--ink-primary);
+}
+
+.ms-axiom-body p {
+  margin: 0 0 0.85em 0;
+}
+
+.ms-axiom-body p:last-child {
+  margin-bottom: 0;
+}
+
+/* --- 5. CODE SLAB (Flush-Left 8-Column Code / Trace Block) --- */
+.ms-code-slab {
+  margin: 28px 0;
+  border: 1px solid var(--border-datum);
+  border-radius: var(--radius-structure);
+  background-color: var(--surface-slab);
+  max-width: 100%;
+  min-width: 0;
+}
+
+.ms-code-slab-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  min-width: 0;
+}
+
+.ms-code-slab-lang {
+  color: var(--ink-primary);
+  font-weight: 600;
+}
+
+.ms-code-slab-sep {
+  color: var(--border-datum);
+}
+
+.ms-code-slab-path {
+  color: var(--ink-muted);
+  overflow-wrap: anywhere;
+}
+
+.ms-code-slab-lines {
+  color: var(--ink-muted);
+}
+
+.ms-code-slab-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.ms-slab-action-btn {
+  padding: 4px 9px;
+  font-size: 10.5px;
+  letter-spacing: 0.07em;
+}
+
+.ms-code-slab-pre {
+  margin: 0;
+  padding: 18px 20px;
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--ink-primary);
+  background-color: transparent;
+}
+
+.ms-code-slab-numbered {
+  padding: 16px 0;
+}
+
+.ms-code-slab-numbered code {
+  display: grid;
+  min-width: 100%;
+}
+
+.ms-code-line {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  padding: 0 20px 0 0;
+}
+
+.ms-code-line-num {
+  user-select: none;
+  text-align: right;
+  padding-right: 14px;
+  color: var(--ink-muted);
+  border-right: 1px solid var(--border-datum);
+  margin-right: 14px;
+}
+
+.ms-code-line-text {
+  white-space: pre;
+}
+
+.ms-code-slab-highlighted {
+  overflow-x: auto;
+}
+
+.ms-code-slab-highlighted pre {
+  margin: 0;
+  padding: 18px 20px;
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 13.5px;
+  line-height: 1.6;
+  background-color: transparent !important;
+  color: var(--ink-primary);
+}
+
+.ms-code-slab-caption {
+  padding: 10px 16px;
+  border-top: 1px solid var(--border-datum);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--ink-muted);
+}
+
+/* --- 6. EQUATION SLAB (KaTeX Display Math + Raw TeX Source Drawer) --- */
+.ms-equation-slab {
+  margin: 28px 0;
+  border: 1px solid var(--border-datum);
+  border-radius: var(--radius-structure);
+  background-color: var(--surface-slab);
+  max-width: 100%;
+  min-width: 0;
+}
+
+.ms-equation-slab-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  min-width: 0;
+}
+
+.ms-equation-label {
+  color: var(--ink-primary);
+  font-weight: 600;
+}
+
+.ms-equation-num {
+  color: var(--accent-organic);
+  font-weight: 600;
+}
+
+.ms-equation-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.ms-equation-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  padding: 24px 20px;
+  color: var(--ink-primary);
+}
+
+.ms-equation-body[data-numbered="false"] {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.ms-equation-math {
+  overflow-x: auto;
+  text-align: center;
+  font-size: 1.15rem;
+  min-width: 0;
+}
+
+.ms-equation-math .katex-display {
+  margin: 0;
+}
+
+.ms-equation-tag {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+
+.ms-equation-error {
+  padding: 12px 16px;
+  border-left: 3px solid var(--accent-signal);
+  background-color: var(--accent-signal-fill);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--accent-signal);
+}
+
+.ms-equation-source {
+  border-top: 1px solid var(--border-datum);
+  background-color: var(--surface-canvas);
+}
+
+.ms-equation-source-label {
+  padding: 6px 16px;
+  border-bottom: 1px solid var(--border-datum);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.ms-equation-source-pre {
+  margin: 0;
+  padding: 14px 16px;
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--ink-primary);
+}
+
+.ms-equation-caption {
+  padding: 12px 16px;
+  border-top: 1px solid var(--border-datum);
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--ink-muted);
+}
+
+/* --- 7. DISPATCH ENTRY (Short-Form Log Stream) --- */
+.ms-dispatch-list {
+  border-top: 1px solid var(--border-datum);
+}
+
+.ms-dispatch {
+  padding: 20px 0;
+  border-bottom: 1px solid var(--border-datum);
+  border-radius: var(--radius-structure);
+}
+
+.ms-dispatch-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin-bottom: 10px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.ms-dispatch-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.ms-dispatch-id {
+  color: var(--accent-signal);
+  font-weight: 600;
+}
+
+.ms-dispatch-date {
+  color: var(--ink-muted);
+}
+
+.ms-dispatch-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.ms-dispatch-tag {
+  padding: 2px 6px;
+  border: 1px solid var(--border-datum);
+  border-radius: var(--radius-structure);
+  background-color: var(--surface-slab);
+  color: var(--ink-muted);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.ms-dispatch-title {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.22;
+  letter-spacing: -0.015em;
+  margin: 0 0 8px 0;
+  color: var(--ink-primary);
+}
+
+.ms-dispatch-link {
+  color: var(--ink-primary);
+  text-decoration: none;
+  border-bottom: 1px solid var(--border-datum);
+  transition: color var(--motion-snap), border-color var(--motion-snap), background-color var(--motion-snap);
+}
+
+.ms-dispatch-link:hover {
+  color: var(--accent-signal);
+  border-bottom-color: var(--accent-signal);
+  background-color: var(--accent-signal-fill);
+}
+
+.ms-dispatch-body {
+  font-family: var(--font-sans);
+  font-size: 0.96rem;
+  line-height: 1.62;
+  max-width: var(--measure-prose);
+  color: var(--ink-primary);
+}
+
+.ms-dispatch-body p {
+  margin: 0 0 0.75em 0;
+}
+
+.ms-dispatch-body p:last-child {
+  margin-bottom: 0;
+}
+
+/* --- 8. PRINT HYGIENE (MS-AUD-012) --- */
+@media print {
+  .ms-cantilever-actions,
+  .ms-code-slab-actions,
+  .ms-equation-actions,
+  .ms-margin-note-toggle {
+    display: none !important;
+  }
+
+  .ms-cantilever-slab,
+  .ms-cantilever-slab[data-mode="cantilevered"] {
+    position: static !important;
+    margin: 12px 0 !important;
+    width: 100% !important;
+    box-shadow: none !important;
+    break-inside: avoid;
+  }
+
+  .ms-margin-note {
+    padding: 10px 14px !important;
+    border-left: 2px solid var(--border-datum) !important;
+    break-inside: avoid;
+  }
+
+  .ms-margin-note-content,
+  .ms-margin-note[data-open="false"] .ms-margin-note-content {
+    display: block !important;
+    margin-top: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    background-color: transparent !important;
+  }
+
+  .ms-margin-note-id {
+    display: block !important;
+  }
+
+  .ms-axiom,
+  .ms-code-slab,
+  .ms-equation-slab,
+  .ms-dispatch {
+    break-inside: avoid;
+  }
+}

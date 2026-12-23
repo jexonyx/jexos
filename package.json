@@ -1,0 +1,30 @@
+{
+  "name": "jexos",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "ASTRO_TELEMETRY_DISABLED=1 astro dev",
+    "build": "ASTRO_TELEMETRY_DISABLED=1 astro build",
+    "preview": "ASTRO_TELEMETRY_DISABLED=1 astro preview",
+    "deploy": "pnpm build && wrangler deploy",
+    "typecheck": "ASTRO_TELEMETRY_DISABLED=1 astro sync && tsc --noEmit"
+  },
+  "dependencies": {
+    "@astrojs/mdx": "^4.3.14",
+    "@astrojs/react": "^4.4.2",
+    "@astrojs/rss": "^4.0.20",
+    "astro": "^5.18.2",
+    "katex": "^0.16.47",
+    "react": "~19.2.9",
+    "react-dom": "~19.2.9",
+    "rehype-katex": "^7.0.1",
+    "remark-math": "^6.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "~19.2.18",
+    "@types/react-dom": "~19.2.7",
+    "typescript": "^5.9.3",
+    "wrangler": "^4.176.2"
+  }
+}

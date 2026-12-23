@@ -1,0 +1,126 @@
+---
+import { getCollection, render } from 'astro:content';
+import { SpecimenStrip, type CommandHeading } from '../../marrowstone/ui/index.js';
+import MonolithLayout from '../../layouts/MonolithLayout.astro';
+
+export async function getStaticPaths() {
+  const entries = (await getCollection('monographs')).sort(
+    (a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime()
+  );
+
+  return entries.map((entry, index) => {
+    const slug = entry.id.replace(/\.mdx?$/, '');
+    const newer = index > 0 ? entries[index - 1] : null;
+    const older = index < entries.length - 1 ? entries[index + 1] : null;
+    return {
+      params: { slug },
+      props: { entry, newer, older },
+    };
+  });
+}
+
+const { entry, newer, older } = Astro.props;
+const { Content, headings } = await render(entry);
+const slug = entry.id.replace(/\.mdx?$/, '');
+const isoDate = entry.data.pubDate.toISOString().slice(0, 10);
+
+const commandHeadings: CommandHeading[] = headings.map((heading) => ({
+  id: heading.slug,
+  label: heading.text,
+  level: heading.depth,
+}));
+---
+
+<MonolithLayout
+  title={`${entry.data.idCode} — ${entry.data.title}`}
+  description={entry.data.subtitle}
+  defaultSurface="daylight"
+  currentPath={`/monographs/${slug}`}
+  headings={commandHeadings}
+>
+  <div class="ms-grid">
+    <div class="ms-span-12">
+      <SpecimenStrip
+        items={[
+          { label: 'SPECIMEN', value: entry.data.idCode, tone: 'signal' },
+          { label: 'DATE', value: isoDate },
+          {
+            label: 'STATUS',
+            value: entry.data.status,
+            tone: entry.data.status === 'PUBLISHED' ? 'organic' : 'signal',
+          },
+          { label: 'READ', value: entry.data.readTime },
+          { label: 'DOMAIN', value: entry.data.domain },
+        ]}
+      />
+    </div>
+
+    <header class="ms-span-8 ms-cell">
+      <div class="ms-section-kicker">
+        <a href="/">← ARCHIVE</a> // {entry.data.idCode} // {entry.data.domain}
+      </div>
+      <h1 class="ms-h1">{entry.data.title}</h1>
+      <p class="ms-lead">{entry.data.subtitle}</p>
+      <ul class="ms-tag-list" aria-label="Monograph tags">
+        {entry.data.tags.map((tag) => (
+          <li class="ms-tag-chip">{tag}</li>
+        ))}
+      </ul>
+    </header>
+
+    <aside class="ms-span-4 ms-cell ms-cell-right" aria-label="Monograph contents">
+      <div class="ms-section-kicker" data-tone="signal">DOCUMENT INDEX</div>
+      {headings.length > 0 ? (
+        <ol class="ms-monograph-toc">
+          {headings.map((heading) => (
+            <li>
+              <a href={`#${heading.slug}`}>{heading.text}</a>
+            </li>
+          ))}
+        </ol>
+      ) : (
+        <p class="ms-archive-subtitle">Single-section architectural monograph.</p>
+      )}
+    </aside>
+
+    <article class="ms-span-12 ms-cell">
+      <div class="ms-monograph-body">
+        <Content />
+      </div>
+    </article>
+
+    <nav class="ms-span-12 ms-monograph-nav" aria-label="Adjacent monographs">
+      <div class="ms-monograph-nav-cell">
+        <span class="ms-monograph-nav-label">← ARCHIVE / NEWER SPECIMEN</span>
+        {newer ? (
+          <a
+            class="ms-monograph-nav-title"
+            href={`/monographs/${newer.id.replace(/\.mdx?$/, '')}`}
+          >
+            {newer.data.idCode} // {newer.data.title}
+          </a>
+        ) : (
+          <a class="ms-monograph-nav-title" href="/">
+            Return to Monograph Archive
+          </a>
+        )}
+      </div>
+
+      <div class="ms-monograph-nav-cell">
+        <span class="ms-monograph-nav-label">NEXT SPECIMEN / LAB →</span>
+        {older ? (
+          <a
+            class="ms-monograph-nav-title"
+            href={`/monographs/${older.id.replace(/\.mdx?$/, '')}`}
+          >
+            {older.data.idCode} // {older.data.title}
+          </a>
+        ) : (
+          <a class="ms-monograph-nav-title" href="/lab">
+            03 / Systems &amp; Code Lab
+          </a>
+        )}
+      </div>
+    </nav>
+  </div>
+</MonolithLayout>

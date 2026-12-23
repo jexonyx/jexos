@@ -1,0 +1,25 @@
+/* Tailwind CSS v4 @theme bridge for Marrowstone (Generated) */
+@import "./tokens.css";
+
+@theme {
+  --color-canvas: var(--surface-canvas);
+  --color-slab: var(--surface-slab);
+  --color-elevated: var(--surface-elevated);
+  --color-ink: var(--ink-primary);
+  --color-muted: var(--ink-muted);
+  --color-on-accent: var(--ink-on-accent);
+  --color-datum: var(--border-datum);
+  --color-strong: var(--border-strong);
+  --color-organic: var(--accent-organic);
+  --color-organic-fill: var(--accent-organic-fill);
+  --color-organic-stroke: var(--accent-organic-stroke);
+  --color-signal: var(--accent-signal);
+  --color-signal-fill: var(--accent-signal-fill);
+  --color-signal-stroke: var(--accent-signal-stroke);
+
+  --font-display: var(--font-display);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+
+  --radius-none: 0px;
+}

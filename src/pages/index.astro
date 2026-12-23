@@ -1,0 +1,162 @@
+---
+import { getCollection } from 'astro:content';
+import { DispatchEntry, MarginNote, SpecimenStrip, type CommandHeading } from '../marrowstone/ui/index.js';
+import MonolithLayout from '../layouts/MonolithLayout.astro';
+import { DISPATCH_ENTRIES } from '../data/dispatches';
+
+const allMonographs = (await getCollection('monographs')).sort(
+  (a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime()
+);
+
+const featured = allMonographs.find((entry) => entry.data.featured) ?? allMonographs[0];
+const featuredSlug = featured.id.replace(/\.mdx?$/, '');
+
+const pageHeadings: CommandHeading[] = [
+  { id: 'featured-monograph', label: `Featured: ${featured.data.title}`, level: 1 },
+  { id: 'monograph-archive', label: 'Monograph Archive', level: 2 },
+  { id: 'short-form-dispatches', label: 'Short-Form Dispatches', level: 2 },
+];
+---
+
+<MonolithLayout
+  title="Monographs & Dispatches"
+  description="Long-form technical monographs, architectural proofs, and short-form systems engineering dispatches."
+  defaultSurface="daylight"
+  currentPath="/"
+  headings={pageHeadings}
+>
+  <div class="ms-grid">
+    <div class="ms-span-12">
+      <SpecimenStrip
+        items={[
+          { label: 'ARCHIVE', value: 'MONOGRAPHS & DISPATCHES' },
+          { label: 'MONOGRAPHS', value: `0${allMonographs.length}`, tone: 'organic' },
+          { label: 'DISPATCHES', value: `0${DISPATCH_ENTRIES.length}` },
+          { label: 'SURFACE', value: 'DAYLIGHT DEFAULT' },
+        ]}
+      />
+    </div>
+
+    <section class="ms-span-8 ms-cell" aria-labelledby="featured-monograph">
+      <div class="ms-section-kicker" data-tone="signal">
+        FEATURED MONOGRAPH // {featured.data.idCode} // {featured.data.domain}
+      </div>
+      <h1 id="featured-monograph" class="ms-h1">{featured.data.title}</h1>
+      <p class="ms-lead">{featured.data.subtitle}</p>
+
+      <ul class="ms-tag-list" aria-label="Featured monograph topics">
+        {featured.data.tags.map((tag) => (
+          <li class="ms-tag-chip">{tag}</li>
+        ))}
+      </ul>
+
+      <div class="ms-hero-actions">
+        <a
+          class="ms-btn ms-hero-link-btn"
+          data-active="true"
+          href={`/monographs/${featuredSlug}`}
+        >
+          READ MONOGRAPH ({featured.data.readTime}) →
+        </a>
+        <a class="ms-btn ms-hero-link-btn" href="/dossier">
+          PUBLIC DOSSIER
+        </a>
+        <a class="ms-btn ms-hero-link-btn" href="/lab">
+          SYSTEMS LAB
+        </a>
+      </div>
+    </section>
+
+    <aside class="ms-span-4 ms-cell ms-cell-right">
+      <MarginNote client:load id="01">
+        Marrowstone pairs zero-JS static MDX prose and KaTeX mathematics with selectively hydrated
+        React islands for biomorphic chambers, cantilevered proof slabs, and topology trees.
+      </MarginNote>
+      <MarginNote client:load id="02">
+        Press <strong>⌘K</strong> (or <strong>Ctrl+K</strong>) anywhere to jump across monographs,
+        headings, dossier sections, or switch between Daylight and Subterranean surfaces.
+      </MarginNote>
+    </aside>
+
+    <div class="ms-span-12 ms-section-bar">
+      <span>SECTION 01 // <strong>MONOGRAPH ARCHIVE</strong></span>
+      <span>{allMonographs.length} PUBLISHED SPECIMENS</span>
+    </div>
+
+    <section class="ms-span-12 ms-cell-flush" aria-labelledby="monograph-archive">
+      <h2 id="monograph-archive" class="ms-sr-only">Monograph Archive</h2>
+      <div class="ms-archive-list">
+        {allMonographs.map((entry) => {
+          const slug = entry.id.replace(/\.mdx?$/, '');
+          const isoDate = entry.data.pubDate.toISOString().slice(0, 10);
+          return (
+            <article class="ms-archive-item">
+              <div class="ms-archive-meta">
+                <span class="ms-archive-code">{entry.data.idCode}</span>
+                <time datetime={isoDate}>{isoDate}</time>
+                <span>{entry.data.readTime}</span>
+                <span
+                  class="ms-badge"
+                  data-tone={entry.data.status === 'PUBLISHED' ? 'organic' : 'signal'}
+                >
+                  {entry.data.status}
+                </span>
+              </div>
+
+              <div class="ms-archive-main">
+                <h3 class="ms-archive-title">
+                  <a href={`/monographs/${slug}`}>{entry.data.title}</a>
+                </h3>
+                <p class="ms-archive-subtitle">{entry.data.subtitle}</p>
+                <ul class="ms-tag-list" aria-label={`${entry.data.idCode} tags`}>
+                  {entry.data.tags.map((tag) => (
+                    <li class="ms-tag-chip">{tag}</li>
+                  ))}
+                </ul>
+              </div>
+
+              <div class="ms-archive-cta">
+                <a class="ms-btn ms-hero-link-btn" href={`/monographs/${slug}`}>
+                  OPEN SPECIMEN →
+                </a>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    </section>
+
+    <div class="ms-span-12 ms-section-bar">
+      <span>SECTION 02 // <strong>SHORT-FORM DISPATCHES</strong></span>
+      <span>FIELD LOGS &amp; ARCHITECTURE NOTES</span>
+    </div>
+
+    <section class="ms-span-8 ms-cell" aria-labelledby="short-form-dispatches">
+      <h2 id="short-form-dispatches" class="ms-section-heading">Short-Form Dispatches</h2>
+      <p class="ms-lead">
+        Brief operational notes recorded between full-length architectural monographs.
+      </p>
+
+      <div class="ms-dispatch-list ms-dispatch-band">
+        {DISPATCH_ENTRIES.map((dispatch) => (
+          <DispatchEntry
+            id={dispatch.id}
+            date={dispatch.date}
+            tags={dispatch.tags}
+            title={dispatch.title}
+            href={dispatch.href}
+          >
+            <p>{dispatch.body}</p>
+          </DispatchEntry>
+        ))}
+      </div>
+    </section>
+
+    <aside class="ms-span-4 ms-cell ms-cell-right">
+      <MarginNote client:load id="03">
+        All monographs syndicate automatically to <a href="/rss.xml">/rss.xml</a> with clean
+        canonical permalinks and archival static fallback notices for interactive diagrams.
+      </MarginNote>
+    </aside>
+  </div>
+</MonolithLayout>

@@ -1,0 +1,122 @@
+/* ==========================================================================
+   MARROWSTONE — Design Tokens (v2.0.0)
+   Generated from packages/tokens/src/tokens.json — DO NOT EDIT DIRECTLY.
+   Tier 1: Primitives | Tier 2: Semantic Surfaces | Tier 3: Geometry & Motion
+   ========================================================================== */
+
+:root {
+  /* --- TIER 1: PRIMITIVES (Raw Physical Matter) --- */
+  --stone-50: #F2EFEA;
+  --stone-100: #EAE7E1;
+  --stone-200: #E0DDD5;
+  --stone-400: #C5C1B8;
+  --basalt-950: #0E0F0F;
+  --basalt-900: #171817;
+  --basalt-850: #1F201E;
+  --basalt-700: #2A2B29;
+  --ink-soot: #141413;
+  --ink-graphite: #5A5852;
+  --ink-chalk: #E8E6E0;
+  --ink-steel: #86847D;
+  --phthalo-deep: #0F3D2E;
+  --phthalo-mid: #165B44;
+  --phthalo-lifted: #249672;
+  --oxblood-deep: #7A1C20;
+  --oxblood-lifted: #CC4B4F;
+
+  /* --- TYPOGRAPHY --- */
+  --font-display: 'STIX Two Text', Georgia, serif;
+  --font-sans: 'IBM Plex Sans', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --prose-size: 17.5px;
+  --prose-line-height: 1.68;
+  --display-tracking: -0.025em;
+
+  /* --- GEOMETRY & GRID --- */
+  --radius-structure: 0px;
+  --border-weight: 1px;
+  --grid-unit: 8px;
+  --measure-prose: 66ch;
+  --container-max: 1320px;
+  --cantilever-offset-x: 10px;
+  --cantilever-offset-y: 10px;
+  --cantilever-beam-weight: 3px;
+
+  /* --- TIER 3: DIAGRAMMATIC & MOTION PHYSICS --- */
+  --diagram-grid-step: 24px;
+  --motion-snap: 140ms cubic-bezier(0.2, 0, 0, 1);
+  --motion-viscous: 650ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* --- TIER 2: SEMANTIC SURFACE — DAYLIGHT (Travertine / Archival Paper) --- */
+:root,
+[data-surface="daylight"] {
+  color-scheme: light;
+  --surface-canvas: #EAE7E1;
+  --surface-slab: #E0DDD5;
+  --surface-elevated: #F2EFEA;
+  --ink-primary: #141413;
+  --ink-muted: #5A5852;
+  --ink-on-accent: #F2EFEA;
+  --border-datum: #C5C1B8;
+  --border-strong: #141413;
+
+  --accent-organic: #0F3D2E;
+  --accent-organic-fill: rgba(15, 61, 46, 0.14);
+  --accent-organic-stroke: rgba(15, 61, 46, 0.55);
+
+  --accent-signal: #7A1C20;
+  --accent-signal-fill: rgba(122, 28, 32, 0.11);
+  --accent-signal-stroke: rgba(122, 28, 32, 0.65);
+
+  --shadow-cantilever: rgba(20, 20, 19, 0.22);
+  --shadow-cantilever-hard: #141413;
+  --cantilever-grid-line: rgba(20, 20, 19, 0.08);
+  --backdrop-scrim: rgba(20, 20, 19, 0.45);
+
+  --grain-opacity: 0.035;
+}
+
+/* --- TIER 2: SEMANTIC SURFACE — SUBTERRANEAN (Wet Basalt / Bunker Obsidian) --- */
+[data-surface="subterranean"] {
+  color-scheme: dark;
+  --surface-canvas: #0E0F0F;
+  --surface-slab: #171817;
+  --surface-elevated: #1F201E;
+  --ink-primary: #E8E6E0;
+  --ink-muted: #86847D;
+  --ink-on-accent: #F2EFEA;
+  --border-datum: #2A2B29;
+  --border-strong: #E8E6E0;
+
+  --accent-organic: #249672;
+  --accent-organic-fill: rgba(36, 150, 114, 0.20);
+  --accent-organic-stroke: rgba(36, 150, 114, 0.72);
+
+  --accent-signal: #CC4B4F;
+  --accent-signal-fill: rgba(122, 28, 32, 0.34);
+  --accent-signal-stroke: rgba(204, 75, 79, 0.78);
+
+  --shadow-cantilever: rgba(0, 0, 0, 0.85);
+  --shadow-cantilever-hard: #000000;
+  --cantilever-grid-line: rgba(232, 230, 224, 0.06);
+  --backdrop-scrim: rgba(8, 9, 9, 0.72);
+
+  --grain-opacity: 0.045;
+}
+
+/* --- PRINT SURFACE OVERRIDE (Archival Monochrome) --- */
+@media print {
+  :root,
+  [data-surface="daylight"],
+  [data-surface="subterranean"] {
+    color-scheme: light;
+    --surface-canvas: #FFFFFF;
+    --surface-slab: #F7F7F7;
+    --surface-elevated: #FFFFFF;
+    --ink-primary: #000000;
+    --ink-muted: #444444;
+    --border-datum: #CCCCCC;
+    --border-strong: #000000;
+  }
+}

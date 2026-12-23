@@ -1,0 +1,163 @@
+/* ==========================================================================
+   MARROWSTONE — Mechanical Controls (v2.0)
+   MechanicalButton (.ms-btn), TelemetryBadge (.ms-badge), MechanicalSlider (.ms-slider).
+   Zero browser defaults, 0px radius, 140ms snap feedback, zero hardcoded colors.
+   ========================================================================== */
+
+/* --- MECHANICAL BUTTON --- */
+.ms-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 7px 12px;
+  border: 1px solid var(--border-datum);
+  border-radius: var(--radius-structure);
+  background-color: var(--surface-canvas);
+  color: var(--ink-primary);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  line-height: 1.2;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color var(--motion-snap), color var(--motion-snap), border-color var(--motion-snap);
+}
+
+.ms-btn:hover:not(:disabled) {
+  background-color: var(--ink-primary);
+  color: var(--surface-canvas);
+  border-color: var(--ink-primary);
+}
+
+.ms-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.ms-btn[data-active="true"] {
+  background-color: var(--accent-organic);
+  color: var(--ink-on-accent);
+  border-color: var(--accent-organic);
+}
+
+.ms-btn[data-tone="signal"]:hover:not(:disabled),
+.ms-btn[data-tone="signal"][data-active="true"] {
+  background-color: var(--accent-signal);
+  color: var(--ink-on-accent);
+  border-color: var(--accent-signal);
+}
+
+/* --- TELEMETRY BADGE --- */
+.ms-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 8px;
+  border: 1px solid var(--border-datum);
+  border-radius: var(--radius-structure);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  line-height: 1.2;
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+
+.ms-badge[data-tone="organic"] {
+  border-color: var(--accent-organic);
+  color: var(--accent-organic);
+  background-color: var(--accent-organic-fill);
+}
+
+.ms-badge[data-tone="signal"] {
+  border-color: var(--accent-signal);
+  color: var(--accent-signal);
+  background-color: var(--accent-signal-fill);
+}
+
+/* --- MECHANICAL SLIDER --- */
+.ms-slider-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.ms-slider-val {
+  min-width: 38px;
+  text-align: right;
+  color: var(--ink-primary);
+  font-weight: 600;
+}
+
+.ms-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 116px;
+  height: 16px;
+  background: transparent;
+  cursor: pointer;
+  margin: 0;
+  border-radius: var(--radius-structure);
+}
+
+.ms-slider:focus-visible {
+  outline: 2px solid var(--accent-signal);
+  outline-offset: 2px;
+}
+
+/* Track (WebKit) */
+.ms-slider::-webkit-slider-runnable-track {
+  height: 2px;
+  background: var(--border-datum);
+  border-radius: 0px;
+}
+
+/* Thumb (WebKit) */
+.ms-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 10px;
+  height: 14px;
+  margin-top: -6px;
+  background: var(--ink-primary);
+  border: 1px solid var(--ink-primary);
+  border-radius: 0px;
+  transition: background-color var(--motion-snap), border-color var(--motion-snap);
+}
+
+.ms-slider:hover::-webkit-slider-thumb,
+.ms-slider:active::-webkit-slider-thumb {
+  background: var(--accent-signal);
+  border-color: var(--accent-signal);
+}
+
+/* Track (Firefox) */
+.ms-slider::-moz-range-track {
+  height: 2px;
+  background: var(--border-datum);
+  border-radius: 0px;
+}
+
+/* Thumb (Firefox) */
+.ms-slider::-moz-range-thumb {
+  width: 10px;
+  height: 14px;
+  background: var(--ink-primary);
+  border: 1px solid var(--ink-primary);
+  border-radius: 0px;
+  transition: background-color var(--motion-snap), border-color var(--motion-snap);
+}
+
+.ms-slider:hover::-moz-range-thumb,
+.ms-slider:active::-moz-range-thumb {
+  background: var(--accent-signal);
+  border-color: var(--accent-signal);
+}

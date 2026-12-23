@@ -1,0 +1,104 @@
+---
+idCode: "MONO-002"
+title: "Entropic Context Decay in Long-Horizon Agent Loops"
+subtitle: "Measuring constraint drift under lossy conversation compaction and isolating immutable specification registers."
+pubDate: 2026-12-11
+status: "PUBLISHED"
+readTime: "6 MIN"
+domain: "CONTEXT ENGINEERING"
+tags: ["ENTROPY", "COMPACTION", "INVARIANT REGISTERS", "EVALUATION"]
+featured: false
+interactiveFallbackNote: "Equations include raw LaTeX inspection drawers and all code blocks render with static archival monospace output."
+---
+
+import { AxiomCallout, CodeSlab, EquationSlab, MarginNote } from '../../marrowstone/ui/index.js';
+
+export const COMPACTION_PIN_CODE = `export interface InvariantRegister {
+  readonly specDigest: string;
+  readonly negativeConstraints: readonly string[];
+  readonly pinnedFiles: readonly string[];
+}
+
+export function buildCompactedPrompt(
+  register: InvariantRegister,
+  rollingSummary: string
+): string {
+  const immutableHeader = [
+    \`SPEC_DIGEST: \${register.specDigest}\`,
+    ...register.negativeConstraints.map((rule) => \`DENY: \${rule}\`),
+  ].join('\\n');
+
+  return \`\${immutableHeader}\\n---\\n\${rollingSummary}\`;
+}`;
+
+<div class="ms-reading-slab">
+<div class="ms-reading-main ms-prose">
+
+## 1. Why Lossy Compaction Drops Negative Constraints
+
+Long-horizon agent executions routinely exceed practical context budgets after twenty to forty tool round-trips. When an orchestrator compresses earlier conversation turns using a free-form abstractive summary, affirmative goals ("implement route X") survive at high fidelity while **negative constraints** ("never emit hardcoded hex literals", "never edit outside your write grant") evaporate disproportionately fast.
+
+<AxiomCallout label="AXIOM 02 // IMMUTABLE CONSTRAINT REGISTER" tone="organic">
+  Never store load-bearing architectural invariants inside a rolling conversational transcript. Pin
+  negative constraints, write grants, and schema digests in a verbatim, non-compactable register
+  re-injected at every turn boundary.
+</AxiomCallout>
+
+Modeling constraint retention across $k$ sequential compaction epochs with per-epoch negative constraint recall $\rho \in (0, 1)$ yields exponential decay in policy adherence unless the invariant register is held external to the summarizer:
+
+<EquationSlab
+  client:load
+  label="COMPACTION RETENTION LAW"
+  equationNumber="(2.1)"
+  tex="R(k) = \rho^{k} \cdot \exp\left(-\alpha \sum_{j=1}^{k} \frac{L_j}{W_{\max}}\right)"
+  caption="Expected retention R(k) of an unpinned negative constraint after k compaction cycles of transcript length L_j against window capacity W_max."
+/>
+
+</div>
+<div class="ms-reading-rail">
+  <MarginNote client:load id="01">
+    In empirical trace audits, unpinned "do not modify" clauses lose measurable compliance after
+    just two abstractive summaries, even when the primary feature goal remains intact.
+  </MarginNote>
+  <MarginNote client:load id="02">
+    Pinning short constraint registers adds fewer than 400 tokens per turn while preserving 100%
+    byte fidelity across arbitrary run durations.
+  </MarginNote>
+</div>
+</div>
+
+<div class="ms-reading-slab">
+<div class="ms-reading-main ms-prose">
+
+## 2. Separating Ephemeral Transcript from Pinned Registers
+
+A clean harness splits working memory into two explicit strata: a bounded rolling log of observations and an immutable `InvariantRegister` serialized verbatim before every inference call.
+
+<CodeSlab
+  client:load
+  language="typescript"
+  filePath="runtime/context/invariantRegister.ts"
+  code={COMPACTION_PIN_CODE}
+  showLineNumbers
+  caption="Re-injecting immutable negative constraints outside the abstractive compaction loop."
+/>
+
+## 3. Measuring Context Drift in Production
+
+Rather than relying on subjective quality reviews, production teams should emit a deterministic drift score at every stage gate by comparing observed file mutations and static linter counts against the pinned register:
+
+```ts
+export function computeDriftRatio(violations: number, checkedFiles: number): number {
+  if (checkedFiles <= 0) return 0;
+  return Number((violations / checkedFiles).toFixed(4));
+}
+```
+
+</div>
+<div class="ms-reading-rail">
+  <MarginNote client:load id="03">
+    Any non-zero drift ratio at a blocking gate triggers a targeted remediation pass scoped back
+    to the owning worker rather than allowing downstream stages to absorb silent defects.
+  </MarginNote>
+</div>
+</div>

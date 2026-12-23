@@ -1,0 +1,244 @@
+{
+  "marrowstone-daylight": {
+    "name": "marrowstone-daylight",
+    "displayName": "Marrowstone Daylight (Travertine)",
+    "type": "light",
+    "colors": {
+      "editor.background": "#E0DDD5",
+      "editor.foreground": "#141413",
+      "editor.selectionBackground": "rgba(15, 61, 46, 0.14)",
+      "editor.lineHighlightBackground": "#F2EFEA",
+      "editorLineNumber.foreground": "#5A5852",
+      "editorLineNumber.activeForeground": "#141413",
+      "editorCursor.foreground": "#7A1C20",
+      "editorIndentGuide.background": "#C5C1B8"
+    },
+    "tokenColors": [
+      {
+        "name": "Comments",
+        "scope": [
+          "comment",
+          "punctuation.definition.comment",
+          "string.comment"
+        ],
+        "settings": {
+          "foreground": "#5A5852",
+          "fontStyle": "italic"
+        }
+      },
+      {
+        "name": "Keywords & Control Flow (Phthalo)",
+        "scope": [
+          "keyword",
+          "keyword.control",
+          "keyword.other",
+          "storage",
+          "storage.type",
+          "storage.modifier",
+          "variable.language"
+        ],
+        "settings": {
+          "foreground": "#0F3D2E",
+          "fontStyle": "bold"
+        }
+      },
+      {
+        "name": "Functions & Callables (Phthalo)",
+        "scope": [
+          "entity.name.function",
+          "support.function",
+          "meta.function-call",
+          "entity.name.method"
+        ],
+        "settings": {
+          "foreground": "#0F3D2E"
+        }
+      },
+      {
+        "name": "Strings & Types (Muted Graphite / Chalk)",
+        "scope": [
+          "string",
+          "string.quoted",
+          "string.template",
+          "entity.name.type",
+          "entity.name.class",
+          "entity.other.inherited-class",
+          "support.type",
+          "support.class"
+        ],
+        "settings": {
+          "foreground": "#5A5852"
+        }
+      },
+      {
+        "name": "Operators, Warnings, Annotations & Gates (Oxblood)",
+        "scope": [
+          "keyword.operator",
+          "storage.type.annotation",
+          "meta.decorator",
+          "punctuation.decorator",
+          "entity.name.tag",
+          "constant.numeric",
+          "constant.language",
+          "constant.character.escape",
+          "invalid",
+          "invalid.illegal",
+          "markup.deleted",
+          "token.warn-token",
+          "token.error-token"
+        ],
+        "settings": {
+          "foreground": "#7A1C20"
+        }
+      },
+      {
+        "name": "Variables, Properties & Attributes",
+        "scope": [
+          "variable",
+          "variable.parameter",
+          "variable.other.property",
+          "meta.object-literal.key",
+          "entity.other.attribute-name",
+          "support.type.property-name"
+        ],
+        "settings": {
+          "foreground": "#141413"
+        }
+      },
+      {
+        "name": "Punctuation & Structural Delimiters",
+        "scope": [
+          "punctuation",
+          "punctuation.separator",
+          "punctuation.terminator",
+          "punctuation.section",
+          "meta.brace"
+        ],
+        "settings": {
+          "foreground": "#5A5852"
+        }
+      }
+    ]
+  },
+  "marrowstone-subterranean": {
+    "name": "marrowstone-subterranean",
+    "displayName": "Marrowstone Subterranean (Basalt)",
+    "type": "dark",
+    "colors": {
+      "editor.background": "#171817",
+      "editor.foreground": "#E8E6E0",
+      "editor.selectionBackground": "rgba(36, 150, 114, 0.20)",
+      "editor.lineHighlightBackground": "#1F201E",
+      "editorLineNumber.foreground": "#86847D",
+      "editorLineNumber.activeForeground": "#E8E6E0",
+      "editorCursor.foreground": "#CC4B4F",
+      "editorIndentGuide.background": "#2A2B29"
+    },
+    "tokenColors": [
+      {
+        "name": "Comments",
+        "scope": [
+          "comment",
+          "punctuation.definition.comment",
+          "string.comment"
+        ],
+        "settings": {
+          "foreground": "#86847D",
+          "fontStyle": "italic"
+        }
+      },
+      {
+        "name": "Keywords & Control Flow (Phthalo)",
+        "scope": [
+          "keyword",
+          "keyword.control",
+          "keyword.other",
+          "storage",
+          "storage.type",
+          "storage.modifier",
+          "variable.language"
+        ],
+        "settings": {
+          "foreground": "#249672",
+          "fontStyle": "bold"
+        }
+      },
+      {
+        "name": "Functions & Callables (Phthalo)",
+        "scope": [
+          "entity.name.function",
+          "support.function",
+          "meta.function-call",
+          "entity.name.method"
+        ],
+        "settings": {
+          "foreground": "#249672"
+        }
+      },
+      {
+        "name": "Strings & Types (Muted Graphite / Chalk)",
+        "scope": [
+          "string",
+          "string.quoted",
+          "string.template",
+          "entity.name.type",
+          "entity.name.class",
+          "entity.other.inherited-class",
+          "support.type",
+          "support.class"
+        ],
+        "settings": {
+          "foreground": "#E8E6E0"
+        }
+      },
+      {
+        "name": "Operators, Warnings, Annotations & Gates (Oxblood)",
+        "scope": [
+          "keyword.operator",
+          "storage.type.annotation",
+          "meta.decorator",
+          "punctuation.decorator",
+          "entity.name.tag",
+          "constant.numeric",
+          "constant.language",
+          "constant.character.escape",
+          "invalid",
+          "invalid.illegal",
+          "markup.deleted",
+          "token.warn-token",
+          "token.error-token"
+        ],
+        "settings": {
+          "foreground": "#CC4B4F"
+        }
+      },
+      {
+        "name": "Variables, Properties & Attributes",
+        "scope": [
+          "variable",
+          "variable.parameter",
+          "variable.other.property",
+          "meta.object-literal.key",
+          "entity.other.attribute-name",
+          "support.type.property-name"
+        ],
+        "settings": {
+          "foreground": "#E8E6E0"
+        }
+      },
+      {
+        "name": "Punctuation & Structural Delimiters",
+        "scope": [
+          "punctuation",
+          "punctuation.separator",
+          "punctuation.terminator",
+          "punctuation.section",
+          "meta.brace"
+        ],
+        "settings": {
+          "foreground": "#86847D"
+        }
+      }
+    ]
+  }
+}

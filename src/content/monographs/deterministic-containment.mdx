@@ -1,0 +1,167 @@
+---
+idCode: "MONO-001"
+title: "Deterministic Containment for Probabilistic Systems"
+subtitle: "Why non-deterministic agentic intelligence requires rigid, byte-stable architectural harnesses to survive production."
+pubDate: 2026-12-23
+status: "PUBLISHED"
+readTime: "8 MIN"
+domain: "AGENTIC SYSTEMS"
+tags: ["CONTAINMENT", "OPA REGO", "MARCHING SQUARES", "VERIFICATION"]
+featured: true
+interactiveFallbackNote: "FIG. 01 Specimen Chamber includes an archival static SVG plate fallback; Cantilevered Proof Slabs and Architecture Tree degrade cleanly to flat inline blocks in print and syndication feeds."
+---
+
+import {
+  ArchitectureTree,
+  AxiomCallout,
+  CodeSlab,
+  EquationSlab,
+  MarginNote,
+  SpecimenChamber,
+} from '../../marrowstone/ui/index.js';
+import ContainmentProofShowcase from '../../components/ContainmentProofShowcase';
+import { CONTAINMENT_PIPELINE_NODES } from '../../data/architecture';
+
+export const CONTAINMENT_VERIFIER_CODE = `export interface WriteGrant {
+  readonly workerId: string;
+  readonly allowedRoots: readonly string[];
+}
+
+export function verifyWriteGrant(
+  grant: WriteGrant,
+  targetPath: string
+): { allowed: boolean; reason: string } {
+  if (targetPath.includes('..')) {
+    return { allowed: false, reason: 'TRAVERSAL_REJECTED' };
+  }
+  const permitted = grant.allowedRoots.some((root) =>
+    targetPath.startsWith(root)
+  );
+  return permitted
+    ? { allowed: true, reason: 'WITHIN_DECLARED_GRANT' }
+    : { allowed: false, reason: 'OUT_OF_GRANT_BREACH' };
+}`;
+
+<div class="ms-reading-slab">
+<div class="ms-reading-main ms-prose">
+
+## 1. The Containment Failure Mode
+
+Most enterprise agent failures are not model capability failures—they are **containment failures**. Engineering teams routinely treat stochastic reasoning engines as if they were polite, deterministic microservices, wrapping them in advisory prompt clauses instead of load-bearing structural boundaries.
+
+<AxiomCallout label="AXIOM 01 // CONTAINMENT INVARIANT" tone="signal">
+  Never ask a probabilistic model to enforce its own blast radius. Deterministic policy, schema,
+  and static verification gates must run to a clean exit code zero before any artifact is promoted
+  or any privileged side effect is executed.
+</AxiomCallout>
+
+When a reasoning loop spans dozens of tool calls, per-turn error probabilities compound geometrically. Given sequential phase precision $p_i \in (0, 1]$ and context drift rate $\lambda_i \ge 0$ over horizon $\tau$, the joint probability of emitting a contract-valid artifact decays unless each phase terminates in an out-of-band gate.
+
+<EquationSlab
+  client:load
+  label="CONTAINMENT STABILITY BOUND"
+  equationNumber="(1.1)"
+  tex="P(\mathrm{valid\ artifact}) = \prod_{i=1}^{n} \left(1 - (1 - p_i)\cdot e^{\lambda_i \tau}\right)"
+  caption="Joint survival probability across n gated synthesis phases with per-gate precision p_i and horizon drift rate lambda_i. Raising deterministic gate precision p_i toward 1 suppresses exponential drift."
+/>
+
+</div>
+<div class="ms-reading-rail">
+  <MarginNote client:load id="01">
+    Advisory prompt rules ("do not touch files outside templates/astro") share the same token
+    attention pool as task reasoning. Under long horizons, attention dilution degrades compliance
+    unless enforced out-of-band by the harness.
+  </MarginNote>
+  <MarginNote client:load id="02">
+    Click <strong>[VIEW TEX]</strong> on Equation (1.1) to inspect the raw LaTeX expression or
+    <strong>[COPY TEX]</strong> to copy the exact formula into a specification ledger.
+  </MarginNote>
+</div>
+</div>
+
+<div class="ms-monograph-wide-band">
+<div class="ms-prose ms-monograph-prose-band">
+
+## 2. Biomorphic Entropy Against Hard Boundaries
+
+In the interactive chamber below, the Phthalo scalar field models an active probabilistic synthesis mass while the Oxblood perimeter represents a deterministic verification boundary. Raise entropy, inject a radial pulse, or unlock the gate to observe boundary stress and breach tethers—or switch to **SVG PLATE** for the archival print fallback.
+
+</div>
+
+<SpecimenChamber
+  client:load
+  figureId="FIG. 01"
+  title="Blast-Radius Containment Field"
+  caption="76x40 real-time Marching Squares isocontour simulation. Phthalo Green traces probabilistic field density; Oxblood marks deterministic gate wall stress and containment breaches."
+/>
+</div>
+
+<div class="ms-monograph-wide-band">
+<div class="ms-prose ms-monograph-prose-band">
+
+## 3. Verifiable Proof Ledger & Disjoint Grants
+
+</div>
+
+<ContainmentProofShowcase client:load />
+</div>
+
+<div class="ms-reading-slab">
+<div class="ms-reading-main ms-prose">
+
+## 4. Deterministic Grant Verifier & Policy Dual
+
+The runtime enforces directory grant invariants at two distinct layers: a fast synchronous TypeScript pre-flight guard inside the tool dispatcher and a declarative OPA Rego policy bundle compiled into the CI blocking gate.
+
+<CodeSlab
+  client:load
+  language="typescript"
+  filePath="runtime/gates/verifyWriteGrant.ts"
+  code={CONTAINMENT_VERIFIER_CODE}
+  showLineNumbers
+  caption="Synchronous pre-flight write grant guard executed outside the model context before any filesystem write call."
+/>
+
+The companion release-gate predicate below is highlighted at build time using Marrowstone's dual `marrowstone-daylight` and `marrowstone-subterranean` Shiki themes:
+
+```ts
+export interface GateTelemetry {
+  readonly auditBlockers: number;
+  readonly typecheckExitCode: number;
+  readonly horizontalOverflowPx: number;
+}
+
+export function canPromoteRelease(report: GateTelemetry): boolean {
+  return (
+    report.auditBlockers === 0 &&
+    report.typecheckExitCode === 0 &&
+    report.horizontalOverflowPx === 0
+  );
+}
+```
+
+</div>
+<div class="ms-reading-rail">
+  <MarginNote client:load id="03">
+    Both the <strong>CodeSlab</strong> above and fenced Shiki blocks honor Daylight and
+    Subterranean surfaces strictly via semantic variables—never hardcoded inline colors.
+  </MarginNote>
+</div>
+</div>
+
+<div class="ms-monograph-wide-band">
+<div class="ms-prose ms-monograph-prose-band">
+
+## 5. Topology of a Compiled Gated Pipeline
+
+Every production stage separates **probabilistic synthesis** (Phthalo) from **deterministic verification** (Oxblood). Toggle **GATES ONLY** or navigate with arrow keys to inspect each hard barrier in the DAG.
+
+</div>
+
+<ArchitectureTree
+  client:load
+  title="COMPILED CONTAINMENT DAG // STAGE TOPOLOGY"
+  nodes={CONTAINMENT_PIPELINE_NODES}
+  defaultSelectedId="G-01"
+/>
+</div>

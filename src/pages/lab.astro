@@ -1,0 +1,91 @@
+---
+import {
+  ArchitectureTree,
+  LabIndexTable,
+  MarginNote,
+  SpecimenStrip,
+  type CommandHeading,
+} from '../marrowstone/ui/index.js';
+import MonolithLayout from '../layouts/MonolithLayout.astro';
+import { LAB_RUNTIME_NODES } from '../data/architecture';
+import { LAB_PROJECTS } from '../data/lab';
+
+const activeCount = LAB_PROJECTS.filter((project) => project.status === 'ACTIVE').length;
+
+const pageHeadings: CommandHeading[] = [
+  { id: 'lab-overview', label: 'Systems & Code Lab', level: 1 },
+  { id: 'project-index', label: 'Sortable Specimen Index', level: 2 },
+  { id: 'runtime-topology', label: 'Deterministic Runtime Topology', level: 2 },
+];
+---
+
+<MonolithLayout
+  title="Systems & Code Lab"
+  description="Interactive systems engineering index, sortable specimen registry, and deterministic runtime topology."
+  defaultSurface="subterranean"
+  currentPath="/lab"
+  headings={pageHeadings}
+>
+  <div class="ms-grid">
+    <div class="ms-span-12">
+      <SpecimenStrip
+        items={[
+          { label: 'INDEX', value: 'SYSTEMS & CODE LAB' },
+          { label: 'SURFACE', value: 'SUBTERRANEAN DEFAULT', tone: 'organic' },
+          { label: 'ENTRIES', value: `0${LAB_PROJECTS.length}` },
+          { label: 'ACTIVE', value: `0${activeCount}`, tone: 'signal' },
+        ]}
+      />
+    </div>
+
+    <section class="ms-span-8 ms-cell" aria-labelledby="lab-overview">
+      <div class="ms-section-kicker">SUBTERRANEAN LAB // INSTRUMENTATION DECK</div>
+      <h1 id="lab-overview" class="ms-h1">Systems &amp; Code Lab</h1>
+      <p class="ms-lead">
+        Active specifications, runtime prototypes, and deterministic verification harnesses built to
+        govern probabilistic agent systems in production.
+      </p>
+    </section>
+
+    <aside class="ms-span-4 ms-cell ms-cell-right">
+      <MarginNote client:load id="01">
+        Click any column header in the index below to sort deterministically, filter by lifecycle
+        status, or press <strong>Enter</strong> on a focused row to open its architectural brief.
+      </MarginNote>
+    </aside>
+
+    <div class="ms-span-12 ms-section-bar">
+      <span>INSTRUMENT 01 // <strong>SPECIMEN INDEX TABLE</strong></span>
+      <span>SORTABLE &amp; FILTERABLE REGISTRY</span>
+    </div>
+
+    <section class="ms-span-12 ms-cell" aria-labelledby="project-index">
+      <h2 id="project-index" class="ms-section-heading">Sortable Specimen Index</h2>
+      <div class="ms-lab-stack">
+        <LabIndexTable
+          client:load
+          rows={LAB_PROJECTS}
+          initialSortKey="id"
+          initialSortDirection="asc"
+        />
+      </div>
+    </section>
+
+    <div class="ms-span-12 ms-section-bar">
+      <span>INSTRUMENT 02 // <strong>EXECUTION TOPOLOGY</strong></span>
+      <span>INTERACTIVE GATE INSPECTOR</span>
+    </div>
+
+    <section class="ms-span-12 ms-cell" aria-labelledby="runtime-topology">
+      <h2 id="runtime-topology" class="ms-section-heading">Deterministic Runtime Topology</h2>
+      <div class="ms-lab-stack">
+        <ArchitectureTree
+          client:load
+          title="DETERMINISTIC AGENT RUNTIME // EXECUTION TOPOLOGY"
+          nodes={LAB_RUNTIME_NODES}
+          defaultSelectedId="RG-01"
+        />
+      </div>
+    </section>
+  </div>
+</MonolithLayout>

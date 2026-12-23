@@ -1,0 +1,109 @@
+---
+import { LedgerRow, SpecimenStrip, SystemSpecCard, type CommandHeading } from '../marrowstone/ui/index.js';
+import MonolithLayout from '../layouts/MonolithLayout.astro';
+import { DOSSIER_LEDGER_ROWS, SYSTEM_SPEC_CARDS } from '../data/dossier';
+
+const pageHeadings: CommandHeading[] = [
+  { id: 'dossier-subject', label: 'Jex Fatin — Executive Profile', level: 1 },
+  { id: 'career-ledger', label: 'Career Ledger', level: 2 },
+  { id: 'system-specifications', label: 'Selected System Specifications', level: 2 },
+];
+---
+
+<MonolithLayout
+  title="Public Dossier"
+  description="Print-ready engineering leadership dossier, career ledger, and architectural system specifications."
+  defaultSurface="daylight"
+  currentPath="/dossier"
+  headings={pageHeadings}
+>
+  <div class="ms-grid">
+    <div class="ms-span-12">
+      <SpecimenStrip
+        items={[
+          { label: 'DOCUMENT', value: 'PUBLIC DOSSIER' },
+          { label: 'SUBJECT', value: 'JEX FATIN' },
+          { label: 'FOCUS', value: 'APPLIED AI & AGENTIC SYSTEMS', tone: 'organic' },
+          { label: 'PRINT', value: 'ARCHIVAL MONOCHROME' },
+        ]}
+      />
+    </div>
+
+    <section class="ms-span-8 ms-cell" aria-labelledby="dossier-subject">
+      <div class="ms-section-kicker">EXECUTIVE ENGINEERING DOSSIER // REV 2026.12</div>
+      <h1 id="dossier-subject" class="ms-h1">Jex Fatin</h1>
+      <p class="ms-lead">
+        Engineering leader building forward-deployed AI teams and deterministic verification
+        harnesses for non-deterministic systems operating in regulated production environments.
+      </p>
+    </section>
+
+    <aside class="ms-span-4 ms-cell ms-cell-right" aria-label="Dossier metadata">
+      <dl class="ms-dossier-meta-grid">
+        <div class="ms-dossier-meta-item">
+          <dt class="ms-dossier-meta-term">LOCATION</dt>
+          <dd class="ms-dossier-meta-val">SYDNEY / MELBOURNE</dd>
+        </div>
+        <div class="ms-dossier-meta-item">
+          <dt class="ms-dossier-meta-term">PRACTICE</dt>
+          <dd class="ms-dossier-meta-val">APPLIED AI SYSTEMS</dd>
+        </div>
+        <div class="ms-dossier-meta-item">
+          <dt class="ms-dossier-meta-term">SURFACE</dt>
+          <dd class="ms-dossier-meta-val">DAYLIGHT / PRINT</dd>
+        </div>
+        <div class="ms-dossier-meta-item">
+          <dt class="ms-dossier-meta-term">VERIFICATION</dt>
+          <dd class="ms-dossier-meta-val">FAIL-CLOSED GATES</dd>
+        </div>
+      </dl>
+    </aside>
+
+    <div class="ms-span-12 ms-section-bar">
+      <span>SECTION 01 // <strong>CAREER LEDGER</strong></span>
+      <span>CHRONOLOGICAL PRACTICE RECORD</span>
+    </div>
+
+    <section class="ms-span-12 ms-cell-flush" aria-labelledby="career-ledger">
+      <h2 id="career-ledger" class="ms-sr-only">Career Ledger</h2>
+      {DOSSIER_LEDGER_ROWS.map((row) => (
+        <LedgerRow
+          period={row.period}
+          organization={row.organization}
+          location={row.location}
+          role={row.role}
+          summary={row.summary}
+          highlights={row.highlights}
+          metrics={row.metrics}
+        />
+      ))}
+    </section>
+
+    <div class="ms-span-12 ms-section-bar">
+      <span>SECTION 02 // <strong>SELECTED SYSTEM SPECIFICATIONS</strong></span>
+      <span>0{SYSTEM_SPEC_CARDS.length} REFERENCE ARCHITECTURES</span>
+    </div>
+
+    <section class="ms-span-12 ms-cell" aria-labelledby="system-specifications">
+      <h2 id="system-specifications" class="ms-section-heading">Selected System Specifications</h2>
+      <p class="ms-lead">
+        Concrete production architectures pairing probabilistic synthesis with deterministic
+        enforcement gates.
+      </p>
+
+      <div class="ms-spec-grid ms-spec-grid-band">
+        {SYSTEM_SPEC_CARDS.map((card) => (
+          <SystemSpecCard
+            id={card.id}
+            domain={card.domain}
+            title={card.title}
+            thesis={card.thesis}
+            metrics={card.metrics}
+            href={card.href}
+            hrefLabel={card.hrefLabel}
+          />
+        ))}
+      </div>
+    </section>
+  </div>
+</MonolithLayout>

@@ -1,0 +1,70 @@
+---
+import '../marrowstone/tokens/tokens.css';
+import '../marrowstone/ui/styles/index.css';
+import 'katex/dist/katex.min.css';
+import '../styles/site.css';
+import type { CommandHeading, SurfaceMode } from '../marrowstone/ui/index.js';
+import SiteChrome from '../components/SiteChrome';
+
+interface Props {
+  title: string;
+  description?: string;
+  defaultSurface?: SurfaceMode;
+  currentPath?: string;
+  headings?: CommandHeading[];
+}
+
+const {
+  title,
+  description = 'Technical monographs, public dossier, and interactive systems lab built on the Marrowstone v2.0 architecture.',
+  defaultSurface = 'daylight',
+  currentPath = '/',
+  headings = [],
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en" data-surface={defaultSurface}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <title>{title} — Marrowstone</title>
+    <link rel="alternate" type="application/rss+xml" title="Marrowstone Monographs RSS" href="/rss.xml" />
+    <script is:inline define:vars={{ defaultSurface }}>
+      (function () {
+        var saved = null;
+        try {
+          saved = window.localStorage.getItem('ms-surface');
+        } catch (_err) {
+          saved = null;
+        }
+        var resolved =
+          saved === 'daylight' || saved === 'subterranean' ? saved : defaultSurface;
+        document.documentElement.dataset.surface = resolved;
+      })();
+    </script>
+  </head>
+  <body>
+    <SiteChrome
+      client:load
+      currentPath={currentPath}
+      defaultSurface={defaultSurface}
+      headings={headings}
+    />
+
+    <main>
+      <slot />
+    </main>
+
+    <footer class="ms-site-footer">
+      <span>MARROWSTONE // SPEC V2.0 // ARCHIVAL SYSTEMS MONOLITH</span>
+      <div class="ms-site-footer-links">
+        <a href="/">01 / MONOGRAPHS</a>
+        <a href="/dossier">02 / DOSSIER</a>
+        <a href="/lab">03 / LAB</a>
+        <a href="/rss.xml">RSS FEED</a>
+      </div>
+    </footer>
+  </body>
+</html>
