@@ -2,6 +2,7 @@ import { createRequire } from 'node:module';
 import { defineConfig } from 'astro/config';
 import react from '@astrojs/react';
 import mdx from '@astrojs/mdx';
+import { unified } from '@astrojs/markdown-remark';
 import remarkMath from 'remark-math';
 import rehypeKatex from 'rehype-katex';
 
@@ -10,16 +11,17 @@ const shikiThemes = require('./src/marrowstone/tokens/shiki-themes.json');
 
 export default defineConfig({
   site: 'https://jexos.io',
+  // Keep HTML-style whitespace; the Astro 7 default ('jsx') drops spaces between inline elements.
+  compressHTML: true,
   integrations: [
     react(),
-    mdx({
+    mdx(),
+  ],
+  markdown: {
+    processor: unified({
       remarkPlugins: [remarkMath],
       rehypePlugins: [rehypeKatex],
     }),
-  ],
-  markdown: {
-    remarkPlugins: [remarkMath],
-    rehypePlugins: [rehypeKatex],
     shikiConfig: {
       themes: {
         light: shikiThemes['marrowstone-daylight'],
