@@ -17,10 +17,9 @@
       <!-- Bold Sweeping Phthalo Cast Shadow Wedge -->
       <path d="M 9.0,22.5 L 20.5,22.5 L 29.0,23.5 C 24.5,28.2 14.5,28.4 9.5,25.2 Z"
             fill="#0F3D2E" />
-      <!-- Sculpted Oxblood Gnomon Blade with clean internal sighting cavity -->
-      <path d="M 8.5,3.2 L 20.8,22.6 L 8.5,22.6 Z"
-            fill="#7A1C20" stroke="#7A1C20" stroke-width="1.4" stroke-linejoin="miter" />
-      <path d="M 11.2,11.6 L 16.2,19.8 L 11.2,19.8 Z" fill="#EAE7E1" />
+      <!-- Sculpted Oxblood Gnomon Blade with true transparent evenodd sighting cavity -->
+      <path d="M 8.5,3.2 L 20.8,22.6 L 8.5,22.6 Z M 11.2,11.6 L 11.2,19.8 L 16.2,19.8 Z"
+            fill="#7A1C20" fill-rule="evenodd" stroke="#7A1C20" stroke-width="1.2" stroke-linejoin="miter" />
       <!-- Upright Plumb Spine & Dial Reading Jewel -->
       <line x1="8.5" y1="2.2" x2="8.5" y2="23.4" stroke="#7A1C20" stroke-width="2.4" stroke-linecap="butt" />
       <circle cx="28.2" cy="23.4" r="2.3" fill="#0F3D2E" />
@@ -35,10 +34,9 @@
       <!-- Bold Sweeping Phthalo Cast Shadow Wedge -->
       <path d="M 9.0,22.5 L 20.5,22.5 L 29.0,23.5 C 24.5,28.2 14.5,28.4 9.5,25.2 Z"
             fill="#249672" />
-      <!-- Sculpted Oxblood Gnomon Blade with clean internal sighting cavity -->
-      <path d="M 8.5,3.2 L 20.8,22.6 L 8.5,22.6 Z"
-            fill="#CC4B4F" stroke="#CC4B4F" stroke-width="1.4" stroke-linejoin="miter" />
-      <path d="M 11.2,11.6 L 16.2,19.8 L 11.2,19.8 Z" fill="#0E0F0F" />
+      <!-- Sculpted Oxblood Gnomon Blade with true transparent evenodd sighting cavity -->
+      <path d="M 8.5,3.2 L 20.8,22.6 L 8.5,22.6 Z M 11.2,11.6 L 11.2,19.8 L 16.2,19.8 Z"
+            fill="#CC4B4F" fill-rule="evenodd" stroke="#CC4B4F" stroke-width="1.2" stroke-linejoin="miter" />
       <!-- Upright Plumb Spine & Dial Reading Jewel -->
       <line x1="8.5" y1="2.2" x2="8.5" y2="23.4" stroke="#CC4B4F" stroke-width="2.4" stroke-linecap="butt" />
       <circle cx="28.2" cy="23.4" r="2.3" fill="#249672" />

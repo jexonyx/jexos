@@ -7,3 +7,6 @@
 
 /og/*
   Cache-Control: public, max-age=86400
+
+/rss.xsl
+  Content-Type: application/xml; charset=utf-8

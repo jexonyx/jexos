@@ -8,10 +8,11 @@ export async function GET(context: APIContext) {
   );
 
   return rss({
-    title: 'Marrowstone — Technical Monographs',
+    title: 'JEXOS — Monographs',
     description:
-      'Applied AI architecture, deterministic containment harnesses, and systems engineering monographs.',
-    site: context.site ?? 'https://marrowstone.dev',
+      'Long-form technical and philosophical monographs on AI stewardship, deterministic containment, and systems architecture.',
+    site: context.site ?? 'https://jexos.io',
+    stylesheet: '/rss.xsl',
     items: monographs.map((post) => {
       const slug = post.id.replace(/\.mdx?$/, '');
       return {

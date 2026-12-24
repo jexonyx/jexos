@@ -19,7 +19,6 @@ export interface SiteChromeProps {
 function resolveActiveNavId(currentPath: string): string {
   if (currentPath.startsWith('/dossier')) return 'dossier';
   if (currentPath.startsWith('/lab')) return 'lab';
-  if (currentPath.startsWith('/rss')) return 'rss';
   return 'monographs';
 }
 
@@ -36,7 +35,6 @@ export function SiteChrome({
       { id: 'monographs', label: '01 / MONOGRAPHS', href: '/' },
       { id: 'dossier', label: '02 / DOSSIER', href: '/dossier' },
       { id: 'lab', label: '03 / LAB', href: '/lab' },
-      { id: 'rss', label: 'RSS', href: '/rss.xml' },
     ],
     []
   );

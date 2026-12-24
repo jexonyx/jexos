@@ -185,8 +185,14 @@ export function GnomonMark({
       <path d="M 14.5,3.5 A 13.0,13.0 0 0,1 28.8,17.2" fill="none" stroke="var(--accent-organic)" strokeWidth="2.2" strokeLinecap="square" />
       <path d="M 2.5,23.2 C 8.5,29.0 23.5,29.0 29.5,23.2" fill="none" stroke="var(--accent-organic)" strokeWidth="2.2" />
       <path d="M 9.0,22.5 L 20.5,22.5 L 29.0,23.5 C 24.5,28.2 14.5,28.4 9.5,25.2 Z" fill="var(--accent-organic)" />
-      <path d="M 8.5,3.2 L 20.8,22.6 L 8.5,22.6 Z" fill="var(--accent-signal)" stroke="var(--accent-signal)" strokeWidth="1.4" strokeLinejoin="miter" />
-      <path d="M 11.2,11.6 L 16.2,19.8 L 11.2,19.8 Z" fill="var(--surface-canvas)" />
+      <path
+        d="M 8.5,3.2 L 20.8,22.6 L 8.5,22.6 Z M 11.2,11.6 L 11.2,19.8 L 16.2,19.8 Z"
+        fill="var(--accent-signal)"
+        fillRule="evenodd"
+        stroke="var(--accent-signal)"
+        strokeWidth="1.2"
+        strokeLinejoin="miter"
+      />
       <line x1="8.5" y1="2.2" x2="8.5" y2="23.4" stroke="var(--accent-signal)" strokeWidth="2.4" strokeLinecap="butt" />
       <circle cx="28.2" cy="23.4" r="2.3" fill="var(--accent-organic)" />
     </svg>

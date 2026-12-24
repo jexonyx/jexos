@@ -95,6 +95,17 @@ function parseFrontmatter(raw) {
   return data;
 }
 
+function extractModeSvg(svgText, mode) {
+  // Produces a standalone single-mode SVG (light or dark) for browsers that select
+  // favicons via <link rel="icon" media="(prefers-color-scheme: light|dark)">.
+  const keepClass = mode === 'dark' ? 'mode-dark' : 'mode-light';
+  const dropClass = mode === 'dark' ? 'mode-light' : 'mode-dark';
+  return svgText
+    .replace(/<style>[\s\S]*?<\/style>\s*/i, '')
+    .replace(new RegExp(`<g class="${dropClass}">[\\s\\S]*?<\\/g>\\s*`, 'i'), '')
+    .replace(new RegExp(`<g class="${keepClass}">`, 'i'), '<g>');
+}
+
 function extractEmblemInner(svgText, forceDark = true) {
   const innerMatch = svgText.match(/<svg[^>]*>([\s\S]*?)<\/svg>/i);
   let inner = innerMatch ? innerMatch[1] : svgText;
@@ -315,12 +326,35 @@ function main() {
 
     fs.mkdirSync(OG_MONOGRAPHS_DIR, { recursive: true });
 
-    // 1. Write public/favicon.svg + rasterize 32x32, 180x180, 192x192, and 512x512 icons + webmanifest
+    // 1. Write responsive public/favicon.svg + dedicated light/dark browser-tab SVGs & 32x32 PNGs,
+    //    plus 180x180 apple-touch-icon, 192x192 & 512x512 icons, and site.webmanifest
+    const faviconLightSvg = extractModeSvg(faviconSvg, 'light');
+    const faviconDarkSvg = extractModeSvg(faviconSvg, 'dark');
+
     fs.writeFileSync(path.join(PUBLIC_DIR, 'favicon.svg'), faviconSvg, 'utf8');
+    fs.writeFileSync(path.join(PUBLIC_DIR, 'favicon-light.svg'), faviconLightSvg, 'utf8');
+    fs.writeFileSync(path.join(PUBLIC_DIR, 'favicon-dark.svg'), faviconDarkSvg, 'utf8');
+
     rasterizeSvgToPng(
       chromeBin,
       profileDir,
-      faviconSvg,
+      faviconLightSvg,
+      32,
+      32,
+      path.join(PUBLIC_DIR, 'favicon-light-32x32.png')
+    );
+    rasterizeSvgToPng(
+      chromeBin,
+      profileDir,
+      faviconDarkSvg,
+      32,
+      32,
+      path.join(PUBLIC_DIR, 'favicon-dark-32x32.png')
+    );
+    rasterizeSvgToPng(
+      chromeBin,
+      profileDir,
+      faviconLightSvg,
       32,
       32,
       path.join(PUBLIC_DIR, 'favicon-32x32.png')
@@ -443,7 +477,7 @@ function main() {
     }
 
     console.log(
-      'Generated public/favicon.svg, public/favicon-32x32.png, public/apple-touch-icon.png, public/icon-192.png, public/icon-512.png, and public/site.webmanifest.'
+      'Generated light/dark favicons (SVG + 32x32 PNG), apple-touch-icon.png, icon-192.png, icon-512.png, and site.webmanifest.'
     );
   } finally {
     fs.rmSync(profileDir, { recursive: true, force: true });
