@@ -106,10 +106,17 @@
       "when": "after_deploy"
     }
   ],
-  "proofs": [],
+  "proofs": [
+    {
+      "dwId": "DW-1",
+      "evidence": "pnpm harness:check exited 0 (13/13 parity tests + agy plugin validate --strict)",
+      "at": "2026-12-24T02:09:15.714Z",
+      "actor": "cli"
+    }
+  ],
   "deployEvidence": [],
   "createdAt": "2026-12-24T02:06:31.670Z",
-  "updatedAt": "2026-12-24T02:09:15.187Z",
+  "updatedAt": "2026-12-24T02:09:15.714Z",
   "history": [
     {
       "at": "2026-12-24T02:06:31.670Z",
@@ -133,6 +140,12 @@
       "op": "transition",
       "from": "ready",
       "to": "in_progress",
+      "actor": "cli"
+    },
+    {
+      "at": "2026-12-24T02:09:15.714Z",
+      "op": "prove",
+      "note": "DW-1: pnpm harness:check exited 0 (13/13 parity tests + agy plugin validate --strict)",
       "actor": "cli"
     }
   ],

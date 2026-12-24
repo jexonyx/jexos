@@ -6,7 +6,7 @@
 
 | ID | Status | Pri | Type | Surface | Title | DW Proofs | Dependencies |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| GNM-001 | in_progress | P1 | harness | harness | Bootstrap dual-driver hexagonal agent harness and gnomon task ledger | 0/8 | — |
+| GNM-001 | in_progress | P1 | harness | harness | Bootstrap dual-driver hexagonal agent harness and gnomon task ledger | 1/8 | — |
 
 ## Recently Closed (0)
 
