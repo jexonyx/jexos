@@ -1,7 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import { DispatchEntry, MarginNote, SpecimenStrip, type CommandHeading } from '../marrowstone/ui/index.js';
-import GnomonMark from '../components/GnomonMark';
+import GnomonChamber from '../components/GnomonChamber';
 import MonolithLayout from '../layouts/MonolithLayout.astro';
 import { DISPATCH_ENTRIES } from '../data/dispatches';
 
@@ -71,27 +71,14 @@ const pageHeadings: CommandHeading[] = [
       </div>
     </section>
 
-    <aside class="ms-span-4 ms-cell-flush ms-cell-right ms-gnomon-plate" aria-label="JEXOS Gnomon emblem and thesis">
-      <div class="ms-gnomon-plate-header">
-        <span class="ms-gnomon-plate-id">FIG. 00 // THE GNOMON</span>
-        <span>JEXOS.IO</span>
-      </div>
-      <div class="ms-chamber-plate ms-gnomon-plate-stage">
-        <span class="ms-gnomon-reg ms-gnomon-reg-tl" aria-hidden="true">+</span>
-        <span class="ms-gnomon-reg ms-gnomon-reg-tr" aria-hidden="true">+</span>
-        <span class="ms-gnomon-reg ms-gnomon-reg-bl" aria-hidden="true">+</span>
-        <span class="ms-gnomon-reg ms-gnomon-reg-br" aria-hidden="true">+</span>
-        <GnomonMark
-          variant="master"
-          decorative={false}
-          label="The JEXOS Gnomon — calibrated stewardship casting legible structure across unfolding information terrain"
-          className="ms-gnomon-plate-svg"
-        />
-      </div>
-      <p class="ms-gnomon-plate-caption">
-        Seeking the enduring role of humanity on the other side of the singularity event horizon.
-      </p>
-    </aside>
+    <GnomonChamber
+      client:load
+      className="ms-span-4 ms-cell-flush ms-cell-right"
+      figureId="FIG. 00"
+      title="THE GNOMON"
+      stamp="JEXOS.IO"
+      caption="Seeking the enduring role of humanity on the other side of the singularity event horizon."
+    />
 
     <div class="ms-span-12 ms-section-bar">
       <span>SECTION 01 // <strong>MONOGRAPH ARCHIVE</strong></span>
