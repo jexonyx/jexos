@@ -118,11 +118,17 @@
       "evidence": "pnpm ms-audit exited 0 (0 blockers, 0 warnings)",
       "at": "2026-12-24T02:09:16.217Z",
       "actor": "cli"
+    },
+    {
+      "dwId": "DW-3",
+      "evidence": "pnpm verify:integrity exited 0 (0 errors)",
+      "at": "2026-12-24T02:09:16.723Z",
+      "actor": "cli"
     }
   ],
   "deployEvidence": [],
   "createdAt": "2026-12-24T02:06:31.670Z",
-  "updatedAt": "2026-12-24T02:09:16.217Z",
+  "updatedAt": "2026-12-24T02:09:16.723Z",
   "history": [
     {
       "at": "2026-12-24T02:06:31.670Z",
@@ -158,6 +164,12 @@
       "at": "2026-12-24T02:09:16.217Z",
       "op": "prove",
       "note": "DW-2: pnpm ms-audit exited 0 (0 blockers, 0 warnings)",
+      "actor": "cli"
+    },
+    {
+      "at": "2026-12-24T02:09:16.723Z",
+      "op": "prove",
+      "note": "DW-3: pnpm verify:integrity exited 0 (0 errors)",
       "actor": "cli"
     }
   ],
