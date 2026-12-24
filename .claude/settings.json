@@ -43,7 +43,8 @@
       "Bash(gh pr checks)",
       "Bash(gh pr checks *)",
       "Bash(gh pr list)",
-      "Bash(gh pr list *)"
+      "Bash(gh pr list *)",
+      "Bash(gh pr merge *)"
     ],
     "ask": [
       "Bash(pnpm lockdown:bots)",
@@ -54,8 +55,6 @@
       "Bash(cf rulesets *)",
       "Bash(git push)",
       "Bash(git push *)",
-      "Bash(gh pr merge)",
-      "Bash(gh pr merge *)",
       "Read(**/.env)",
       "Read(**/.env.*)",
       "Read(**/.dev.vars)",

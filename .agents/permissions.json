@@ -22,7 +22,8 @@
       "command(pnpm gnomon)",
       "command(gh pr view)",
       "command(gh pr checks)",
-      "command(gh pr list)"
+      "command(gh pr list)",
+      "command(gh pr merge)"
     ],
     "ask": [
       "command(pnpm lockdown:bots)",
@@ -30,7 +31,6 @@
       "command(regex:^cf\\s+bot-management\\b.*)",
       "command(regex:^cf\\s+rulesets\\b.*)",
       "command(git push)",
-      "command(gh pr merge)",
       "read_file(**/.env)",
       "read_file(**/.env.*)",
       "read_file(**/.dev.vars)",

@@ -15,8 +15,8 @@
 3. Run deterministic verification suite: `pnpm format:check`, `pnpm ms-audit`, `pnpm verify:integrity`, `pnpm typecheck`, `pnpm build`, `pnpm verify:visual`, `pnpm harness:check`.
 4. Run applicable semantic reviewers (`editorial-red-pen`, `surface-critic`).
 5. Record satisfied `before_merge` proofs (`pnpm gnomon prove GNM-NNN --dw DW-n --evidence "..."`).
-6. Commit with `GNM-NNN: <imperative summary>` (Prettier formats staged files automatically), push branch, and open PR with title `GNM-NNN: <summary>`, a filled `## Proof` table, and `Closes GNM-NNN` (or `Refs GNM-NNN` if any `after_deploy` row exists).
-7. Transition task to `in_review` and sync ledger (`pnpm gnomon sync`).
+6. Commit with `GNM-NNN: <imperative summary>` (Prettier formats staged files automatically), push branch, open PR with title `GNM-NNN: <summary>`, a filled `## Proof` table, and `Closes GNM-NNN` (or `Refs GNM-NNN` if any `after_deploy` row exists), and queue auto-merge (`gh pr merge --auto --squash`).
+7. Transition task to `in_review` and sync ledger (`pnpm gnomon sync`). Once `PR Gate` passes, GitHub automatically squash-merges into `main` and triggers `.github/workflows/release.yml`.
 
 ## 3. Post-Merge Release & Phase B Closeout
 

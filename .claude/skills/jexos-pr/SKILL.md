@@ -46,6 +46,7 @@ Ensure every pull request landing on `main` carries complete deterministic proof
      - Use **`Closes GNM-NNN`** only if **zero** `DW-n` rows have `when: "after_deploy"`.
      - Use **`Refs GNM-NNN`** if **any** `DW-n` row has `when: "after_deploy"`.
    - Open PR with title `GNM-NNN: <summary>`, the single directive line, and a filled `## Proof` Markdown table (`| ID | Check | Proof |`).
+   - Queue squash auto-merge immediately (`gh pr merge --auto --squash`) so GitHub merges automatically as soon as `PR Gate` passes.
    - Transition task (`pnpm gnomon transition <GNM-NNN> in_review`) and sync (`pnpm gnomon sync`).
 7. **Post-Merge Release:**
    Never run local `cf deploy`. Merging to `main` triggers `.github/workflows/release.yml`, which deploys `jexos.io`, runs `pnpm verify:live`, and stamps deploy evidence onto `gnomon-ledger`.

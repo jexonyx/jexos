@@ -19,6 +19,7 @@
     { "effect": "allow", "surface": "shell_prefix", "prefix": "gh pr view" },
     { "effect": "allow", "surface": "shell_prefix", "prefix": "gh pr checks" },
     { "effect": "allow", "surface": "shell_prefix", "prefix": "gh pr list" },
+    { "effect": "allow", "surface": "shell_prefix", "prefix": "gh pr merge", "allowBare": false },
 
     { "effect": "ask", "surface": "shell_prefix", "prefix": "pnpm lockdown:bots" },
     { "effect": "ask", "surface": "shell_prefix", "prefix": "pnpm lockdown:previews" },
@@ -35,7 +36,6 @@
       "agyRegex": "^cf\\s+rulesets\\b.*"
     },
     { "effect": "ask", "surface": "shell_prefix", "prefix": "git push" },
-    { "effect": "ask", "surface": "shell_prefix", "prefix": "gh pr merge" },
     {
       "effect": "ask",
       "surface": "file_read",
