@@ -112,11 +112,17 @@
       "evidence": "pnpm harness:check exited 0 (13/13 parity tests + agy plugin validate --strict)",
       "at": "2026-12-24T02:09:15.714Z",
       "actor": "cli"
+    },
+    {
+      "dwId": "DW-2",
+      "evidence": "pnpm ms-audit exited 0 (0 blockers, 0 warnings)",
+      "at": "2026-12-24T02:09:16.217Z",
+      "actor": "cli"
     }
   ],
   "deployEvidence": [],
   "createdAt": "2026-12-24T02:06:31.670Z",
-  "updatedAt": "2026-12-24T02:09:15.714Z",
+  "updatedAt": "2026-12-24T02:09:16.217Z",
   "history": [
     {
       "at": "2026-12-24T02:06:31.670Z",
@@ -146,6 +152,12 @@
       "at": "2026-12-24T02:09:15.714Z",
       "op": "prove",
       "note": "DW-1: pnpm harness:check exited 0 (13/13 parity tests + agy plugin validate --strict)",
+      "actor": "cli"
+    },
+    {
+      "at": "2026-12-24T02:09:16.217Z",
+      "op": "prove",
+      "note": "DW-2: pnpm ms-audit exited 0 (0 blockers, 0 warnings)",
       "actor": "cli"
     }
   ],
