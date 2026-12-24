@@ -363,8 +363,7 @@ function renderContainmentGate(
     const n = sim.nuclei[i];
     const px = n.x * w;
     const py = n.y * h;
-    const isOutside =
-      px < gate.left || px > gate.right || py < gate.top || py > gate.bottom;
+    const isOutside = px < gate.left || px > gate.right || py < gate.top || py > gate.bottom;
     if (!isOutside) continue;
 
     const anchorX = Math.max(gate.left, Math.min(gate.right, px));
@@ -764,7 +763,8 @@ export const SpecimenChamber = forwardRef<SpecimenChamberHandle, SpecimenChamber
         for (let i = 0; i < ELEVATION_ISOCONTOURS.length; i++) {
           const iso = ELEVATION_ISOCONTOURS[i];
           const isPrimaryMembrane = i === 1;
-          ctx.strokeStyle = isPrimaryMembrane || i === 4 ? palette.accentOrganic : palette.accentOrganicStroke;
+          ctx.strokeStyle =
+            isPrimaryMembrane || i === 4 ? palette.accentOrganic : palette.accentOrganicStroke;
           ctx.lineWidth = isPrimaryMembrane ? 2 : i === 0 ? 1 : 1.15;
           drawIsocontour(ctx, sim.field, GRID_COLS, GRID_ROWS, w, h, iso);
         }
@@ -841,11 +841,7 @@ export const SpecimenChamber = forwardRef<SpecimenChamberHandle, SpecimenChamber
             </figcaption>
           </div>
         ) : (
-          <div
-            ref={wrapRef}
-            className="ms-chamber-canvas-wrap"
-            style={customHeightStyle}
-          >
+          <div ref={wrapRef} className="ms-chamber-canvas-wrap" style={customHeightStyle}>
             <canvas
               ref={canvasRef}
               className="ms-chamber-canvas"
@@ -934,11 +930,7 @@ export const SpecimenChamber = forwardRef<SpecimenChamberHandle, SpecimenChamber
               {gateLocked ? 'UNLOCK GATE' : 'LOCK GATE'}
             </button>
 
-            <button
-              type="button"
-              className="ms-btn"
-              onClick={() => injectPulse(0.5, 0.5)}
-            >
+            <button type="button" className="ms-btn" onClick={() => injectPulse(0.5, 0.5)}>
               INJECT PULSE
             </button>
 
@@ -951,7 +943,9 @@ export const SpecimenChamber = forwardRef<SpecimenChamberHandle, SpecimenChamber
                 const next = !fallbackMode;
                 setFallbackMode(next);
                 emitTelemetry(
-                  next ? 'RENDER_MODE -> ARCHIVAL SVG PLATE' : 'RENDER_MODE -> LIVE MARCHING SQUARES',
+                  next
+                    ? 'RENDER_MODE -> ARCHIVAL SVG PLATE'
+                    : 'RENDER_MODE -> LIVE MARCHING SQUARES',
                   'organic'
                 );
               }}

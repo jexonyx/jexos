@@ -98,7 +98,9 @@ export function EquationSlab({
             data-active={copied ? 'true' : 'false'}
             onClick={handleCopyTex}
             aria-live="polite"
-            aria-label={copied ? 'LaTeX source copied to clipboard' : 'Copy LaTeX source to clipboard'}
+            aria-label={
+              copied ? 'LaTeX source copied to clipboard' : 'Copy LaTeX source to clipboard'
+            }
           >
             {copied ? '[COPIED TEX]' : '[COPY TEX]'}
           </button>
@@ -111,10 +113,7 @@ export function EquationSlab({
             KATEX RENDER ERROR: {rendered.error}
           </div>
         ) : (
-          <div
-            className="ms-equation-math"
-            dangerouslySetInnerHTML={{ __html: rendered.html }}
-          />
+          <div className="ms-equation-math" dangerouslySetInnerHTML={{ __html: rendered.html }} />
         )}
         {equationNumber && <span className="ms-equation-tag">{equationNumber}</span>}
       </div>

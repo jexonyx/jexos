@@ -7,6 +7,7 @@
 ---
 
 ## 1. Purpose
+
 Long-form technical essays frequently require supporting proof—a JSON lock file, an OPA Rego policy rule, a benchmark table, or a formal caveat—that is too dense for a 3-line `MarginNote` yet too disruptive to dump inline into a 66ch reading column.
 
 The **Cantilevered Margin Slab** solves this by remaining completely flat and invisible at rest, then projecting a heavy, opaque concrete slab out over the margin when the reader clicks an Oxblood citation marker.
@@ -27,10 +28,10 @@ The **Cantilevered Margin Slab** solves this by remaining completely flat and in
 
 ## 3. Chromatic & Structural Anatomy
 
-| Element | Token / Rule | Behavior |
-| :--- | :--- | :--- |
-| **Inline Citation Trigger** | `--accent-signal` (Oxblood) | Monospace bracketed index (`[01]`), hairline bottom rule; inverts to solid Oxblood fill when active |
-| **Slab Ground** | `--surface-elevated` | Solid, opaque travertine (`#F2EFEA`) or basalt (`#1F201E`) — never translucent |
-| **Slab Perimeter** | `1px solid var(--border-strong)` | Crisp `0px` corner frame with a `3px` top structural beam in Oxblood (`signal`) or Phthalo (`organic`) |
-| **Raking Shadow** | `10px 10px 0px var(--shadow-cantilever)` | Solid mineral offset shadow simulating directional sunlight across cast concrete |
-| **Motion** | `--motion-snap` (`140ms cubic-bezier(0.2, 0, 0, 1)`) | Mechanical architectural extension—zero bounce, zero elastic overshoot |
+| Element                     | Token / Rule                                         | Behavior                                                                                               |
+| :-------------------------- | :--------------------------------------------------- | :----------------------------------------------------------------------------------------------------- |
+| **Inline Citation Trigger** | `--accent-signal` (Oxblood)                          | Monospace bracketed index (`[01]`), hairline bottom rule; inverts to solid Oxblood fill when active    |
+| **Slab Ground**             | `--surface-elevated`                                 | Solid, opaque travertine (`#F2EFEA`) or basalt (`#1F201E`) — never translucent                         |
+| **Slab Perimeter**          | `1px solid var(--border-strong)`                     | Crisp `0px` corner frame with a `3px` top structural beam in Oxblood (`signal`) or Phthalo (`organic`) |
+| **Raking Shadow**           | `10px 10px 0px var(--shadow-cantilever)`             | Solid mineral offset shadow simulating directional sunlight across cast concrete                       |
+| **Motion**                  | `--motion-snap` (`140ms cubic-bezier(0.2, 0, 0, 1)`) | Mechanical architectural extension—zero bounce, zero elastic overshoot                                 |

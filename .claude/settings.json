@@ -1,0 +1,172 @@
+{
+  "attribution": {
+    "commit": "",
+    "pr": "",
+    "sessionUrl": false
+  },
+  "permissions": {
+    "allow": [
+      "Bash(git status)",
+      "Bash(git status *)",
+      "Bash(git diff)",
+      "Bash(git diff *)",
+      "Bash(git log)",
+      "Bash(git log *)",
+      "Bash(git branch)",
+      "Bash(git branch *)",
+      "Bash(git fetch)",
+      "Bash(git fetch *)",
+      "Bash(pnpm typecheck)",
+      "Bash(pnpm typecheck *)",
+      "Bash(pnpm build)",
+      "Bash(pnpm build *)",
+      "Bash(pnpm ms-audit)",
+      "Bash(pnpm ms-audit *)",
+      "Bash(pnpm verify:integrity)",
+      "Bash(pnpm verify:integrity *)",
+      "Bash(pnpm verify:visual)",
+      "Bash(pnpm verify:visual *)",
+      "Bash(pnpm format)",
+      "Bash(pnpm format *)",
+      "Bash(pnpm format:check)",
+      "Bash(pnpm format:check *)",
+      "Bash(pnpm generate:brand)",
+      "Bash(pnpm generate:brand *)",
+      "Bash(pnpm harness:check)",
+      "Bash(pnpm harness:check *)",
+      "Bash(pnpm harness:compile)",
+      "Bash(pnpm harness:compile *)",
+      "Bash(pnpm gnomon)",
+      "Bash(pnpm gnomon *)",
+      "Bash(gh pr view)",
+      "Bash(gh pr view *)",
+      "Bash(gh pr checks)",
+      "Bash(gh pr checks *)",
+      "Bash(gh pr list)",
+      "Bash(gh pr list *)"
+    ],
+    "ask": [
+      "Bash(pnpm lockdown:bots)",
+      "Bash(pnpm lockdown:bots *)",
+      "Bash(pnpm lockdown:previews)",
+      "Bash(pnpm lockdown:previews *)",
+      "Bash(cf bot-management *)",
+      "Bash(cf rulesets *)",
+      "Bash(git push)",
+      "Bash(git push *)",
+      "Bash(gh pr merge)",
+      "Bash(gh pr merge *)",
+      "Read(**/.env)",
+      "Read(**/.env.*)",
+      "Read(**/.dev.vars)",
+      "Read(**/.dev.vars.*)",
+      "Read(**/*.pem)"
+    ],
+    "deny": [
+      "Bash(pnpm deploy)",
+      "Bash(pnpm deploy *)",
+      "Bash(cf deploy*)",
+      "Bash(gh pr merge *--admin*)",
+      "Bash(git commit *--no-verify*)"
+    ]
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/tools/agent-harness/adapters/claude-code/claude-hook-entry.mjs\" task-context-inject",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/tools/agent-harness/adapters/claude-code/claude-hook-entry.mjs\" task-context-inject",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/tools/agent-harness/adapters/claude-code/claude-hook-entry.mjs\" ledger-guard",
+            "timeout": 10
+          },
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/tools/agent-harness/adapters/claude-code/claude-hook-entry.mjs\" lineage-gate",
+            "timeout": 10
+          },
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/tools/agent-harness/adapters/claude-code/claude-hook-entry.mjs\" commit-msg-gate",
+            "timeout": 10
+          },
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/tools/agent-harness/adapters/claude-code/claude-hook-entry.mjs\" format-on-commit",
+            "timeout": 30
+          },
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/tools/agent-harness/adapters/claude-code/claude-hook-entry.mjs\" merge-deploy-gate",
+            "timeout": 15
+          },
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/tools/agent-harness/adapters/claude-code/claude-hook-entry.mjs\" ship-proof-gate",
+            "timeout": 20
+          }
+        ]
+      },
+      {
+        "matcher": "Edit|Write|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/tools/agent-harness/adapters/claude-code/claude-hook-entry.mjs\" ledger-guard",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/tools/agent-harness/adapters/claude-code/claude-hook-entry.mjs\" marrowstone-audit",
+            "timeout": 15
+          },
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/tools/agent-harness/adapters/claude-code/claude-hook-entry.mjs\" site-integrity",
+            "timeout": 15
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/tools/agent-harness/adapters/claude-code/claude-hook-entry.mjs\" ship-proof-gate",
+            "timeout": 20
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "rules": [
+    { "effect": "allow", "surface": "shell_prefix", "prefix": "git status" },
+    { "effect": "allow", "surface": "shell_prefix", "prefix": "git diff" },
+    { "effect": "allow", "surface": "shell_prefix", "prefix": "git log" },
+    { "effect": "allow", "surface": "shell_prefix", "prefix": "git branch" },
+    { "effect": "allow", "surface": "shell_prefix", "prefix": "git fetch" },
+    { "effect": "allow", "surface": "shell_prefix", "prefix": "pnpm typecheck" },
+    { "effect": "allow", "surface": "shell_prefix", "prefix": "pnpm build" },
+    { "effect": "allow", "surface": "shell_prefix", "prefix": "pnpm ms-audit" },
+    { "effect": "allow", "surface": "shell_prefix", "prefix": "pnpm verify:integrity" },
+    { "effect": "allow", "surface": "shell_prefix", "prefix": "pnpm verify:visual" },
+    { "effect": "allow", "surface": "shell_prefix", "prefix": "pnpm format" },
+    { "effect": "allow", "surface": "shell_prefix", "prefix": "pnpm format:check" },
+    { "effect": "allow", "surface": "shell_prefix", "prefix": "pnpm generate:brand" },
+    { "effect": "allow", "surface": "shell_prefix", "prefix": "pnpm harness:check" },
+    { "effect": "allow", "surface": "shell_prefix", "prefix": "pnpm harness:compile" },
+    { "effect": "allow", "surface": "shell_prefix", "prefix": "pnpm gnomon" },
+    { "effect": "allow", "surface": "shell_prefix", "prefix": "gh pr view" },
+    { "effect": "allow", "surface": "shell_prefix", "prefix": "gh pr checks" },
+    { "effect": "allow", "surface": "shell_prefix", "prefix": "gh pr list" },
+
+    { "effect": "ask", "surface": "shell_prefix", "prefix": "pnpm lockdown:bots" },
+    { "effect": "ask", "surface": "shell_prefix", "prefix": "pnpm lockdown:previews" },
+    {
+      "effect": "ask",
+      "surface": "shell_wildcard",
+      "claudeGlob": "cf bot-management *",
+      "agyRegex": "^cf\\s+bot-management\\b.*"
+    },
+    {
+      "effect": "ask",
+      "surface": "shell_wildcard",
+      "claudeGlob": "cf rulesets *",
+      "agyRegex": "^cf\\s+rulesets\\b.*"
+    },
+    { "effect": "ask", "surface": "shell_prefix", "prefix": "git push" },
+    { "effect": "ask", "surface": "shell_prefix", "prefix": "gh pr merge" },
+    {
+      "effect": "ask",
+      "surface": "file_read",
+      "globs": ["**/.env", "**/.env.*", "**/.dev.vars", "**/.dev.vars.*", "**/*.pem"]
+    },
+
+    { "effect": "deny", "surface": "shell_prefix", "prefix": "pnpm deploy" },
+    {
+      "effect": "deny",
+      "surface": "shell_wildcard",
+      "claudeGlob": "cf deploy*",
+      "agyRegex": "^cf\\s+deploy\\b.*"
+    },
+    {
+      "effect": "deny",
+      "surface": "shell_wildcard",
+      "claudeGlob": "gh pr merge *--admin*",
+      "agyRegex": "^gh\\s+pr\\s+merge\\b.*--admin\\b.*"
+    },
+    {
+      "effect": "deny",
+      "surface": "shell_wildcard",
+      "claudeGlob": "git commit *--no-verify*",
+      "agyRegex": "^git\\b.*\\bcommit\\b.*--no-verify\\b.*"
+    }
+  ]
+}

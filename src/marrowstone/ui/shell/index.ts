@@ -1,8 +1,4 @@
-export {
-  SpineNav,
-  type SpineNavItem,
-  type SpineNavProps,
-} from './SpineNav.js';
+export { SpineNav, type SpineNavItem, type SpineNavProps } from './SpineNav.js';
 
 export {
   CommandPalette,

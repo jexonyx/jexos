@@ -1,0 +1,84 @@
+name: PR Gate
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, edited, reopened, synchronize, labeled, unlabeled]
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  lineage-and-harness:
+    name: Lineage, Ledger & Dual-Driver Harness Parity
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Fetch gnomon-ledger branch (if present)
+        run: git fetch origin gnomon-ledger:gnomon-ledger || true
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - uses: pnpm/action-setup@v4
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Verify PR lineage & Phase A DW-n proofs
+        env:
+          PR_BRANCH: ${{ github.head_ref }}
+          PR_TITLE: ${{ github.event.pull_request.title }}
+          PR_BODY: ${{ github.event.pull_request.body }}
+          PR_LABELS: ${{ join(github.event.pull_request.labels.*.name, ',') }}
+          PR_AUTHOR_TYPE: ${{ github.event.pull_request.user.type }}
+        run: node .github/scripts/check-pr-gnomon.mjs
+
+      - name: Verify sharded gnomon-ledger DAG & schema
+        run: pnpm gnomon verify
+
+      - name: Verify dual-driver harness parity & compiled surfaces
+        run: pnpm harness:check
+
+  build-and-visual:
+    name: Format, Audit, Build & Visual Parity
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - uses: pnpm/action-setup@v4
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Prettier formatting check
+        run: pnpm format:check
+
+      - name: Marrowstone deterministic contract audit (MS-AUD-001..012)
+        run: pnpm ms-audit
+
+      - name: Site integrity & 3-way bot/privacy lockdown parity
+        run: pnpm verify:integrity
+
+      - name: Typecheck & Production Build
+        run: |
+          pnpm typecheck
+          pnpm build
+
+      - name: Re-run site integrity against built dist/rss.xml
+        run: pnpm verify:integrity
+
+      - name: Install Playwright Chromium
+        run: pnpm exec playwright install --with-deps chromium
+
+      - name: Visual & Behavioral Parity Matrix (Daylight / Subterranean / Mobile / Print)
+        run: pnpm verify:visual

@@ -100,7 +100,12 @@ const pageTitle = `${title} — JEXOS`;
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
-    <link rel="alternate" type="application/rss+xml" title="JEXOS — Monographs RSS" href="/rss.xml" />
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title="JEXOS — Monographs RSS"
+      href="/rss.xml"
+    />
 
     <!-- Open Graph / Text & Messenger Link Previews (iMessage, WhatsApp, Slack, Signal, Discord) -->
     <meta property="og:type" content={ogType} />
@@ -139,8 +144,7 @@ const pageTitle = `${title} — JEXOS`;
         } catch (_err) {
           saved = null;
         }
-        var resolved =
-          saved === 'daylight' || saved === 'subterranean' ? saved : defaultSurface;
+        var resolved = saved === 'daylight' || saved === 'subterranean' ? saved : defaultSurface;
         document.documentElement.dataset.surface = resolved;
       })();
     </script>

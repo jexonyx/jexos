@@ -75,7 +75,9 @@ const commandHeadings: CommandHeading[] = headings.map((heading) => ({
     </header>
 
     <aside class="ms-span-4 ms-cell ms-cell-right" aria-label="Monograph contents">
-      <div class="ms-section-kicker" data-tone="signal">DOCUMENT INDEX</div>
+      <div class="ms-section-kicker" data-tone="signal">
+        DOCUMENT INDEX
+      </div>
       {headings.length > 0 ? (
         <ol class="ms-monograph-toc">
           {headings.map((heading) => (
@@ -99,10 +101,7 @@ const commandHeadings: CommandHeading[] = headings.map((heading) => ({
       <div class="ms-monograph-nav-cell">
         <span class="ms-monograph-nav-label">← ARCHIVE / NEWER SPECIMEN</span>
         {newer ? (
-          <a
-            class="ms-monograph-nav-title"
-            href={`/monographs/${newer.id.replace(/\.mdx?$/, '')}`}
-          >
+          <a class="ms-monograph-nav-title" href={`/monographs/${newer.id.replace(/\.mdx?$/, '')}`}>
             {newer.data.idCode} // {newer.data.title}
           </a>
         ) : (
@@ -115,10 +114,7 @@ const commandHeadings: CommandHeading[] = headings.map((heading) => ({
       <div class="ms-monograph-nav-cell">
         <span class="ms-monograph-nav-label">NEXT SPECIMEN / LAB →</span>
         {older ? (
-          <a
-            class="ms-monograph-nav-title"
-            href={`/monographs/${older.id.replace(/\.mdx?$/, '')}`}
-          >
+          <a class="ms-monograph-nav-title" href={`/monographs/${older.id.replace(/\.mdx?$/, '')}`}>
             {older.data.idCode} // {older.data.title}
           </a>
         ) : (

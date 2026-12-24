@@ -11,12 +11,7 @@ export {
   fillIsocontour,
   sampleFieldGradient,
 } from './marchingSquares.js';
-export {
-  seedNuclei,
-  computeGateBounds,
-  stepNuclei,
-  applyPulseImpulse,
-} from './physics.js';
+export { seedNuclei, computeGateBounds, stepNuclei, applyPulseImpulse } from './physics.js';
 export type {
   SpecimenTelemetryTone,
   SpecimenTelemetryCallback,

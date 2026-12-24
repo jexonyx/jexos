@@ -17,10 +17,7 @@ export default defineConfig({
   // Keep HTML-style whitespace; the Astro 7 default ('jsx') drops spaces between inline elements.
   compressHTML: true,
 
-  integrations: [
-    react(),
-    mdx(),
-  ],
+  integrations: [react(), mdx()],
 
   markdown: {
     processor: unified({

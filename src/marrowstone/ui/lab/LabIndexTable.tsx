@@ -27,12 +27,7 @@ export interface LabIndexTableProps {
   className?: string;
 }
 
-const STATUS_FILTERS: readonly LabStatusFilter[] = [
-  'ALL',
-  'ACTIVE',
-  'EXPERIMENTAL',
-  'ARCHIVED',
-];
+const STATUS_FILTERS: readonly LabStatusFilter[] = ['ALL', 'ACTIVE', 'EXPERIMENTAL', 'ARCHIVED'];
 
 const STATUS_ORDER: Record<LabProjectStatus, number> = {
   ACTIVE: 0,
@@ -150,11 +145,7 @@ export function LabIndexTable({
 
   const renderSortHeader = (label: string, key: LabSortKey) => {
     const isSorted = sortKey === key;
-    const ariaSort = isSorted
-      ? sortDirection === 'asc'
-        ? 'ascending'
-        : 'descending'
-      : 'none';
+    const ariaSort = isSorted ? (sortDirection === 'asc' ? 'ascending' : 'descending') : 'none';
     const indicator = isSorted ? (sortDirection === 'asc' ? '▲' : '▼') : '·';
 
     return (
@@ -199,7 +190,8 @@ export function LabIndexTable({
           })}
         </div>
         <span className="ms-table-count">
-          ENTRIES: {String(visibleRows.length).padStart(2, '0')} / {String(rows.length).padStart(2, '0')}
+          ENTRIES: {String(visibleRows.length).padStart(2, '0')} /{' '}
+          {String(rows.length).padStart(2, '0')}
         </span>
       </div>
 
@@ -270,18 +262,12 @@ export function LabIndexTable({
                               )}
                               <div className="ms-table-detail-links">
                                 {row.href && (
-                                  <a
-                                    href={row.href}
-                                    onClick={(e) => e.stopPropagation()}
-                                  >
+                                  <a href={row.href} onClick={(e) => e.stopPropagation()}>
                                     OPEN PROJECT ↗
                                   </a>
                                 )}
                                 {row.repo && (
-                                  <a
-                                    href={row.repo}
-                                    onClick={(e) => e.stopPropagation()}
-                                  >
+                                  <a href={row.repo} onClick={(e) => e.stopPropagation()}>
                                     SOURCE REPO ↗
                                   </a>
                                 )}

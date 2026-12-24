@@ -25,12 +25,14 @@ body {
   min-height: 100vh;
   background-color: var(--surface-canvas);
   color: var(--ink-primary);
-  transition: background-color var(--motion-snap), color var(--motion-snap);
+  transition:
+    background-color var(--motion-snap),
+    color var(--motion-snap);
 }
 
 /* Subtle mineral grain overlay (whitelisted by MS-AUD-003) */
 body::after {
-  content: "";
+  content: '';
   position: fixed;
   inset: 0;
   pointer-events: none;
@@ -45,7 +47,9 @@ a {
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;
-  transition: color var(--motion-snap), background-color var(--motion-snap);
+  transition:
+    color var(--motion-snap),
+    background-color var(--motion-snap);
 }
 
 a:hover {
@@ -146,7 +150,7 @@ a:hover {
   }
 
   .ms-cantilever-slab,
-  .ms-cantilever-slab[data-mode="cantilevered"] {
+  .ms-cantilever-slab[data-mode='cantilevered'] {
     position: static !important;
     margin: 12px 0 !important;
     width: 100% !important;

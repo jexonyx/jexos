@@ -97,7 +97,11 @@ function findNodeById(nodes: ArchitectureNode[], id: string): ArchitectureNode |
   return undefined;
 }
 
-function findPathById(nodes: ArchitectureNode[], id: string, trail: string[] = []): string[] | null {
+function findPathById(
+  nodes: ArchitectureNode[],
+  id: string,
+  trail: string[] = []
+): string[] | null {
   for (const node of nodes) {
     const next = [...trail, node.id];
     if (node.id === id) return next;
@@ -276,11 +280,22 @@ export function ArchitectureTree({
           break;
       }
     },
-    [visibleIndexById, visibleItems, focusNodeById, gatesOnly, expandedIds, toggleExpand, selectNode]
+    [
+      visibleIndexById,
+      visibleItems,
+      focusNodeById,
+      gatesOnly,
+      expandedIds,
+      toggleExpand,
+      selectNode,
+    ]
   );
 
   const renderTreeBranch = (branchNodes: ArchitectureNode[], depth: number) => (
-    <ul className={depth === 0 ? 'ms-tree-list' : 'ms-tree-children'} role={depth === 0 ? undefined : 'group'}>
+    <ul
+      className={depth === 0 ? 'ms-tree-list' : 'ms-tree-children'}
+      role={depth === 0 ? undefined : 'group'}
+    >
       {branchNodes.map((node) => {
         const hasChildren = Boolean(node.children && node.children.length > 0);
         const isExpanded = hasChildren && expandedIds.has(node.id);
@@ -326,7 +341,10 @@ export function ArchitectureTree({
                 <span className="ms-tree-node-id">{node.id}</span>
               </button>
             </div>
-            {hasChildren && isExpanded && node.children && renderTreeBranch(node.children, depth + 1)}
+            {hasChildren &&
+              isExpanded &&
+              node.children &&
+              renderTreeBranch(node.children, depth + 1)}
           </li>
         );
       })}
@@ -409,9 +427,7 @@ export function ArchitectureTree({
                 >
                   {selectedNode.kind} // {selectedNode.id}
                 </span>
-                <span className="ms-tree-inspector-path">
-                  PATH: {selectedPath.join(' / ')}
-                </span>
+                <span className="ms-tree-inspector-path">PATH: {selectedPath.join(' / ')}</span>
               </div>
 
               <h3 className="ms-tree-inspector-title">{selectedNode.label}</h3>

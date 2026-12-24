@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+# .githooks/commit-msg
+# Enforces `GNM-NNN: <imperative summary>` commit subjects locally (activate via: git config core.hooksPath .githooks).
+set -euo pipefail
+
+msg_file="${1:?missing commit-msg file}"
+# Strip `#` comments and `git commit -v` scissors line so commented branch templates never cause false passes.
+subject="$(awk '/^# -+ >8 -+$/ { exit } !/^#/ && NF { print; exit }' "$msg_file")"
+
+if [[ -z "$subject" ]]; then
+  exit 0
+fi
+
+if [[ "${GNOMON_ALLOW_ANY_COMMIT:-0}" == "1" ]]; then
+  exit 0
+fi
+
+if [[ "$subject" =~ ^(GNM-[0-9]{3,}:\ .+|Merge\ |Revert\ |fixup!\ |squash!\ |amend!\ ) ]]; then
+  exit 0
+fi
+
+echo "commit-msg: subject '$subject' must start with 'GNM-NNN: <imperative summary>'." >&2
+echo "  (Set GNOMON_ALLOW_ANY_COMMIT=1 only for break-glass bootstrap commits.)" >&2
+exit 1

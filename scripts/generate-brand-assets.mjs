@@ -114,12 +114,23 @@ function extractEmblemInner(svgText, forceDark = true) {
     inner = inner
       .replace(/@media\s*\(prefers-color-scheme:\s*dark\)\s*\{([\s\S]*?)\}\s*(?=<\/style>)/i, '$1')
       .replace(/\.mode-light\s*\{[^}]*\}/gi, '')
-      .replace(/\.mode-dark\s*\{\s*display:\s*none;\s*\}/gi, '.mode-light { display: none; } .mode-dark { display: inline; }');
+      .replace(
+        /\.mode-dark\s*\{\s*display:\s*none;\s*\}/gi,
+        '.mode-light { display: none; } .mode-dark { display: inline; }'
+      );
   }
   return inner.trim();
 }
 
-function buildOgCardSvg({ kicker, title, subtitle, metaStrip, routeLabel, tags = [], emblemInner }) {
+function buildOgCardSvg({
+  kicker,
+  title,
+  subtitle,
+  metaStrip,
+  routeLabel,
+  tags = [],
+  emblemInner,
+}) {
   const titleLines = wrapText(title, 26, 3);
   const subtitleLines = wrapText(subtitle, 54, 3);
   const titleFontSize = titleLines.length >= 3 ? 48 : 56;
@@ -245,8 +256,14 @@ function rasterizeSvgToPng(chromeBin, profileDir, svgContent, width, height, out
   const winW = renderW + margin * 2;
   const winH = renderH + margin * 2;
 
-  const tmpHtml = path.join(profileDir, `render-${Date.now()}-${Math.random().toString(16).slice(2)}.html`);
-  const tmpPng = path.join(profileDir, `hi-${Date.now()}-${Math.random().toString(16).slice(2)}.png`);
+  const tmpHtml = path.join(
+    profileDir,
+    `render-${Date.now()}-${Math.random().toString(16).slice(2)}.html`
+  );
+  const tmpPng = path.join(
+    profileDir,
+    `hi-${Date.now()}-${Math.random().toString(16).slice(2)}.png`
+  );
 
   const html = `<!doctype html>
 <html>
@@ -292,21 +309,18 @@ function rasterizeSvgToPng(chromeBin, profileDir, svgContent, width, height, out
   // Center-crop exact renderW x renderH artwork out of the symmetric winW x winH frame
   execFileSync(
     '/usr/bin/sips',
-    [
-      '--cropToHeightWidth',
-      String(renderH),
-      String(renderW),
-      tmpPng,
-      '--out',
-      outputPngPath,
-    ],
+    ['--cropToHeightWidth', String(renderH), String(renderW), tmpPng, '--out', outputPngPath],
     { stdio: 'pipe' }
   );
 
   if (needsDownsample) {
-    execFileSync('/usr/bin/sips', ['-z', String(height), String(width), outputPngPath, '--out', outputPngPath], {
-      stdio: 'pipe',
-    });
+    execFileSync(
+      '/usr/bin/sips',
+      ['-z', String(height), String(width), outputPngPath, '--out', outputPngPath],
+      {
+        stdio: 'pipe',
+      }
+    );
   }
 
   fs.rmSync(tmpPng, { force: true });

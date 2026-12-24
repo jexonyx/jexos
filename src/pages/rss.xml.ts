@@ -3,9 +3,9 @@ import { getCollection } from 'astro:content';
 import type { APIContext } from 'astro';
 
 export async function GET(context: APIContext) {
-  const monographs = (await getCollection('monographs')).sort(
-    (a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime()
-  );
+  const monographs = (await getCollection('monographs'))
+    .filter((post) => post.data.status !== 'DRAFT')
+    .sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime());
 
   return rss({
     title: 'JEXOS — Monographs',

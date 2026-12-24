@@ -22,7 +22,10 @@
   line-height: 1.2;
   cursor: pointer;
   white-space: nowrap;
-  transition: background-color var(--motion-snap), color var(--motion-snap), border-color var(--motion-snap);
+  transition:
+    background-color var(--motion-snap),
+    color var(--motion-snap),
+    border-color var(--motion-snap);
 }
 
 .ms-btn:hover:not(:disabled) {
@@ -36,14 +39,14 @@
   cursor: not-allowed;
 }
 
-.ms-btn[data-active="true"] {
+.ms-btn[data-active='true'] {
   background-color: var(--accent-organic);
   color: var(--ink-on-accent);
   border-color: var(--accent-organic);
 }
 
-.ms-btn[data-tone="signal"]:hover:not(:disabled),
-.ms-btn[data-tone="signal"][data-active="true"] {
+.ms-btn[data-tone='signal']:hover:not(:disabled),
+.ms-btn[data-tone='signal'][data-active='true'] {
   background-color: var(--accent-signal);
   color: var(--ink-on-accent);
   border-color: var(--accent-signal);
@@ -66,13 +69,13 @@
   white-space: nowrap;
 }
 
-.ms-badge[data-tone="organic"] {
+.ms-badge[data-tone='organic'] {
   border-color: var(--accent-organic);
   color: var(--accent-organic);
   background-color: var(--accent-organic-fill);
 }
 
-.ms-badge[data-tone="signal"] {
+.ms-badge[data-tone='signal'] {
   border-color: var(--accent-signal);
   color: var(--accent-signal);
   background-color: var(--accent-signal-fill);
@@ -130,7 +133,9 @@
   background: var(--ink-primary);
   border: 1px solid var(--ink-primary);
   border-radius: 0px;
-  transition: background-color var(--motion-snap), border-color var(--motion-snap);
+  transition:
+    background-color var(--motion-snap),
+    border-color var(--motion-snap);
 }
 
 .ms-slider:hover::-webkit-slider-thumb,
@@ -153,7 +158,9 @@
   background: var(--ink-primary);
   border: 1px solid var(--ink-primary);
   border-radius: 0px;
-  transition: background-color var(--motion-snap), border-color var(--motion-snap);
+  transition:
+    background-color var(--motion-snap),
+    border-color var(--motion-snap);
 }
 
 .ms-slider:hover::-moz-range-thumb,

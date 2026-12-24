@@ -9,12 +9,14 @@ description: >
 # Marrowstone — Monograph & Dispatch Composer (`ms-monograph-composer`)
 
 ## Purpose
+
 Format natural language, code, LaTeX math, and interactive diagram hooks into clean MDX/HTML that embodies **The Voice of the Archive, Pulse of the Future**.
 
 ---
 
 ## Editorial Voice Rules
-- **Tone:** High-conviction, unhurried, precise, systems-engineered. Think *1974 technical institute publishing from 2040*.
+
+- **Tone:** High-conviction, unhurried, precise, systems-engineered. Think _1974 technical institute publishing from 2040_.
 - **Banned Copy:** No exclamation marks, no hype buzzwords ("game-changing", "revolutionary", "dive in"), no "Welcome to my digital garden", no meta-announcements ("In this post, I will explain...").
 - **Openings:** Lead directly with the thesis or architectural tension in sentence one.
 
@@ -34,8 +36,10 @@ Format natural language, code, LaTeX math, and interactive diagram hooks into cl
    - Wrap code in `CodeSlab` with explicit `LANG` and `FILE PATH` headers.
    - Use standard KaTeX display math (`$$ ... $$`) for formal relationships, paired with a brief plain-language intuition immediately below.
 6. **Interactive Diagrams (`10–12 cols`):**
-   Insert at most **one** `<SpecimenChamber client:visible ... />` per major section to anchor the most abstract concept. Always pair it with a 1-sentence prompt telling the reader what to perturb (e.g., *"Unlock the gate and raise entropy above 0.70 to observe boundary breach."*).
+   Insert at most **one** `<SpecimenChamber client:visible ... />` per major section to anchor the most abstract concept. Always pair it with a 1-sentence prompt telling the reader what to perturb (e.g., _"Unlock the gate and raise entropy above 0.70 to observe boundary breach."_).
+
 ### Deep Proofs & Citations (`CantileveredSlab`)
+
 - Use flat `MarginNote` for brief 1–3 sentence editorial remarks.
 - Use `SlabCitation` (`[REF-01]`) + `CantileveredMarginRail` whenever a citation requires dense supporting evidence (lock-file snippets, policy rules, evaluation JSON, or formal lemmas) that would clutter the 66ch prose column.
 - Always pair every `SlabCitation` with an `<InlineSlabSlot />` beneath its paragraph so `FLAT INLINE` mode degrades seamlessly.

@@ -1,0 +1,28 @@
+{
+  "subagents": [
+    {
+      "name": "editorial-red-pen",
+      "description": "Reviews added or edited prose in monographs, dispatches, dossier, lab entries, and commit messages against Marrowstone editorial voice. Read-only.",
+      "modelTier": "fast",
+      "capabilityProfile": "readonly-git",
+      "claudeColor": "red",
+      "promptFile": "tools/agent-harness/prompts/editorial-red-pen.md"
+    },
+    {
+      "name": "surface-critic",
+      "description": "Semantic visual-craft reviewer for SpecimenChamber artifacts, SVG fallbacks, and Marrowstone UI layouts (80/20 restraint, chromatic discipline, viscous physics). Read-only.",
+      "modelTier": "fast",
+      "capabilityProfile": "readonly-files",
+      "claudeColor": "green",
+      "promptFile": "tools/agent-harness/prompts/surface-critic.md"
+    },
+    {
+      "name": "task-reviewer",
+      "description": "Reviews newly created or updated GNM-NNN tasks for assertable DW-n criteria, bounded scope, hidden dependencies, duplicates, and appropriate after-deploy checks. Read-only.",
+      "modelTier": "fast",
+      "capabilityProfile": "readonly-git",
+      "claudeColor": "orange",
+      "promptFile": "tools/agent-harness/prompts/task-reviewer.md"
+    }
+  ]
+}

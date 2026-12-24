@@ -1,5 +1,5 @@
 /* Tailwind CSS v4 @theme bridge for Marrowstone (Generated) */
-@import "./tokens.css";
+@import './tokens.css';
 
 @theme {
   --color-canvas: var(--surface-canvas);

@@ -1,0 +1,13 @@
+dist/
+.astro/
+.cloudflare/
+node_modules/
+pnpm-lock.yaml
+public/site.webmanifest
+CLAUDE.md
+GEMINI.md
+.claude/settings.json
+.claude/agents/
+.agents/
+test-results/
+playwright-report/
