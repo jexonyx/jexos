@@ -37,6 +37,12 @@ const commandHeadings: CommandHeading[] = headings.map((heading) => ({
   defaultSurface="daylight"
   currentPath={`/monographs/${slug}`}
   headings={commandHeadings}
+  ogType="article"
+  ogImage={`/og/monographs/${slug}.png`}
+  ogImageAlt={`${entry.data.idCode} — ${entry.data.title}`}
+  publishedTime={entry.data.pubDate.toISOString()}
+  articleSection={entry.data.domain}
+  articleTags={entry.data.tags}
 >
   <div class="ms-grid">
     <div class="ms-span-12">

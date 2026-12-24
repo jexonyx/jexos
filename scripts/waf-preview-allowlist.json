@@ -1,0 +1,18 @@
+{
+  "name": "jexos custom firewall rules",
+  "description": "Allow text and messenger link-preview unfurlers past bot-blocking gates while keeping AI and search crawlers blocked.",
+  "rules": [
+    {
+      "action": "skip",
+      "action_parameters": {
+        "ruleset": "current",
+        "phases": [
+          "http_request_sbfm"
+        ]
+      },
+      "description": "Allow text and messenger link-preview fetchers (iMessage, WhatsApp, Slack, Discord, Telegram, Signal, LinkedIn, X)",
+      "enabled": true,
+      "expression": "(http.request.method in {\"GET\" \"HEAD\"}) and (cf.verified_bot_category eq \"Page Preview\" or http.user_agent contains \"Slackbot-LinkExpanding\" or http.user_agent contains \"Slack-ImgProxy\" or http.user_agent contains \"WhatsApp\" or http.user_agent contains \"facebookexternalhit\" or http.user_agent contains \"Discordbot\" or http.user_agent contains \"TelegramBot\" or http.user_agent contains \"Twitterbot\" or http.user_agent contains \"LinkedInBot\" or http.user_agent contains \"MicrosoftPreview\" or http.user_agent contains \"SkypeUriPreview\")"
+    }
+  ]
+}

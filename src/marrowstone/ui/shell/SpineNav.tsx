@@ -1,4 +1,4 @@
-import { useEffect, useId, useState, type MouseEvent } from 'react';
+import { useEffect, useId, useState, type MouseEvent, type ReactNode } from 'react';
 import { useSurface, type SurfaceMode } from '../hooks/useSurface.js';
 import { CMDK_OPEN_EVENT } from './CommandPalette.js';
 
@@ -12,8 +12,10 @@ export interface SpineNavItem {
 }
 
 export interface SpineNavProps {
-  /** Brand label displayed beside the breathing status node */
+  /** Brand label displayed beside the status node or custom brand icon */
   brand: string;
+  /** Optional custom icon element rendered in place of the default status node */
+  brandIcon?: ReactNode;
   /** Optional href for the brand element */
   brandHref?: string;
   /** Optional click handler for the brand element */
@@ -44,6 +46,7 @@ export interface SpineNavProps {
 
 export function SpineNav({
   brand,
+  brandIcon,
   brandHref,
   onBrandClick,
   items,
@@ -136,12 +139,12 @@ export function SpineNav({
               : undefined
           }
         >
-          <span className="ms-status-node" aria-hidden="true" />
+          {brandIcon ?? <span className="ms-status-node" aria-hidden="true" />}
           <span className="ms-spine-brand-label">{brand}</span>
         </a>
       ) : (
         <div className="ms-spine-brand">
-          <span className="ms-status-node" aria-hidden="true" />
+          {brandIcon ?? <span className="ms-status-node" aria-hidden="true" />}
           <span className="ms-spine-brand-label">{brand}</span>
         </div>
       )}

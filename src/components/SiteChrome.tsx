@@ -8,6 +8,7 @@ import {
   type SpineNavItem,
   type SurfaceMode,
 } from '../marrowstone/ui/index.js';
+import GnomonMark from './GnomonMark';
 
 export interface SiteChromeProps {
   currentPath: string;
@@ -139,6 +140,7 @@ export function SiteChrome({
     <>
       <SpineNav
         brand="JEX FATIN // ARCHIVE"
+        brandIcon={<GnomonMark variant="compact" className="ms-brand-icon" />}
         brandHref="/"
         items={navItems}
         activeId={resolveActiveNavId(currentPath)}

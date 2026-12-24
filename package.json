@@ -8,6 +8,9 @@
     "build": "ASTRO_TELEMETRY_DISABLED=1 astro build",
     "preview": "ASTRO_TELEMETRY_DISABLED=1 astro preview",
     "deploy": "pnpm build && cf deploy --prebuilt",
+    "generate:brand": "node scripts/generate-brand-assets.mjs",
+    "lockdown:bots": "cf bot-management update -z jexos.io --fight-mode --enable-js --ai-training block --ai-search block --ai-user block --ai-agents-openai-agent block --ai-agents-anthropic-agent block --ai-agents-google-agent block --ai-agents-instinct block --ai-agents-muse block --content-bots-protection block",
+    "lockdown:previews": "cf rulesets entrypoint replace http_request_firewall_custom -z jexos.io --body:file scripts/waf-preview-allowlist.json",
     "typecheck": "ASTRO_TELEMETRY_DISABLED=1 astro sync && tsc --noEmit",
     "generate-types": "cf workers types"
   },
