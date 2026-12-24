@@ -3,7 +3,7 @@
   "id": "GNM-001",
   "title": "Bootstrap dual-driver hexagonal agent harness and gnomon task ledger",
   "type": "harness",
-  "status": "in_progress",
+  "status": "in_review",
   "surface": "harness",
   "priority": 1,
   "scope": [
@@ -152,7 +152,7 @@
   ],
   "deployEvidence": [],
   "createdAt": "2026-12-24T02:06:31.670Z",
-  "updatedAt": "2026-12-24T02:09:55.465Z",
+  "updatedAt": "2026-12-24T02:10:56.341Z",
   "history": [
     {
       "at": "2026-12-24T02:06:31.670Z",
@@ -218,6 +218,13 @@
       "at": "2026-12-24T02:09:55.465Z",
       "op": "prove",
       "note": "DW-7: pnpm verify:visual exited 0 (15/15 Playwright Daylight/Subterranean/Mobile/Print & behavioral tests passed)",
+      "actor": "cli"
+    },
+    {
+      "at": "2026-12-24T02:10:56.341Z",
+      "op": "transition",
+      "from": "in_progress",
+      "to": "in_review",
       "actor": "cli"
     }
   ],

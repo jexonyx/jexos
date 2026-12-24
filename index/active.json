@@ -3,7 +3,7 @@
     "id": "GNM-001",
     "title": "Bootstrap dual-driver hexagonal agent harness and gnomon task ledger",
     "type": "harness",
-    "status": "in_progress",
+    "status": "in_review",
     "surface": "harness",
     "priority": 1,
     "dependsOn": [],
@@ -11,6 +11,6 @@
     "postDeployCount": 1,
     "bucket": "0001-0100",
     "path": "tasks/0001-0100/GNM-001.json",
-    "updatedAt": "2026-12-24T02:09:55.465Z"
+    "updatedAt": "2026-12-24T02:10:56.341Z"
   }
 ]
