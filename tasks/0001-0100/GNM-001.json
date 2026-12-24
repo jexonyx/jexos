@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "id": "GNM-001",
+  "title": "Bootstrap dual-driver hexagonal agent harness and gnomon task ledger",
+  "type": "harness",
+  "status": "ready",
+  "surface": "harness",
+  "priority": 1,
+  "scope": [
+    "tools/agent-harness/**",
+    ".claude/**",
+    ".agents/**",
+    "CLAUDE.md",
+    "GEMINI.md",
+    ".githooks/**",
+    ".github/**",
+    "tests/visual/**",
+    "scripts/verify-live.mjs",
+    "src/pages/rss.xml.ts",
+    "package.json",
+    "playwright.config.ts",
+    ".prettierrc.mjs",
+    ".prettierignore",
+    ".gitignore"
+  ],
+  "nonGoals": [
+    "Do not alter Marrowstone visual design tokens or layout structure",
+    "Do not execute local production Cloudflare deploys or live WAF mutations"
+  ],
+  "why": "Decouple JEXOS engineering governance from any single coding agent vendor, enforce Marrowstone MS-AUD-001..012 and privacy lockdown invariants deterministically, and move Cloudflare production releases onto merge-driven GitHub Actions with verifiable task proofs.",
+  "what": "Implement Ports 1-7 under tools/agent-harness/, sharded orphan gnomon-ledger CLI (GNM-NNN), standalone ms-audit and site-integrity gates, Prettier + Playwright visual parity matrix, RSS draft exclusion fix, and pr-gate/release GitHub Actions workflows.",
+  "dependsOn": [],
+  "doneWhen": [
+    {
+      "id": "DW-1",
+      "check": "Dual-driver harness compilation and 13-test parity suite pass",
+      "assert": {
+        "kind": "cmd",
+        "target": "pnpm harness:check"
+      },
+      "when": "before_merge"
+    },
+    {
+      "id": "DW-2",
+      "check": "Marrowstone MS-AUD-001..012 and site integrity gates pass with zero blockers",
+      "assert": {
+        "kind": "cmd",
+        "target": "pnpm ms-audit"
+      },
+      "when": "before_merge"
+    },
+    {
+      "id": "DW-3",
+      "check": "Prettier format check, TypeScript typecheck, and Astro static build pass",
+      "assert": {
+        "kind": "cmd",
+        "target": "pnpm typecheck"
+      },
+      "when": "before_merge"
+    },
+    {
+      "id": "DW-4",
+      "check": "Playwright Daylight/Subterranean/Mobile/Print and behavioral matrix passes",
+      "assert": {
+        "kind": "cmd",
+        "target": "pnpm verify:visual"
+      },
+      "when": "before_merge"
+    },
+    {
+      "id": "DW-5",
+      "check": "Merge-driven release deploys to https://jexos.io and passes live route/header/OG probes",
+      "assert": {
+        "kind": "live",
+        "target": "https://jexos.io"
+      },
+      "when": "after_deploy"
+    }
+  ],
+  "proofs": [],
+  "deployEvidence": [],
+  "createdAt": "2026-12-24T02:06:31.670Z",
+  "updatedAt": "2026-12-24T02:06:31.670Z",
+  "history": [
+    {
+      "at": "2026-12-24T02:06:31.670Z",
+      "op": "create",
+      "to": "ready",
+      "actor": "cli"
+    }
+  ]
+}
