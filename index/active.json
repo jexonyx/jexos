@@ -7,10 +7,10 @@
     "surface": "harness",
     "priority": 1,
     "dependsOn": [],
-    "preMergeCount": 4,
+    "preMergeCount": 7,
     "postDeployCount": 1,
     "bucket": "0001-0100",
     "path": "tasks/0001-0100/GNM-001.json",
-    "updatedAt": "2026-12-24T02:06:31.670Z"
+    "updatedAt": "2026-12-24T02:07:57.220Z"
   }
 ]

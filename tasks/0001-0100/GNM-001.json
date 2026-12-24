@@ -18,13 +18,15 @@
     "scripts/verify-live.mjs",
     "src/pages/rss.xml.ts",
     "package.json",
+    "pnpm-lock.yaml",
     "playwright.config.ts",
     ".prettierrc.mjs",
     ".prettierignore",
-    ".gitignore"
+    ".gitignore",
+    "src/** (initial Prettier formatting adoption only; zero behavioral changes outside src/pages/rss.xml.ts)"
   ],
   "nonGoals": [
-    "Do not alter Marrowstone visual design tokens or layout structure",
+    "Do not alter Marrowstone visual design tokens, CSS rules, or interactive component behavior",
     "Do not execute local production Cloudflare deploys or live WAF mutations"
   ],
   "why": "Decouple JEXOS engineering governance from any single coding agent vendor, enforce Marrowstone MS-AUD-001..012 and privacy lockdown invariants deterministically, and move Cloudflare production releases onto merge-driven GitHub Actions with verifiable task proofs.",
@@ -33,7 +35,7 @@
   "doneWhen": [
     {
       "id": "DW-1",
-      "check": "Dual-driver harness compilation and 13-test parity suite pass",
+      "check": "Dual-driver harness compilation and parity test suite pass",
       "assert": {
         "kind": "cmd",
         "target": "pnpm harness:check"
@@ -42,7 +44,7 @@
     },
     {
       "id": "DW-2",
-      "check": "Marrowstone MS-AUD-001..012 and site integrity gates pass with zero blockers",
+      "check": "Marrowstone MS-AUD-001..012 contract audit passes with zero blockers",
       "assert": {
         "kind": "cmd",
         "target": "pnpm ms-audit"
@@ -51,15 +53,42 @@
     },
     {
       "id": "DW-3",
-      "check": "Prettier format check, TypeScript typecheck, and Astro static build pass",
+      "check": "Site integrity, OG cards, RSS draft filter, and 3-way lockdown parity pass",
       "assert": {
         "kind": "cmd",
-        "target": "pnpm typecheck"
+        "target": "pnpm verify:integrity"
       },
       "when": "before_merge"
     },
     {
       "id": "DW-4",
+      "check": "Sharded gnomon-ledger DAG and schema verification pass",
+      "assert": {
+        "kind": "cmd",
+        "target": "pnpm gnomon verify"
+      },
+      "when": "before_merge"
+    },
+    {
+      "id": "DW-5",
+      "check": "Prettier formatting check passes across the repository",
+      "assert": {
+        "kind": "cmd",
+        "target": "pnpm format:check"
+      },
+      "when": "before_merge"
+    },
+    {
+      "id": "DW-6",
+      "check": "TypeScript typecheck and Astro static production build succeed",
+      "assert": {
+        "kind": "cmd",
+        "target": "pnpm typecheck && pnpm build"
+      },
+      "when": "before_merge"
+    },
+    {
+      "id": "DW-7",
       "check": "Playwright Daylight/Subterranean/Mobile/Print and behavioral matrix passes",
       "assert": {
         "kind": "cmd",
@@ -68,7 +97,7 @@
       "when": "before_merge"
     },
     {
-      "id": "DW-5",
+      "id": "DW-8",
       "check": "Merge-driven release deploys to https://jexos.io and passes live route/header/OG probes",
       "assert": {
         "kind": "live",
@@ -80,12 +109,17 @@
   "proofs": [],
   "deployEvidence": [],
   "createdAt": "2026-12-24T02:06:31.670Z",
-  "updatedAt": "2026-12-24T02:06:31.670Z",
+  "updatedAt": "2026-12-24T02:07:57.220Z",
   "history": [
     {
       "at": "2026-12-24T02:06:31.670Z",
       "op": "create",
       "to": "ready",
+      "actor": "cli"
+    },
+    {
+      "at": "2026-12-24T02:07:57.220Z",
+      "op": "update",
       "actor": "cli"
     }
   ]
