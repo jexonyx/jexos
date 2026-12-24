@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import { DispatchEntry, MarginNote, SpecimenStrip, type CommandHeading } from '../marrowstone/ui/index.js';
+import GnomonMark from '../components/GnomonMark';
 import MonolithLayout from '../layouts/MonolithLayout.astro';
 import { DISPATCH_ENTRIES } from '../data/dispatches';
 
@@ -70,15 +71,27 @@ const pageHeadings: CommandHeading[] = [
       </div>
     </section>
 
-    <aside class="ms-span-4 ms-cell ms-cell-right">
-      <MarginNote client:load id="01">
-        Marrowstone pairs zero-JS static MDX prose and KaTeX mathematics with selectively hydrated
-        React islands for biomorphic chambers, cantilevered proof slabs, and topology trees.
-      </MarginNote>
-      <MarginNote client:load id="02">
-        Press <strong>⌘K</strong> (or <strong>Ctrl+K</strong>) anywhere to jump across monographs,
-        headings, dossier sections, or switch between Daylight and Subterranean surfaces.
-      </MarginNote>
+    <aside class="ms-span-4 ms-cell-flush ms-cell-right ms-gnomon-plate" aria-label="JEXOS Gnomon emblem and thesis">
+      <div class="ms-gnomon-plate-header">
+        <span class="ms-gnomon-plate-id">FIG. 00 // THE GNOMON</span>
+        <span>JEXOS.IO</span>
+      </div>
+      <div class="ms-chamber-plate ms-gnomon-plate-stage">
+        <span class="ms-gnomon-reg ms-gnomon-reg-tl" aria-hidden="true">+</span>
+        <span class="ms-gnomon-reg ms-gnomon-reg-tr" aria-hidden="true">+</span>
+        <span class="ms-gnomon-reg ms-gnomon-reg-bl" aria-hidden="true">+</span>
+        <span class="ms-gnomon-reg ms-gnomon-reg-br" aria-hidden="true">+</span>
+        <GnomonMark
+          variant="master"
+          decorative={false}
+          label="The JEXOS Gnomon — calibrated stewardship casting legible structure across unfolding information terrain"
+          className="ms-gnomon-plate-svg"
+        />
+      </div>
+      <p class="ms-gnomon-plate-caption">
+        Effective stewardship of artificial intelligence, human purpose within emergence, and the
+        evolving terrain of reality—technical, philosophical, and metaphysical.
+      </p>
     </aside>
 
     <div class="ms-span-12 ms-section-bar">
@@ -156,7 +169,11 @@ const pageHeadings: CommandHeading[] = [
     </section>
 
     <aside class="ms-span-4 ms-cell ms-cell-right">
-      <MarginNote client:load id="03">
+      <MarginNote client:load id="01">
+        Press <strong>⌘K</strong> (or <strong>Ctrl+K</strong>) anywhere to jump across monographs,
+        headings, dossier sections, or switch between Daylight and Subterranean surfaces.
+      </MarginNote>
+      <MarginNote client:load id="02">
         All monographs syndicate automatically to <a href="/rss.xml">/rss.xml</a> with clean
         canonical permalinks and archival static fallback notices for interactive diagrams.
       </MarginNote>
