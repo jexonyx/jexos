@@ -43,11 +43,7 @@ export function seedNuclei(count = DEFAULT_NUCLEI_COUNT): Nucleus[] {
 /**
  * Compute deterministic Oxblood containment gate bounds in pixel coordinates.
  */
-export function computeGateBounds(
-  width: number,
-  height: number,
-  gateScale: number
-): GateBounds {
+export function computeGateBounds(width: number, height: number, gateScale: number): GateBounds {
   const cx = width * 0.5;
   const cy = height * 0.5;
   const baseW = Math.min(width * 0.78, Math.max(460, width * 0.68));

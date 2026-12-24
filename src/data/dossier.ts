@@ -8,7 +8,11 @@ export const DOSSIER_LEDGER_ROWS: LedgerRowProps[] = [
     role: 'Executive Manager, Applied AI',
     summary:
       'Founded the forward-deployed Applied AI engineering function from zero to production delivery, pairing probabilistic model capabilities with rigid enterprise containment harnesses.',
-    metrics: ['30 CAPABILITIES / 11 DOMAINS', 'ZERO-DRIFT SKILLS SUPPLY CHAIN', 'MULTI-TEAM ADOPTION'],
+    metrics: [
+      '30 CAPABILITIES / 11 DOMAINS',
+      'ZERO-DRIFT SKILLS SUPPLY CHAIN',
+      'MULTI-TEAM ADOPTION',
+    ],
     highlights: [
       'Authored the AI Fabric Reference Model spanning 30 capabilities across 11 architectural domains, establishing shared governance, observability, and evaluation contracts.',
       'Architected the compiled AI Shaping pipeline separating probabilistic synthesis stages from deterministic OPA/AST verification gates.',

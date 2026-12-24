@@ -39,7 +39,9 @@ export const MS_SEGMENTS: readonly (readonly (readonly [number, number])[])[] = 
 ];
 
 /** Connected saddle variants for cases 5 and 10 when cell center average >= threshold. */
-const MS_SEGMENTS_SADDLE_CONNECTED: Readonly<Record<number, readonly (readonly [number, number])[]>> = {
+const MS_SEGMENTS_SADDLE_CONNECTED: Readonly<
+  Record<number, readonly (readonly [number, number])[]>
+> = {
   5: [
     [3, 2],
     [0, 1],

@@ -6,9 +6,7 @@
       "action": "skip",
       "action_parameters": {
         "ruleset": "current",
-        "phases": [
-          "http_request_sbfm"
-        ]
+        "phases": ["http_request_sbfm"]
       },
       "description": "Allow text and messenger link-preview fetchers (iMessage, WhatsApp, Slack, Discord, Telegram, Signal, LinkedIn, X)",
       "enabled": true,

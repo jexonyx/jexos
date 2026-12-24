@@ -1,9 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import {
-  SURFACE_PALETTES,
-  type SurfaceMode,
-  type SurfacePalette,
-} from '../../tokens/index.js';
+import { SURFACE_PALETTES, type SurfaceMode, type SurfacePalette } from '../../tokens/index.js';
 
 export type { SurfaceMode, SurfacePalette };
 
@@ -76,9 +72,7 @@ export function applySurfaceToDocument(
 }
 
 export function useSurface(defaultMode: SurfaceMode = 'daylight'): UseSurfaceResult {
-  const [surface, setSurfaceState] = useState<SurfaceMode>(() =>
-    readInitialSurface(defaultMode)
-  );
+  const [surface, setSurfaceState] = useState<SurfaceMode>(() => readInitialSurface(defaultMode));
 
   // Ensure initial DOM attribute & storage are populated on client mount
   useEffect(() => {
@@ -101,10 +95,7 @@ export function useSurface(defaultMode: SurfaceMode = 'daylight'): UseSurfaceRes
 
     const onSurfaceEvent = (event: Event) => {
       const custom = event as CustomEvent<SurfaceChangeEventDetail | SurfaceMode>;
-      const candidate =
-        typeof custom.detail === 'string'
-          ? custom.detail
-          : custom.detail?.surface;
+      const candidate = typeof custom.detail === 'string' ? custom.detail : custom.detail?.surface;
       if (isSurfaceMode(candidate)) {
         setSurfaceState((prev) => (prev === candidate ? prev : candidate));
       }

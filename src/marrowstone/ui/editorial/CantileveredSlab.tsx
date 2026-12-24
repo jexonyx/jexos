@@ -102,10 +102,7 @@ export function CantileveredSlabProvider({
     };
   }, []);
 
-  const hasInlineSlot = useCallback(
-    (id: string) => (inlineCounts[id] ?? 0) > 0,
-    [inlineCounts],
-  );
+  const hasInlineSlot = useCallback((id: string) => (inlineCounts[id] ?? 0) > 0, [inlineCounts]);
 
   useEffect(() => {
     if (activeId === null) return;
@@ -131,7 +128,17 @@ export function CantileveredSlabProvider({
       registerInlineIds,
       hasInlineSlot,
     }),
-    [entryMap, activeId, mode, openSlab, toggleSlab, closeSlab, toggleMode, registerInlineIds, hasInlineSlot],
+    [
+      entryMap,
+      activeId,
+      mode,
+      openSlab,
+      toggleSlab,
+      closeSlab,
+      toggleMode,
+      registerInlineIds,
+      hasInlineSlot,
+    ]
   );
 
   return <SlabContext.Provider value={contextValue}>{children}</SlabContext.Provider>;
@@ -310,7 +317,8 @@ export interface InlineSlabSlotProps {
  * toggles `FLAT INLINE` mode, the proof expands cleanly in-flow.
  */
 export function InlineSlabSlot({ ids }: InlineSlabSlotProps) {
-  const { entries, activeId, mode, closeSlab, toggleMode, registerInlineIds } = useCantileveredSlab();
+  const { entries, activeId, mode, closeSlab, toggleMode, registerInlineIds } =
+    useCantileveredSlab();
   const idsKey = ids.join('\0');
 
   useEffect(() => {
@@ -323,14 +331,7 @@ export function InlineSlabSlot({ ids }: InlineSlabSlotProps) {
   const entry = entries[activeId];
   if (!entry) return null;
 
-  return (
-    <SlabCard
-      entry={entry}
-      mode="inline"
-      onClose={closeSlab}
-      onToggleMode={toggleMode}
-    />
-  );
+  return <SlabCard entry={entry} mode="inline" onClose={closeSlab} onToggleMode={toggleMode} />;
 }
 
 export interface CantileveredModeToggleProps {

@@ -1,0 +1,146 @@
+import { expect, test, type Page } from '@playwright/test';
+
+const ROUTES = [
+  '/',
+  '/dossier',
+  '/lab',
+  '/monographs/deterministic-containment',
+  '/monographs/entropic-context-decay',
+];
+
+async function attachErrorCollectors(page: Page) {
+  const consoleErrors: string[] = [];
+  const pageErrors: string[] = [];
+  page.on('console', (msg) => {
+    if (msg.type() === 'error') consoleErrors.push(msg.text());
+  });
+  page.on('pageerror', (err) => {
+    pageErrors.push(err.message);
+  });
+  return { consoleErrors, pageErrors };
+}
+
+test.describe('Marrowstone Visual & Behavioral Parity Matrix', () => {
+  for (const route of ROUTES) {
+    test(`Desktop Daylight & Subterranean parity: ${route}`, async ({ page }) => {
+      const { consoleErrors, pageErrors } = await attachErrorCollectors(page);
+      await page.setViewportSize({ width: 1440, height: 900 });
+      const res = await page.goto(route, { waitUntil: 'networkidle' });
+      expect(res?.status()).toBe(200);
+
+      // Assert zero horizontal overflow in default surface
+      const overflowDefault = await page.evaluate(
+        () => document.documentElement.scrollWidth <= window.innerWidth
+      );
+      expect(overflowDefault, `Horizontal overflow on ${route} (default)`).toBe(true);
+
+      // Toggle between Daylight and Subterranean and verify live CSS custom property update
+      const initialSurface = await page.evaluate(() => document.documentElement.dataset.surface);
+      const nextSurface = initialSurface === 'subterranean' ? 'daylight' : 'subterranean';
+      await page.evaluate((surf) => {
+        document.documentElement.dataset.surface = surf;
+      }, nextSurface);
+
+      const canvasBg = await page.evaluate(() =>
+        getComputedStyle(document.documentElement).getPropertyValue('--surface-canvas').trim()
+      );
+      expect(canvasBg.toLowerCase()).toBe(nextSurface === 'daylight' ? '#eae7e1' : '#0e0f0f');
+
+      const overflowToggled = await page.evaluate(
+        () => document.documentElement.scrollWidth <= window.innerWidth
+      );
+      expect(overflowToggled, `Horizontal overflow on ${route} (${nextSurface})`).toBe(true);
+
+      expect(consoleErrors, `Console errors on ${route}`).toEqual([]);
+      expect(pageErrors, `Uncaught page errors on ${route}`).toEqual([]);
+    });
+
+    test(`Mobile (390x844) zero-overflow parity: ${route}`, async ({ page }) => {
+      const { consoleErrors, pageErrors } = await attachErrorCollectors(page);
+      await page.setViewportSize({ width: 390, height: 844 });
+      const res = await page.goto(route, { waitUntil: 'networkidle' });
+      expect(res?.status()).toBe(200);
+
+      const overflow = await page.evaluate(
+        () => document.documentElement.scrollWidth <= window.innerWidth
+      );
+      expect(overflow, `Horizontal overflow on mobile ${route}`).toBe(true);
+      expect(consoleErrors).toEqual([]);
+      expect(pageErrors).toEqual([]);
+    });
+  }
+
+  test('Command Palette opens with Ctrl+K / Meta+K and closes on Escape', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto('/', { waitUntil: 'networkidle' });
+    await page.keyboard.press('Control+k');
+    const dialog = page.locator('[role="dialog"]');
+    await expect(dialog).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(dialog).toBeHidden();
+  });
+
+  test('SpecimenChamber renders canvas and switches cleanly to static SVG fallback plate', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto('/monographs/deterministic-containment', { waitUntil: 'networkidle' });
+    const chamber = page.locator('.ms-chamber').first();
+    await expect(chamber).toBeVisible();
+    await expect(chamber.locator('canvas')).toBeVisible();
+
+    const fallbackBtn = chamber.getByRole('button', { name: /SVG PLATE|STATIC FALLBACK/i });
+    await fallbackBtn.click();
+    await expect(chamber.locator('svg').first()).toBeVisible();
+  });
+
+  test('CantileveredSlab enforces 0px-blur raking shadow, single active slab, and Escape close', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto('/monographs/deterministic-containment', { waitUntil: 'networkidle' });
+
+    const triggers = page.locator('.ms-cite-trigger');
+    const count = await triggers.count();
+    expect(count).toBeGreaterThan(0);
+
+    await triggers.first().click();
+    const activeSlabs = page.locator('.ms-cantilever-slab:visible');
+    await expect(activeSlabs).toHaveCount(1);
+
+    const shadow = await activeSlabs.first().evaluate((el) => getComputedStyle(el).boxShadow);
+    // Raking shadow must have 0px blur (third numeric px token in computed rgb(...) Xpx Ypx 0px ...)
+    expect(shadow).toMatch(/\b0px\b/);
+
+    if (count > 1) {
+      await triggers.nth(1).click();
+      await expect(activeSlabs).toHaveCount(1);
+    }
+
+    await page.keyboard.press('Escape');
+    await expect(activeSlabs).toHaveCount(0);
+  });
+
+  test('@media print hides interactive controls on /dossier and monographs', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto('/dossier', { waitUntil: 'networkidle' });
+    await page.emulateMedia({ media: 'print' });
+
+    const spineActionsDisplay = await page.evaluate(() => {
+      const el = document.querySelector('.ms-spine-actions');
+      return el ? getComputedStyle(el).display : 'none';
+    });
+    expect(spineActionsDisplay).toBe('none');
+  });
+
+  test('/rss.xml returns HTTP 200 and valid XML with static fallback notes', async ({
+    request,
+  }) => {
+    const res = await request.get('/rss.xml');
+    expect(res.status()).toBe(200);
+    const body = await res.text();
+    expect(body).toContain('<rss');
+    expect(body).toContain('MONO-001');
+    expect(body).toContain('Static fallback note:');
+  });
+});

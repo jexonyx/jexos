@@ -1,0 +1,17 @@
+## 4. `gnomon` Task Lifecycle & Contribution Controls
+
+Planning and implementation sessions are explicitly decoupled through the sharded orphan Git ledger branch **`gnomon-ledger`** accessed strictly via **`pnpm gnomon <command>`**:
+
+- **Never touch `gnomon-ledger` with raw Git commands** (`git checkout gnomon-ledger`, `git update-ref`, etc. are hard-denied by `ledger-guard`). All task reads and mutations go through `pnpm gnomon`.
+- **Planning Sessions (`/jexos-task`):** Break work into atomic `GNM-NNN` tasks with concrete `why`, `what`, `scope[]`, `nonGoals[]`, and typed, machine-assertable `doneWhen` rows (`cmd:`, `file:`, `subagent:`, `live:`, `manual:`). Every newly created task must pass the read-only **`task-reviewer`** subagent before ending the turn.
+- **Implementation Sessions (`/jexos-next` → `/jexos-pr`):**
+  1. Claim an unblocked `ready` task (`pnpm gnomon next`) and branch `gnm-<n>/<kebab-slug>` off `origin/main`.
+  2. Never commit or push directly to `main`.
+  3. Commit messages must begin with `GNM-<n>: <imperative summary>` (e.g., `GNM-014: add standalone auditor`). Never use `--no-verify`.
+  4. Record proofs for satisfied `DW-n` rows (`pnpm gnomon prove GNM-<n> --dw DW-1 --evidence "..."`).
+  5. Open PRs with title `GNM-<n>: <summary>`, a filled `## Proof` table, and a single directive:
+     - `Closes GNM-<n>` when **all** `DW-n` rows are `before_merge`
+     - `Refs GNM-<n>` when **any** `DW-n` row is `after_deploy` (`live:` check)
+- **Merge-Driven Releases:** Local `cf deploy` and `pnpm deploy` are **hard-denied**. Merging a green PR into `main` triggers `.github/workflows/release.yml`, which deploys `jexos.io`, executes `pnpm verify:live`, and records deploy proof onto `gnomon-ledger`.
+- **Cloudflare Lockdown Operations:** `pnpm lockdown:bots` and `pnpm lockdown:previews` require interactive human confirmation (`ask`) and 3-way policy alignment across `public/robots.txt`, `public/_headers`, and `scripts/waf-preview-allowlist.json`.
+- **Semantic Reviewer Subagents:** Invoke `editorial-red-pen` after prose edits (`src/content/`, `src/data/`), `surface-critic` after `SpecimenChamber` / layout edits, and `task-reviewer` after creating `GNM-NNN` tasks.

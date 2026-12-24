@@ -16,11 +16,7 @@
     "tokenColors": [
       {
         "name": "Comments",
-        "scope": [
-          "comment",
-          "punctuation.definition.comment",
-          "string.comment"
-        ],
+        "scope": ["comment", "punctuation.definition.comment", "string.comment"],
         "settings": {
           "foreground": "#5A5852",
           "fontStyle": "italic"
@@ -137,11 +133,7 @@
     "tokenColors": [
       {
         "name": "Comments",
-        "scope": [
-          "comment",
-          "punctuation.definition.comment",
-          "string.comment"
-        ],
+        "scope": ["comment", "punctuation.definition.comment", "string.comment"],
         "settings": {
           "foreground": "#86847D",
           "fontStyle": "italic"

@@ -1,14 +1,14 @@
 ---
-idCode: "MONO-002"
-title: "Entropic Context Decay in Long-Horizon Agent Loops"
-subtitle: "Measuring constraint drift under lossy conversation compaction and isolating immutable specification registers."
+idCode: 'MONO-002'
+title: 'Entropic Context Decay in Long-Horizon Agent Loops'
+subtitle: 'Measuring constraint drift under lossy conversation compaction and isolating immutable specification registers.'
 pubDate: 2026-12-11
-status: "PUBLISHED"
-readTime: "6 MIN"
-domain: "CONTEXT ENGINEERING"
-tags: ["ENTROPY", "COMPACTION", "INVARIANT REGISTERS", "EVALUATION"]
+status: 'PUBLISHED'
+readTime: '6 MIN'
+domain: 'CONTEXT ENGINEERING'
+tags: ['ENTROPY', 'COMPACTION', 'INVARIANT REGISTERS', 'EVALUATION']
 featured: false
-interactiveFallbackNote: "Equations include raw LaTeX inspection drawers and all code blocks render with static archival monospace output."
+interactiveFallbackNote: 'Equations include raw LaTeX inspection drawers and all code blocks render with static archival monospace output.'
 ---
 
 import { AxiomCallout, CodeSlab, EquationSlab, MarginNote } from '../../marrowstone/ui/index.js';
@@ -28,7 +28,7 @@ export function buildCompactedPrompt(
     ...register.negativeConstraints.map((rule) => \`DENY: \${rule}\`),
   ].join('\\n');
 
-  return \`\${immutableHeader}\\n---\\n\${rollingSummary}\`;
+return \`\${immutableHeader}\\n---\\n\${rollingSummary}\`;
 }`;
 
 <div class="ms-reading-slab">

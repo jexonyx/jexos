@@ -16,12 +16,7 @@ export interface AxiomCalloutProps {
  * 0px-radius, 3px-left-bordered invariant callout block for formal laws,
  * architectural constraints, and deterministic gate warnings.
  */
-export function AxiomCallout({
-  label,
-  tone = 'organic',
-  className,
-  children,
-}: AxiomCalloutProps) {
+export function AxiomCallout({ label, tone = 'organic', className, children }: AxiomCalloutProps) {
   return (
     <aside
       className={className ? `ms-axiom ${className}` : 'ms-axiom'}

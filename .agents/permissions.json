@@ -1,0 +1,47 @@
+{
+  "agentMode": "accept-edits",
+  "toolPermission": "proceed-in-sandbox",
+  "enableTerminalSandbox": true,
+  "permissions": {
+    "allow": [
+      "command(git status)",
+      "command(git diff)",
+      "command(git log)",
+      "command(git branch)",
+      "command(git fetch)",
+      "command(pnpm typecheck)",
+      "command(pnpm build)",
+      "command(pnpm ms-audit)",
+      "command(pnpm verify:integrity)",
+      "command(pnpm verify:visual)",
+      "command(pnpm format)",
+      "command(pnpm format:check)",
+      "command(pnpm generate:brand)",
+      "command(pnpm harness:check)",
+      "command(pnpm harness:compile)",
+      "command(pnpm gnomon)",
+      "command(gh pr view)",
+      "command(gh pr checks)",
+      "command(gh pr list)",
+      "command(gh pr merge)"
+    ],
+    "ask": [
+      "command(pnpm lockdown:bots)",
+      "command(pnpm lockdown:previews)",
+      "command(regex:^cf\\s+bot-management\\b.*)",
+      "command(regex:^cf\\s+rulesets\\b.*)",
+      "command(git push)",
+      "read_file(**/.env)",
+      "read_file(**/.env.*)",
+      "read_file(**/.dev.vars)",
+      "read_file(**/.dev.vars.*)",
+      "read_file(**/*.pem)"
+    ],
+    "deny": [
+      "command(pnpm deploy)",
+      "command(regex:^cf\\s+deploy\\b.*)",
+      "command(regex:^gh\\s+pr\\s+merge\\b.*--admin\\b.*)",
+      "command(regex:^git\\b.*\\bcommit\\b.*--no-verify\\b.*)"
+    ]
+  }
+}

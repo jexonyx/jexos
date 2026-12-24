@@ -61,22 +61,10 @@ export function SpecimenPlateSvg({
         <line x1="380" y1="20" x2="380" y2="380" strokeDasharray="3 4" />
         <line x1="20" y1="200" x2="740" y2="200" strokeDasharray="3 4" />
         {xTicks.map((x) => (
-          <line
-            key={`tx-${x}`}
-            x1={x}
-            y1="0"
-            x2={x}
-            y2={x % 96 === 0 ? 10 : 5}
-          />
+          <line key={`tx-${x}`} x1={x} y1="0" x2={x} y2={x % 96 === 0 ? 10 : 5} />
         ))}
         {yTicks.map((y) => (
-          <line
-            key={`ty-${y}`}
-            x1="0"
-            y1={y}
-            x2={y % 96 === 0 ? 10 : 5}
-            y2={y}
-          />
+          <line key={`ty-${y}`} x1="0" y1={y} x2={y % 96 === 0 ? 10 : 5} y2={y} />
         ))}
       </g>
 
@@ -164,10 +152,34 @@ export function SpecimenPlateSvg({
           strokeWidth="2"
         />
         {/* Oxblood Wall-Stress Bars */}
-        <rect x={gx + gateW * 0.3} y={gy - 4} width={gateW * 0.4} height="3" fill="var(--accent-signal)" />
-        <rect x={gx + gateW * 0.34} y={gy + gateH + 1} width={gateW * 0.32} height="3" fill="var(--accent-signal)" />
-        <rect x={gx - 4} y={gy + gateH * 0.28} width="3" height={gateH * 0.44} fill="var(--accent-signal)" />
-        <rect x={gx + gateW + 1} y={gy + gateH * 0.24} width="3" height={gateH * 0.52} fill="var(--accent-signal)" />
+        <rect
+          x={gx + gateW * 0.3}
+          y={gy - 4}
+          width={gateW * 0.4}
+          height="3"
+          fill="var(--accent-signal)"
+        />
+        <rect
+          x={gx + gateW * 0.34}
+          y={gy + gateH + 1}
+          width={gateW * 0.32}
+          height="3"
+          fill="var(--accent-signal)"
+        />
+        <rect
+          x={gx - 4}
+          y={gy + gateH * 0.28}
+          width="3"
+          height={gateH * 0.44}
+          fill="var(--accent-signal)"
+        />
+        <rect
+          x={gx + gateW + 1}
+          y={gy + gateH * 0.24}
+          width="3"
+          height={gateH * 0.52}
+          fill="var(--accent-signal)"
+        />
 
         {/* Breach Tethers when gate is unlocked */}
         {!gateLocked && (

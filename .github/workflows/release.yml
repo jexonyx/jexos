@@ -1,0 +1,76 @@
+name: Release jexos.io (Merge-Driven)
+
+on:
+  push:
+    branches: [main]
+
+concurrency:
+  group: release-jexos-prod
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  deploy-and-verify:
+    name: Build, Deploy Cloudflare & Record gnomon-ledger Proof
+    runs-on: ubuntu-latest
+    environment:
+      name: production
+      url: https://jexos.io
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Fetch gnomon-ledger branch (if present)
+        run: git fetch origin gnomon-ledger:gnomon-ledger || true
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - uses: pnpm/action-setup@v4
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Pre-release deterministic verification
+        run: |
+          pnpm ms-audit
+          pnpm verify:integrity
+          pnpm typecheck
+          pnpm build
+
+      - name: Deploy prebuilt assets to Cloudflare (jexos.io)
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: pnpm exec cf deploy --prebuilt
+
+      - name: Live post-deploy route, header, RSS & OG verification
+        run: pnpm verify:live --url https://jexos.io
+
+      - name: Record deploy proof onto sharded gnomon-ledger branch
+        env:
+          COMMIT_MSG: ${{ github.event.head_commit.message }}
+          COMMIT_SHA: ${{ github.sha }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          node -e '
+            import { execFileSync } from "node:child_process";
+            const msg = process.env.COMMIT_MSG || "";
+            const m = /\b(Closes|Refs)\s+(GNM-\d{3,})\b/i.exec(msg) || /^(GNM-\d{3,}):/m.exec(msg);
+            if (!m) { console.log("No GNM-NNN reference in merge commit; skipping ledger stamp."); process.exit(0); }
+            const directive = m.length === 3 ? m[1].toLowerCase() : "refs";
+            const id = m.length === 3 ? m[2] : m[1];
+            execFileSync("node", [
+              "tools/agent-harness/bin/gnomon.mjs",
+              "record-deploy", id,
+              "--sha", process.env.COMMIT_SHA,
+              "--directive", directive,
+              "--run-url", process.env.RUN_URL,
+              "--summary", "Deployed to https://jexos.io and passed pnpm verify:live"
+            ], { stdio: "inherit" });
+            execFileSync("node", ["tools/agent-harness/bin/gnomon.mjs", "sync"], { stdio: "inherit" });
+          '

@@ -11,3 +11,11 @@ worker-configuration.d.ts
 !.dev.vars.example
 !.env.example
 .cloudflare/
+CLAUDE.local.md
+GEMINI.local.md
+.claude/settings.local.json
+.claude/worktrees/
+.agents/*.local.json
+.gemini/
+test-results/
+playwright-report/

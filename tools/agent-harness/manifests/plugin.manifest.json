@@ -1,0 +1,10 @@
+{
+  "plugin": {
+    "name": "gnomon-harness",
+    "displayName": "JEXOS Gnomon Harness",
+    "version": "1.0.0",
+    "description": "Dual-driver hexagonal engineering harness for JEXOS (Marrowstone auditor, sharded gnomon-ledger task lifecycle, contribution & Cloudflare blast-radius gates).",
+    "author": { "name": "Jex Fatin" },
+    "repository": "https://github.com/jexonyx/jexos"
+  }
+}

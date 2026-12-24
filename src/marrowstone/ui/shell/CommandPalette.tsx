@@ -74,7 +74,9 @@ function discoverDocumentHeadings(): CommandHeading[] {
   }
 
   const root = document.querySelector('main') ?? document.body;
-  const nodes = root.querySelectorAll<HTMLElement>('h1[id], h2[id], h3[id], section[id][data-heading]');
+  const nodes = root.querySelectorAll<HTMLElement>(
+    'h1[id], h2[id], h3[id], section[id][data-heading]'
+  );
   const result: CommandHeading[] = [];
   const seen = new Set<string>();
 
@@ -319,8 +321,7 @@ export function CommandPalette({
     setActiveIndex(0);
   }, [query]);
 
-  const clampedIndex =
-    flatItems.length === 0 ? -1 : Math.min(activeIndex, flatItems.length - 1);
+  const clampedIndex = flatItems.length === 0 ? -1 : Math.min(activeIndex, flatItems.length - 1);
   const activeItem = clampedIndex >= 0 ? flatItems[clampedIndex] : undefined;
 
   // Scroll active item into view smoothly when navigating with arrow keys
@@ -401,10 +402,7 @@ export function CommandPalette({
   let runningIndex = 0;
 
   return (
-    <div
-      className="ms-cmdk-scrim"
-      onClick={() => closePalette(true)}
-    >
+    <div className="ms-cmdk-scrim" onClick={() => closePalette(true)}>
       <div
         role="dialog"
         aria-modal="true"

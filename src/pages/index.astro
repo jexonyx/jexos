@@ -1,6 +1,11 @@
 ---
 import { getCollection } from 'astro:content';
-import { DispatchEntry, MarginNote, SpecimenStrip, type CommandHeading } from '../marrowstone/ui/index.js';
+import {
+  DispatchEntry,
+  MarginNote,
+  SpecimenStrip,
+  type CommandHeading,
+} from '../marrowstone/ui/index.js';
 import GnomonChamber from '../components/GnomonChamber';
 import MonolithLayout from '../layouts/MonolithLayout.astro';
 import { DISPATCH_ENTRIES } from '../data/dispatches';
@@ -45,7 +50,9 @@ const pageHeadings: CommandHeading[] = [
       <div class="ms-section-kicker" data-tone="signal">
         FEATURED MONOGRAPH // {featured.data.idCode} // {featured.data.domain}
       </div>
-      <h1 id="featured-monograph" class="ms-h1">{featured.data.title}</h1>
+      <h1 id="featured-monograph" class="ms-h1">
+        {featured.data.title}
+      </h1>
       <p class="ms-lead">{featured.data.subtitle}</p>
 
       <ul class="ms-tag-list" aria-label="Featured monograph topics">
@@ -55,11 +62,7 @@ const pageHeadings: CommandHeading[] = [
       </ul>
 
       <div class="ms-hero-actions">
-        <a
-          class="ms-btn ms-hero-link-btn"
-          data-active="true"
-          href={`/monographs/${featuredSlug}`}
-        >
+        <a class="ms-btn ms-hero-link-btn" data-active="true" href={`/monographs/${featuredSlug}`}>
           READ MONOGRAPH ({featured.data.readTime}) →
         </a>
         <a class="ms-btn ms-hero-link-btn" href="/dossier">
@@ -81,12 +84,16 @@ const pageHeadings: CommandHeading[] = [
     />
 
     <div class="ms-span-12 ms-section-bar">
-      <span>SECTION 01 // <strong>MONOGRAPH ARCHIVE</strong></span>
+      <span>
+        SECTION 01 // <strong>MONOGRAPH ARCHIVE</strong>
+      </span>
       <span>{allMonographs.length} PUBLISHED SPECIMENS</span>
     </div>
 
     <section class="ms-span-12 ms-cell-flush" aria-labelledby="monograph-archive">
-      <h2 id="monograph-archive" class="ms-sr-only">Monograph Archive</h2>
+      <h2 id="monograph-archive" class="ms-sr-only">
+        Monograph Archive
+      </h2>
       <div class="ms-archive-list">
         {allMonographs.map((entry) => {
           const slug = entry.id.replace(/\.mdx?$/, '');
@@ -129,12 +136,16 @@ const pageHeadings: CommandHeading[] = [
     </section>
 
     <div class="ms-span-12 ms-section-bar">
-      <span>SECTION 02 // <strong>SHORT-FORM DISPATCHES</strong></span>
+      <span>
+        SECTION 02 // <strong>SHORT-FORM DISPATCHES</strong>
+      </span>
       <span>FIELD LOGS &amp; ARCHITECTURE NOTES</span>
     </div>
 
     <section class="ms-span-8 ms-cell" aria-labelledby="short-form-dispatches">
-      <h2 id="short-form-dispatches" class="ms-section-heading">Short-Form Dispatches</h2>
+      <h2 id="short-form-dispatches" class="ms-section-heading">
+        Short-Form Dispatches
+      </h2>
       <p class="ms-lead">
         Brief operational notes recorded between full-length architectural monographs.
       </p>

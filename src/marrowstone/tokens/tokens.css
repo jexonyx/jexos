@@ -6,23 +6,23 @@
 
 :root {
   /* --- TIER 1: PRIMITIVES (Raw Physical Matter) --- */
-  --stone-50: #F2EFEA;
-  --stone-100: #EAE7E1;
-  --stone-200: #E0DDD5;
-  --stone-400: #C5C1B8;
-  --basalt-950: #0E0F0F;
+  --stone-50: #f2efea;
+  --stone-100: #eae7e1;
+  --stone-200: #e0ddd5;
+  --stone-400: #c5c1b8;
+  --basalt-950: #0e0f0f;
   --basalt-900: #171817;
-  --basalt-850: #1F201E;
-  --basalt-700: #2A2B29;
+  --basalt-850: #1f201e;
+  --basalt-700: #2a2b29;
   --ink-soot: #141413;
-  --ink-graphite: #5A5852;
-  --ink-chalk: #E8E6E0;
-  --ink-steel: #86847D;
-  --phthalo-deep: #0F3D2E;
-  --phthalo-mid: #165B44;
+  --ink-graphite: #5a5852;
+  --ink-chalk: #e8e6e0;
+  --ink-steel: #86847d;
+  --phthalo-deep: #0f3d2e;
+  --phthalo-mid: #165b44;
   --phthalo-lifted: #249672;
-  --oxblood-deep: #7A1C20;
-  --oxblood-lifted: #CC4B4F;
+  --oxblood-deep: #7a1c20;
+  --oxblood-lifted: #cc4b4f;
 
   /* --- TYPOGRAPHY --- */
   --font-display: 'STIX Two Text', Georgia, serif;
@@ -50,22 +50,22 @@
 
 /* --- TIER 2: SEMANTIC SURFACE — DAYLIGHT (Travertine / Archival Paper) --- */
 :root,
-[data-surface="daylight"] {
+[data-surface='daylight'] {
   color-scheme: light;
-  --surface-canvas: #EAE7E1;
-  --surface-slab: #E0DDD5;
-  --surface-elevated: #F2EFEA;
+  --surface-canvas: #eae7e1;
+  --surface-slab: #e0ddd5;
+  --surface-elevated: #f2efea;
   --ink-primary: #141413;
-  --ink-muted: #5A5852;
-  --ink-on-accent: #F2EFEA;
-  --border-datum: #C5C1B8;
+  --ink-muted: #5a5852;
+  --ink-on-accent: #f2efea;
+  --border-datum: #c5c1b8;
   --border-strong: #141413;
 
-  --accent-organic: #0F3D2E;
+  --accent-organic: #0f3d2e;
   --accent-organic-fill: rgba(15, 61, 46, 0.14);
   --accent-organic-stroke: rgba(15, 61, 46, 0.55);
 
-  --accent-signal: #7A1C20;
+  --accent-signal: #7a1c20;
   --accent-signal-fill: rgba(122, 28, 32, 0.11);
   --accent-signal-stroke: rgba(122, 28, 32, 0.65);
 
@@ -78,22 +78,22 @@
 }
 
 /* --- TIER 2: SEMANTIC SURFACE — SUBTERRANEAN (Wet Basalt / Bunker Obsidian) --- */
-[data-surface="subterranean"] {
+[data-surface='subterranean'] {
   color-scheme: dark;
-  --surface-canvas: #0E0F0F;
+  --surface-canvas: #0e0f0f;
   --surface-slab: #171817;
-  --surface-elevated: #1F201E;
-  --ink-primary: #E8E6E0;
-  --ink-muted: #86847D;
-  --ink-on-accent: #F2EFEA;
-  --border-datum: #2A2B29;
-  --border-strong: #E8E6E0;
+  --surface-elevated: #1f201e;
+  --ink-primary: #e8e6e0;
+  --ink-muted: #86847d;
+  --ink-on-accent: #f2efea;
+  --border-datum: #2a2b29;
+  --border-strong: #e8e6e0;
 
   --accent-organic: #249672;
-  --accent-organic-fill: rgba(36, 150, 114, 0.20);
+  --accent-organic-fill: rgba(36, 150, 114, 0.2);
   --accent-organic-stroke: rgba(36, 150, 114, 0.72);
 
-  --accent-signal: #CC4B4F;
+  --accent-signal: #cc4b4f;
   --accent-signal-fill: rgba(122, 28, 32, 0.34);
   --accent-signal-stroke: rgba(204, 75, 79, 0.78);
 
@@ -108,15 +108,15 @@
 /* --- PRINT SURFACE OVERRIDE (Archival Monochrome) --- */
 @media print {
   :root,
-  [data-surface="daylight"],
-  [data-surface="subterranean"] {
+  [data-surface='daylight'],
+  [data-surface='subterranean'] {
     color-scheme: light;
-    --surface-canvas: #FFFFFF;
-    --surface-slab: #F7F7F7;
-    --surface-elevated: #FFFFFF;
+    --surface-canvas: #ffffff;
+    --surface-slab: #f7f7f7;
+    --surface-elevated: #ffffff;
     --ink-primary: #000000;
     --ink-muted: #444444;
-    --border-datum: #CCCCCC;
+    --border-datum: #cccccc;
     --border-strong: #000000;
   }
 }

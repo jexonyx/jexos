@@ -3,6 +3,7 @@
   "version": "2.0.0",
   "private": true,
   "type": "module",
+  "packageManager": "pnpm@12.30.1",
   "scripts": {
     "dev": "ASTRO_TELEMETRY_DISABLED=1 astro dev",
     "build": "ASTRO_TELEMETRY_DISABLED=1 astro build",
@@ -12,7 +13,16 @@
     "lockdown:bots": "cf bot-management update -z jexos.io --fight-mode --enable-js --ai-training block --ai-search block --ai-user block --ai-agents-openai-agent block --ai-agents-anthropic-agent block --ai-agents-google-agent block --ai-agents-instinct block --ai-agents-muse block --content-bots-protection block",
     "lockdown:previews": "cf rulesets entrypoint replace http_request_firewall_custom -z jexos.io --body:file scripts/waf-preview-allowlist.json",
     "typecheck": "ASTRO_TELEMETRY_DISABLED=1 astro sync && tsc --noEmit",
-    "generate-types": "cf workers types"
+    "generate-types": "cf workers types",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "gnomon": "node tools/agent-harness/bin/gnomon.mjs",
+    "ms-audit": "node tools/agent-harness/core/gates/marrowstone-audit.mjs",
+    "verify:integrity": "node tools/agent-harness/core/gates/site-integrity.mjs",
+    "verify:visual": "playwright test",
+    "verify:live": "node scripts/verify-live.mjs",
+    "harness:compile": "node tools/agent-harness/core/compile-all.mjs --write",
+    "harness:check": "node tools/agent-harness/core/compile-all.mjs --check && node --test tools/agent-harness/tests/test-harness-parity.mjs"
   },
   "dependencies": {
     "@astrojs/cloudflare": "^15.0.0",
@@ -29,9 +39,12 @@
   },
   "devDependencies": {
     "@cloudflare/vite-plugin": "^2.2.2",
+    "@playwright/test": "^1.66.1",
     "@types/react": "~19.2.18",
     "@types/react-dom": "~19.2.7",
     "cf": "^1.3.0",
+    "prettier": "^3.10.3",
+    "prettier-plugin-astro": "^1.1.2",
     "typescript": "^5.9.3"
   }
 }

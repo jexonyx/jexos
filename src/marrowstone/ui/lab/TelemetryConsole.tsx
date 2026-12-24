@@ -51,9 +51,7 @@ export function TelemetryConsole({
     return entries.filter((entry) => entry.tone === activeTone);
   }, [entries, activeTone]);
 
-  const rootClassName = className
-    ? `ms-telemetry-console ${className}`
-    : 'ms-telemetry-console';
+  const rootClassName = className ? `ms-telemetry-console ${className}` : 'ms-telemetry-console';
 
   return (
     <section className={rootClassName} aria-label={title}>
@@ -109,11 +107,7 @@ export function TelemetryConsole({
           </div>
         ) : (
           visibleEntries.map((entry) => (
-            <div
-              key={entry.id}
-              className="ms-telemetry-entry"
-              data-tone={entry.tone}
-            >
+            <div key={entry.id} className="ms-telemetry-entry" data-tone={entry.tone}>
               <span className="ms-telemetry-ts">{entry.ts}</span>
               <span className="ms-telemetry-msg">{entry.message}</span>
             </div>

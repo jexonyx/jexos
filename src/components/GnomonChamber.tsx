@@ -106,7 +106,11 @@ function shouldUseStaticFallback(): boolean {
   }
 
   // 3. Resource-constrained hardware (<= 2 logical cores or <= 2 GB reported RAM)
-  if (typeof nav.hardwareConcurrency === 'number' && nav.hardwareConcurrency > 0 && nav.hardwareConcurrency <= 2) {
+  if (
+    typeof nav.hardwareConcurrency === 'number' &&
+    nav.hardwareConcurrency > 0 &&
+    nav.hardwareConcurrency <= 2
+  ) {
     return true;
   }
   if (typeof nav.deviceMemory === 'number' && nav.deviceMemory > 0 && nav.deviceMemory <= 2) {
@@ -403,7 +407,13 @@ function renderGnomonScene(
   ctx.setLineDash([5, 5]);
   ctx.lineWidth = 1.2;
   ctx.beginPath();
-  ctx.arc(MERIDIAN_CX, MERIDIAN_CY, MERIDIAN_R_OUTER, (-148 * Math.PI) / 180, (-98 * Math.PI) / 180);
+  ctx.arc(
+    MERIDIAN_CX,
+    MERIDIAN_CY,
+    MERIDIAN_R_OUTER,
+    (-148 * Math.PI) / 180,
+    (-98 * Math.PI) / 180
+  );
   ctx.stroke();
   ctx.setLineDash([]);
 
@@ -1206,7 +1216,8 @@ export function GnomonChamber({
       const springK = 22.0;
       const dampingC = 4.6;
       const inertialTorque = Math.max(-1.8, Math.min(1.8, -azVelocity * 0.008));
-      const alpha = -springK * sim.plumbTheta - dampingC * sim.plumbOmega + inertialTorque + ambientDrive;
+      const alpha =
+        -springK * sim.plumbTheta - dampingC * sim.plumbOmega + inertialTorque + ambientDrive;
       sim.plumbOmega += alpha * dt;
       sim.plumbTheta += sim.plumbOmega * dt;
 
@@ -1289,10 +1300,18 @@ export function GnomonChamber({
 
       {fallbackMode ? (
         <div className="ms-chamber-plate ms-gnomon-plate-stage">
-          <span className="ms-gnomon-reg ms-gnomon-reg-tl" aria-hidden="true">+</span>
-          <span className="ms-gnomon-reg ms-gnomon-reg-tr" aria-hidden="true">+</span>
-          <span className="ms-gnomon-reg ms-gnomon-reg-bl" aria-hidden="true">+</span>
-          <span className="ms-gnomon-reg ms-gnomon-reg-br" aria-hidden="true">+</span>
+          <span className="ms-gnomon-reg ms-gnomon-reg-tl" aria-hidden="true">
+            +
+          </span>
+          <span className="ms-gnomon-reg ms-gnomon-reg-tr" aria-hidden="true">
+            +
+          </span>
+          <span className="ms-gnomon-reg ms-gnomon-reg-bl" aria-hidden="true">
+            +
+          </span>
+          <span className="ms-gnomon-reg ms-gnomon-reg-br" aria-hidden="true">
+            +
+          </span>
           <GnomonMark
             variant="master"
             decorative={false}
@@ -1372,7 +1391,10 @@ export function GnomonChamber({
               aria-pressed={sweepEnabled}
               onClick={() => {
                 if (sweepEnabled) {
-                  const snapped = Math.max(-56, Math.min(56, Math.round(simRef.current.azimuth / 2) * 2));
+                  const snapped = Math.max(
+                    -56,
+                    Math.min(56, Math.round(simRef.current.azimuth / 2) * 2)
+                  );
                   setAzimuthTarget(snapped);
                   setSweepEnabled(false);
                 } else {

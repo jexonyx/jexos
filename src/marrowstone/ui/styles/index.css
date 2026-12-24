@@ -3,9 +3,9 @@
    Ordered import of modular design system sheets.
    ========================================================================== */
 
-@import "./base.css";
-@import "./controls.css";
-@import "./shell.css";
-@import "./editorial.css";
-@import "./lab.css";
-@import "./specimen.css";
+@import './base.css';
+@import './controls.css';
+@import './shell.css';
+@import './editorial.css';
+@import './lab.css';
+@import './specimen.css';
