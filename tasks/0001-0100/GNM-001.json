@@ -130,11 +130,17 @@
       "evidence": "pnpm gnomon verify exited 0 (1 task, 0 errors)",
       "at": "2026-12-24T02:09:17.237Z",
       "actor": "cli"
+    },
+    {
+      "dwId": "DW-5",
+      "evidence": "pnpm format:check exited 0 (Prettier + prettier-plugin-astro)",
+      "at": "2026-12-24T02:09:17.741Z",
+      "actor": "cli"
     }
   ],
   "deployEvidence": [],
   "createdAt": "2026-12-24T02:06:31.670Z",
-  "updatedAt": "2026-12-24T02:09:17.237Z",
+  "updatedAt": "2026-12-24T02:09:17.741Z",
   "history": [
     {
       "at": "2026-12-24T02:06:31.670Z",
@@ -182,6 +188,12 @@
       "at": "2026-12-24T02:09:17.237Z",
       "op": "prove",
       "note": "DW-4: pnpm gnomon verify exited 0 (1 task, 0 errors)",
+      "actor": "cli"
+    },
+    {
+      "at": "2026-12-24T02:09:17.741Z",
+      "op": "prove",
+      "note": "DW-5: pnpm format:check exited 0 (Prettier + prettier-plugin-astro)",
       "actor": "cli"
     }
   ],
