@@ -9,7 +9,8 @@
   "scope": [
     "public/curved-triangle/index.html",
     ".prettierignore",
-    "tests/visual/parity.spec.ts"
+    "tests/visual/parity.spec.ts",
+    "scripts/verify-live.mjs"
   ],
   "nonGoals": [
     "Do not add links to or from any other page, the site navigation, footer, command palette or RSS feed",
@@ -17,7 +18,7 @@
     "Do not change Marrowstone tokens, styles, components, bot policy or existing routes"
   ],
   "why": "The curved triangle is a finished, self-contained Marrowstone artifact made for one reader. It needs a shareable jexos.io address without exposing a route into the rest of the site.",
-  "what": "Serve the built artifact HTML as a static asset at /curved-triangle, with noindex and link-preview metadata added to its head. Exclude the generated file from Prettier. Add the route to the visual parity matrix, plus a test asserting the page contains no anchors, forms, iframes, base or meta-refresh elements and never leaves its URL when its controls are used.",
+  "what": "Serve the built artifact HTML as a static asset at /curved-triangle, with noindex and link-preview metadata added to its head. Exclude the generated file from Prettier. Add the route to the visual parity matrix, plus a test asserting the page contains no anchors, forms, iframes, base or meta-refresh elements and never leaves its URL when its controls are used. Extend verify:live to probe /curved-triangle/ for HTTP 200, the noindex/noai headers, and zero anchor elements in the body.",
   "dependsOn": [],
   "doneWhen": [
     {
@@ -49,7 +50,7 @@
     },
     {
       "id": "DW-4",
-      "check": "Visual matrix passes, including /curved-triangle parity and the navigation isolation test",
+      "check": "Visual matrix passes, including /curved-triangle parity and the navigation isolation test; the test also asserts meta[name=robots] contains noindex and og:title, og:description and og:url are present",
       "assert": {
         "kind": "cmd",
         "target": "pnpm verify:visual"
@@ -58,7 +59,7 @@
     },
     {
       "id": "DW-5",
-      "check": "Page is served with HTTP 200 in production and contains no anchors",
+      "check": "pnpm verify:live passes against production, including HTTP 200 and zero anchors on /curved-triangle/. If release CI is blocked with 403, run pnpm verify:live from an allowed network and record that output as the proof",
       "assert": {
         "kind": "live",
         "target": "https://jexos.io/curved-triangle/"
@@ -69,12 +70,17 @@
   "proofs": [],
   "deployEvidence": [],
   "createdAt": "2026-12-29T05:24:42.460Z",
-  "updatedAt": "2026-12-29T05:24:42.460Z",
+  "updatedAt": "2026-12-29T05:27:37.052Z",
   "history": [
     {
       "at": "2026-12-29T05:24:42.460Z",
       "op": "create",
       "to": "ready",
+      "actor": "cli:d94ea202"
+    },
+    {
+      "at": "2026-12-29T05:27:37.052Z",
+      "op": "update",
       "actor": "cli:d94ea202"
     }
   ]
