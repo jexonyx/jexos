@@ -3,7 +3,7 @@
   "id": "GNM-002",
   "title": "Publish the curved triangle as an isolated standalone page",
   "type": "artifact",
-  "status": "ready",
+  "status": "in_progress",
   "surface": "specimen",
   "priority": 2,
   "scope": [
@@ -70,7 +70,7 @@
   "proofs": [],
   "deployEvidence": [],
   "createdAt": "2026-12-29T05:24:42.460Z",
-  "updatedAt": "2026-12-29T05:28:29.713Z",
+  "updatedAt": "2026-12-29T05:28:30.276Z",
   "history": [
     {
       "at": "2026-12-29T05:24:42.460Z",
@@ -87,6 +87,13 @@
       "at": "2026-12-29T05:28:29.713Z",
       "op": "review",
       "note": "task-reviewer: APPROVED",
+      "actor": "cli:d94ea202"
+    },
+    {
+      "at": "2026-12-29T05:28:30.276Z",
+      "op": "transition",
+      "from": "ready",
+      "to": "in_progress",
       "actor": "cli:d94ea202"
     }
   ],
