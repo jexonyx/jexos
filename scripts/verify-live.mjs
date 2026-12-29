@@ -39,7 +39,14 @@ async function main() {
   const slugs = discoverPublishedMonographSlugs(process.cwd());
   const errors = [];
 
-  const htmlRoutes = ['/', '/dossier', '/lab', ...slugs.map((s) => `/monographs/${s}`)];
+  const isolatedRoutes = ['/curved-triangle/'];
+  const htmlRoutes = [
+    '/',
+    '/dossier',
+    '/lab',
+    ...slugs.map((s) => `/monographs/${s}`),
+    ...isolatedRoutes,
+  ];
   for (const route of htmlRoutes) {
     const res = await probe(`${baseUrl}${route}`);
     if (res.status !== 200) {
@@ -53,6 +60,9 @@ async function main() {
     const tdm = res.headers.get('tdm-reservation') || '';
     if (tdm !== '1') {
       errors.push(`${route}: missing TDM-Reservation: 1 header (got "${tdm}")`);
+    }
+    if (isolatedRoutes.includes(route) && /<a[\s>]/i.test(res.body)) {
+      errors.push(`${route}: isolated page must not contain anchors`);
     }
   }
 
