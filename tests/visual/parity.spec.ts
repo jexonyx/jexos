@@ -6,6 +6,7 @@ const ROUTES = [
   '/lab',
   '/monographs/deterministic-containment',
   '/monographs/entropic-context-decay',
+  '/curved-triangle/',
 ];
 
 async function attachErrorCollectors(page: Page) {
@@ -131,6 +132,31 @@ test.describe('Marrowstone Visual & Behavioral Parity Matrix', () => {
       return el ? getComputedStyle(el).display : 'none';
     });
     expect(spineActionsDisplay).toBe('none');
+  });
+
+  test('/curved-triangle/ is isolated: no exits, and its controls never navigate', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto('/curved-triangle/', { waitUntil: 'networkidle' });
+    await expect(
+      page.locator('a, area, form, iframe, object, embed, base, meta[http-equiv="refresh"]')
+    ).toHaveCount(0);
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/);
+    for (const property of ['og:title', 'og:description', 'og:url']) {
+      await expect(page.locator(`meta[property="${property}"]`)).toHaveAttribute('content', /\S/);
+    }
+
+    const url = page.url();
+    await page.locator('#curve').fill('1');
+    await expect(page.locator('#state')).toHaveText('Closed');
+    await page.locator('#turn').fill('180');
+    for (const id of ['#fold', '#spin', '#static']) await page.locator(id).click();
+    await expect(page.locator('#plate svg').first()).toBeVisible();
+    await page.locator('#static').click();
+    await page.locator('#canvas').click();
+    expect(page.url()).toBe(url);
+    expect(page.context().pages()).toHaveLength(1);
   });
 
   test('/rss.xml returns HTTP 200 and valid XML with static fallback notes', async ({
