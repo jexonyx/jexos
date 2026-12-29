@@ -6,7 +6,7 @@
 
 | ID | Status | Pri | Type | Surface | Title | DW Proofs | Dependencies |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| GNM-001 | in_review | P1 | harness | harness | Bootstrap dual-driver hexagonal agent harness and gnomon task ledger | 7/8 | — |
+| GNM-001 | in_review | P1 | harness | harness | Bootstrap dual-driver hexagonal agent harness and gnomon task ledger | 7/8 | relates:GNM-002 |
 | GNM-002 | ready | P2 | artifact | specimen | Publish the curved triangle as an isolated standalone page | 0/5 | — |
 
 ## Recently Closed (0)

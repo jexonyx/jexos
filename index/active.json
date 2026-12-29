@@ -6,12 +6,18 @@
     "status": "in_review",
     "surface": "harness",
     "priority": 1,
-    "dependsOn": [],
+    "dependsOn": [
+      {
+        "id": "GNM-002",
+        "kind": "relates",
+        "reason": "Uses GNM-001's visual matrix and release workflow; GNM-001 DW-8 is still open because verify:live gets 403 in release CI"
+      }
+    ],
     "preMergeCount": 7,
     "postDeployCount": 1,
     "bucket": "0001-0100",
     "path": "tasks/0001-0100/GNM-001.json",
-    "updatedAt": "2026-12-24T02:10:56.341Z"
+    "updatedAt": "2026-12-29T05:27:37.659Z"
   },
   {
     "id": "GNM-002",
