@@ -85,11 +85,17 @@
       "evidence": "typecheck and build exited 0",
       "at": "2026-12-29T05:28:31.786Z",
       "actor": "cli:d94ea202"
+    },
+    {
+      "dwId": "DW-4",
+      "evidence": "verify:visual 18 passed, including /curved-triangle/ parity and isolation tests",
+      "at": "2026-12-29T05:28:32.300Z",
+      "actor": "cli:d94ea202"
     }
   ],
   "deployEvidence": [],
   "createdAt": "2026-12-29T05:24:42.460Z",
-  "updatedAt": "2026-12-29T05:28:31.786Z",
+  "updatedAt": "2026-12-29T05:28:32.300Z",
   "history": [
     {
       "at": "2026-12-29T05:24:42.460Z",
@@ -131,6 +137,12 @@
       "at": "2026-12-29T05:28:31.786Z",
       "op": "prove",
       "note": "DW-3: typecheck and build exited 0",
+      "actor": "cli:d94ea202"
+    },
+    {
+      "at": "2026-12-29T05:28:32.300Z",
+      "op": "prove",
+      "note": "DW-4: verify:visual 18 passed, including /curved-triangle/ parity and isolation tests",
       "actor": "cli:d94ea202"
     }
   ],
