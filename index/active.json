@@ -23,7 +23,7 @@
     "id": "GNM-002",
     "title": "Publish the curved triangle as an isolated standalone page",
     "type": "artifact",
-    "status": "in_progress",
+    "status": "in_review",
     "surface": "specimen",
     "priority": 2,
     "dependsOn": [],
@@ -31,6 +31,6 @@
     "postDeployCount": 1,
     "bucket": "0001-0100",
     "path": "tasks/0001-0100/GNM-002.json",
-    "updatedAt": "2026-12-29T05:28:32.300Z"
+    "updatedAt": "2026-12-29T05:28:49.564Z"
   }
 ]
