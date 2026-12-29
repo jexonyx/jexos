@@ -91,11 +91,17 @@
       "evidence": "verify:visual 18 passed, including /curved-triangle/ parity and isolation tests",
       "at": "2026-12-29T05:28:32.300Z",
       "actor": "cli:d94ea202"
+    },
+    {
+      "dwId": "DW-5",
+      "evidence": "verify:live PASS against https://jexos.io (6 routes incl. /curved-triangle/, HTTP 200, zero anchors) run locally after release 52456866706 deployed b73bf9f; release CI probe step failed",
+      "at": "2026-12-29T05:31:04.707Z",
+      "actor": "cli:d94ea202"
     }
   ],
   "deployEvidence": [],
   "createdAt": "2026-12-29T05:24:42.460Z",
-  "updatedAt": "2026-12-29T05:28:49.564Z",
+  "updatedAt": "2026-12-29T05:31:04.707Z",
   "history": [
     {
       "at": "2026-12-29T05:24:42.460Z",
@@ -150,6 +156,12 @@
       "op": "transition",
       "from": "in_progress",
       "to": "in_review",
+      "actor": "cli:d94ea202"
+    },
+    {
+      "at": "2026-12-29T05:31:04.707Z",
+      "op": "prove",
+      "note": "DW-5: verify:live PASS against https://jexos.io (6 routes incl. /curved-triangle/, HTTP 200, zero anchors) run locally after release 52456866706 deployed b73bf9f; release CI probe step failed",
       "actor": "cli:d94ea202"
     }
   ],
