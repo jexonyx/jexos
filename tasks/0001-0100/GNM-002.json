@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "id": "GNM-002",
+  "title": "Publish the curved triangle as an isolated standalone page",
+  "type": "artifact",
+  "status": "ready",
+  "surface": "specimen",
+  "priority": 2,
+  "scope": [
+    "public/curved-triangle/index.html",
+    ".prettierignore",
+    "tests/visual/parity.spec.ts"
+  ],
+  "nonGoals": [
+    "Do not add links to or from any other page, the site navigation, footer, command palette or RSS feed",
+    "Do not mount the shared MonolithLayout or SiteChrome on this page",
+    "Do not change Marrowstone tokens, styles, components, bot policy or existing routes"
+  ],
+  "why": "The curved triangle is a finished, self-contained Marrowstone artifact made for one reader. It needs a shareable jexos.io address without exposing a route into the rest of the site.",
+  "what": "Serve the built artifact HTML as a static asset at /curved-triangle, with noindex and link-preview metadata added to its head. Exclude the generated file from Prettier. Add the route to the visual parity matrix, plus a test asserting the page contains no anchors, forms, iframes, base or meta-refresh elements and never leaves its URL when its controls are used.",
+  "dependsOn": [],
+  "doneWhen": [
+    {
+      "id": "DW-1",
+      "check": "Generated page exists",
+      "assert": {
+        "kind": "file",
+        "target": "public/curved-triangle/index.html"
+      },
+      "when": "before_merge"
+    },
+    {
+      "id": "DW-2",
+      "check": "Format, contract audit and site integrity pass",
+      "assert": {
+        "kind": "cmd",
+        "target": "pnpm format:check && pnpm ms-audit && pnpm verify:integrity"
+      },
+      "when": "before_merge"
+    },
+    {
+      "id": "DW-3",
+      "check": "Typecheck and production build pass",
+      "assert": {
+        "kind": "cmd",
+        "target": "pnpm typecheck && pnpm build"
+      },
+      "when": "before_merge"
+    },
+    {
+      "id": "DW-4",
+      "check": "Visual matrix passes, including /curved-triangle parity and the navigation isolation test",
+      "assert": {
+        "kind": "cmd",
+        "target": "pnpm verify:visual"
+      },
+      "when": "before_merge"
+    },
+    {
+      "id": "DW-5",
+      "check": "Page is served with HTTP 200 in production and contains no anchors",
+      "assert": {
+        "kind": "live",
+        "target": "https://jexos.io/curved-triangle/"
+      },
+      "when": "after_deploy"
+    }
+  ],
+  "proofs": [],
+  "deployEvidence": [],
+  "createdAt": "2026-12-29T05:24:42.460Z",
+  "updatedAt": "2026-12-29T05:24:42.460Z",
+  "history": [
+    {
+      "at": "2026-12-29T05:24:42.460Z",
+      "op": "create",
+      "to": "ready",
+      "actor": "cli:d94ea202"
+    }
+  ]
+}

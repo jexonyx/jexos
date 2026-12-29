@@ -1,12 +1,13 @@
 # GNOMON — Sharded Task Ledger (`gnomon-ledger`)
 
-> Generated deterministically by `gnomon`. Do not hand-edit this branch. Updated: `2026-12-24T02:06:31.669Z`
+> Generated deterministically by `gnomon`. Do not hand-edit this branch. Updated: `2026-12-29T05:24:42.458Z`
 
-## Active Tasks (1)
+## Active Tasks (2)
 
 | ID | Status | Pri | Type | Surface | Title | DW Proofs | Dependencies |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | GNM-001 | in_review | P1 | harness | harness | Bootstrap dual-driver hexagonal agent harness and gnomon task ledger | 7/8 | — |
+| GNM-002 | ready | P2 | artifact | specimen | Publish the curved triangle as an isolated standalone page | 0/5 | — |
 
 ## Recently Closed (0)
 
