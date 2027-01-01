@@ -221,5 +221,19 @@
     "bucket": "0001-0100",
     "path": "tasks/0001-0100/GNM-018.json",
     "updatedAt": "2027-01-01T13:52:10.317Z"
+  },
+  {
+    "id": "GNM-019",
+    "title": "Publish MONO-004 (SEQ-01 Part IV: The M-Open Wall) and complete SEQ-01",
+    "type": "monograph",
+    "status": "ready",
+    "surface": "editorial",
+    "priority": 2,
+    "dependsOn": [],
+    "preMergeCount": 5,
+    "postDeployCount": 1,
+    "bucket": "0001-0100",
+    "path": "tasks/0001-0100/GNM-019.json",
+    "updatedAt": "2027-01-01T13:52:11.293Z"
   }
 ]

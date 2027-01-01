@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "id": "GNM-019",
+  "title": "Publish MONO-004 (SEQ-01 Part IV: The M-Open Wall) and complete SEQ-01",
+  "type": "monograph",
+  "status": "ready",
+  "surface": "editorial",
+  "priority": 2,
+  "scope": [
+    "src/content/monographs/the-m-open-wall.mdx",
+    "src/content/sequences/epistemic-instrument.json",
+    "src/data/architecture.ts",
+    "src/content/dispatches/*",
+    "public/og/**",
+    "tests/visual/parity.spec.ts"
+  ],
+  "nonGoals": [
+    "Do not alter site routing, Register definitions, or archive schema",
+    "Do not rewrite MONO-001..003 prose",
+    "Do not modify src/marrowstone/tokens/* or public/curved-triangle/*"
+  ],
+  "why": "Part IV resolves the central tension at the end of Bayesian verification—the M-closed vs M-open wall—synthesizing the dual-loop Living Epistemic Instrument architecture, grounding it in a concrete high-abstraction non-software domain, and completing SEQ-01 back to the Gnomon's thesis on human judgment.",
+  "what": "1) Author MONO-004 (src/content/monographs/the-m-open-wall.mdx, register: logos, sequence: { slug: 'epistemic-instrument', order: 4 }) covering: (a) why classical Bayesian updating is closed-world (M-closed) and breaks under M-open misspecification where novel failure modes have zero prior support; (b) the Dual-Loop Living Epistemic Instrument separating the inner probabilistic core (calibrated re-weighting inside the boundary) from the outer structural/empirical escalation gate (detecting anomaly, epistemic variance spike, and calibration drift to trigger state-space expansion and boundary re-specification); (c) a worked high-abstraction non-software domain walkthrough (e.g. clinical triage or legal risk adjudication) tracing deterministic floor -> Bayesian calibration -> outer-loop expansion; and (d) closing synthesis on the Gnomon horizon—humanity's enduring role migrating permanently to the M-open boundary where frames are redrawn. 2) Add dual-loop topology nodes in src/data/architecture.ts and mount ArchitectureTree in MONO-004. 3) Update src/content/sequences/epistemic-instrument.json to mark Part IV PUBLISHED and Sequence status COMPLETE (4/4). 4) Regenerate OG cards via pnpm generate:brand and extend parity.spec.ts for complete 4/4 SEQ-01 traversal.",
+  "dependsOn": [],
+  "doneWhen": [
+    {
+      "id": "DW-1",
+      "check": "MONO-004 MDX exists, SEQ-01 status is COMPLETE (4/4 PUBLISHED), and fresh OG card public/og/monographs/the-m-open-wall.png is generated",
+      "assert": {
+        "kind": "file",
+        "target": "public/og/monographs/the-m-open-wall.png"
+      },
+      "when": "before_merge"
+    },
+    {
+      "id": "DW-2",
+      "check": "Formatting, Marrowstone contract audit, site integrity, typecheck, and production build pass",
+      "assert": {
+        "kind": "cmd",
+        "target": "pnpm format:check && pnpm ms-audit && pnpm verify:integrity && pnpm typecheck && pnpm build"
+      },
+      "when": "before_merge"
+    },
+    {
+      "id": "DW-3",
+      "check": "Playwright visual/behavioral parity matrix passes across all 4 SEQ-01 monographs, /sequences/epistemic-instrument (4/4 COMPLETE), /registers/praxis, /registers/logos, /lab, and /curved-triangle/",
+      "assert": {
+        "kind": "cmd",
+        "target": "pnpm verify:visual"
+      },
+      "when": "before_merge"
+    },
+    {
+      "id": "DW-4",
+      "check": "Editorial review approves MONO-004 prose and full SEQ-01 (Parts I-IV) arc coherence against Marrowstone voice",
+      "assert": {
+        "kind": "subagent",
+        "target": "editorial-red-pen"
+      },
+      "when": "before_merge"
+    },
+    {
+      "id": "DW-5",
+      "check": "Visual-craft review approves MONO-004 layout and dual-loop ArchitectureTree integration",
+      "assert": {
+        "kind": "subagent",
+        "target": "surface-critic"
+      },
+      "when": "before_merge"
+    },
+    {
+      "id": "DW-6",
+      "check": "Local post-deploy pnpm verify:live passes against https://jexos.io including /monographs/the-m-open-wall, all 4 SEQ-01 monographs, /sequences/epistemic-instrument, /registers/praxis, /registers/logos, and /rss.xml",
+      "assert": {
+        "kind": "live",
+        "target": "https://jexos.io/monographs/the-m-open-wall"
+      },
+      "when": "after_deploy"
+    }
+  ],
+  "proofs": [],
+  "deployEvidence": [],
+  "createdAt": "2027-01-01T13:52:11.293Z",
+  "updatedAt": "2027-01-01T13:52:11.293Z",
+  "history": [
+    {
+      "at": "2027-01-01T13:52:11.293Z",
+      "op": "create",
+      "to": "ready",
+      "actor": "cli"
+    }
+  ]
+}
