@@ -233,12 +233,18 @@
     "status": "ready",
     "surface": "editorial",
     "priority": 2,
-    "dependsOn": [],
+    "dependsOn": [
+      {
+        "id": "GNM-016",
+        "kind": "blocks",
+        "reason": "SEQ-01 Part II (MONO-002) precedes Part III (MONO-003)"
+      }
+    ],
     "preMergeCount": 5,
     "postDeployCount": 1,
     "bucket": "0001-0100",
     "path": "tasks/0001-0100/GNM-018.json",
-    "updatedAt": "2027-01-01T13:52:58.692Z"
+    "updatedAt": "2027-01-01T13:53:03.182Z"
   },
   {
     "id": "GNM-019",

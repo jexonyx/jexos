@@ -17,7 +17,7 @@
 | GNM-013 | ready | P2 | monograph | editorial | Publish MONO-004 (SEQ-01 Part IV: The M-Open Wall) and complete SEQ-01 | 0/6 | blocks:GNM-012 |
 | GNM-016 | ready | P2 | monograph | editorial | Publish MONO-002 (SEQ-01 Part II: Signal Abstraction and the Epistemic Router) | 0/5 | blocks:GNM-015 |
 | GNM-017 | ready | P2 | artifact | specimen | Build interactive EpistemicBoundaryChamber specimen with archival SVG plate | 0/5 | blocks:GNM-015 |
-| GNM-018 | ready | P2 | monograph | editorial | Publish MONO-003 (SEQ-01 Part III: The Prior as a Leak Specification) | 0/6 | — |
+| GNM-018 | ready | P2 | monograph | editorial | Publish MONO-003 (SEQ-01 Part III: The Prior as a Leak Specification) | 0/6 | blocks:GNM-016 |
 | GNM-019 | ready | P2 | monograph | editorial | Publish MONO-004 (SEQ-01 Part IV: The M-Open Wall) and complete SEQ-01 | 0/6 | — |
 | GNM-007 | ready | P3 | harness | harness | Rename jexos-* workflow skills to gnomon-* prefix | 0/6 | blocks:GNM-006 |
 
