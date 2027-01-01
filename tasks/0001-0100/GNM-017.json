@@ -80,7 +80,7 @@
   "proofs": [],
   "deployEvidence": [],
   "createdAt": "2027-01-01T13:52:09.360Z",
-  "updatedAt": "2027-01-01T13:54:35.802Z",
+  "updatedAt": "2027-01-01T13:54:41.264Z",
   "history": [
     {
       "at": "2027-01-01T13:52:09.360Z",
@@ -103,6 +103,17 @@
       "at": "2027-01-01T13:54:35.802Z",
       "op": "update",
       "actor": "cli"
+    },
+    {
+      "at": "2027-01-01T13:54:41.264Z",
+      "op": "review",
+      "note": "task-reviewer: APPROVED",
+      "actor": "cli"
     }
-  ]
+  ],
+  "review": {
+    "reviewedBy": "task-reviewer",
+    "verdict": "APPROVED",
+    "at": "2027-01-01T13:54:41.264Z"
+  }
 }
