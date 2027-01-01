@@ -1,5 +1,14 @@
 [
   {
+    "id": "GNM-001",
+    "title": "Bootstrap dual-driver hexagonal agent harness and gnomon task ledger",
+    "type": "harness",
+    "status": "done",
+    "surface": "harness",
+    "closedAt": "2027-01-01T11:04:45.169Z",
+    "path": "tasks/0001-0100/GNM-001.json"
+  },
+  {
     "id": "GNM-002",
     "title": "Publish the curved triangle as an isolated standalone page",
     "type": "artifact",

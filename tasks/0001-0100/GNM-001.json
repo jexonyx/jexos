@@ -3,7 +3,7 @@
   "id": "GNM-001",
   "title": "Bootstrap dual-driver hexagonal agent harness and gnomon task ledger",
   "type": "harness",
-  "status": "deployed",
+  "status": "done",
   "surface": "harness",
   "priority": 1,
   "scope": [
@@ -174,7 +174,7 @@
     }
   ],
   "createdAt": "2026-12-24T02:06:31.670Z",
-  "updatedAt": "2027-01-01T11:02:53.287Z",
+  "updatedAt": "2027-01-01T11:04:45.169Z",
   "history": [
     {
       "at": "2026-12-24T02:06:31.670Z",
@@ -260,6 +260,13 @@
       "op": "record-deploy",
       "note": "refs @ e804bc70: Deployed to https://jexos.io via release.yml; pnpm verify:live PASS: 6 routes + /rss.xml + 3 OG cards",
       "actor": "release-ci"
+    },
+    {
+      "at": "2027-01-01T11:04:45.169Z",
+      "op": "transition",
+      "from": "deployed",
+      "to": "done",
+      "actor": "cli"
     }
   ],
   "review": {
