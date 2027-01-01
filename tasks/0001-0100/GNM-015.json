@@ -22,6 +22,7 @@
     "src/pages/index.astro",
     "src/layouts/MonolithLayout.astro",
     "src/pages/rss.xml.ts",
+    "scripts/generate-brand-assets.mjs",
     "public/og/**",
     "tests/visual/parity.spec.ts"
   ],
@@ -32,7 +33,7 @@
     "Do not alter Cloudflare bot/WAF policy files"
   ],
   "why": "Existing site content is v1 bootstrap scaffolding. Backing it up cleanly outside Astro's build tree and launching SEQ-01 (The Epistemic Instrument) with MONO-001 establishes the real editorial canon on the new Register x Sequence architecture with zero live downtime.",
-  "what": "1) Move all v1 bootstrap content (seed deterministic-containment.mdx, entropic-context-decay.mdx, seed dispatches, src/data/dossier.ts, seed src/data/lab.ts, seed src/data/architecture.ts, src/components/ContainmentProofShowcase.tsx, and obsolete monograph OG PNGs) into archive/bootstrap-v1/ and add archive/ to .prettierignore. 2) Create SEQ-01 manifest (src/content/sequences/epistemic-instrument.json) titled 'The Epistemic Instrument' with 4 declared slots: Part I (MONO-001, PRAXIS, PUBLISHED), Part II (Signal Abstraction and the Epistemic Router, LOGOS, FORTHCOMING), Part III (The Prior as a Leak Specification, PRAXIS, FORTHCOMING), Part IV (The M-Open Wall, LOGOS, FORTHCOMING). 3) Author MONO-001 (src/content/monographs/the-medium-fallacy.mdx, register: praxis, sequence: epistemic-instrument order 1, featured: true) covering: why software transformed first (engineered zero signal abstraction, not silicon), generation abundance shifting the bottleneck to verification, the 4-stage verifier anatomy (Sensor/Formalization -> Invariant & Rubric Engine -> Execution/Crucible -> Signal Emission & Attribution) with an ArchitectureTree, the 4-class verifiability spectrum (Deterministic/Symbolic, Simulation-Bound, Adversarial/Multi-Agent, Empirical/Delayed-Feedback) with CantileveredSlab proofs, and Goodhart's Law / the Fidelity Gap with ground-truth anchoring. 4) Publish inaugural clean Dispatch (DSP-001) and replace seed /lab entries with a grounded Lab deck (The Gnomon, Verifier Anatomy Topology, and upcoming Epistemic Boundary Instrument). 5) Broaden site-wide metadata copy in index.astro, MonolithLayout.astro, and rss.xml.ts beyond single-topic enterprise containment; regenerate all OG/brand assets via pnpm generate:brand and update parity.spec.ts.",
+  "what": "1) Move all v1 bootstrap content (seed deterministic-containment.mdx, entropic-context-decay.mdx, seed dispatches, src/data/dossier.ts, seed src/data/lab.ts, seed src/data/architecture.ts, src/components/ContainmentProofShowcase.tsx, and obsolete monograph OG PNGs) into archive/bootstrap-v1/ and add archive/ to .prettierignore. 2) Create SEQ-01 manifest (src/content/sequences/epistemic-instrument.json) titled 'The Epistemic Instrument' with 4 declared slots: Part I (MONO-001, PRAXIS, PUBLISHED), Part II (Signal Abstraction and the Epistemic Router, LOGOS, FORTHCOMING), Part III (The Prior as a Leak Specification, PRAXIS, FORTHCOMING), Part IV (The M-Open Wall, LOGOS, FORTHCOMING). 3) Author MONO-001 (src/content/monographs/the-medium-fallacy.mdx, register: praxis, sequence: epistemic-instrument order 1, featured: true) covering: why software transformed first (engineered zero signal abstraction, not silicon), generation abundance shifting the bottleneck to verification, the 4-stage verifier anatomy (Sensor/Formalization -> Invariant & Rubric Engine -> Execution/Crucible -> Signal Emission & Attribution) with an ArchitectureTree, the 4-class verifiability spectrum (Deterministic/Symbolic, Simulation-Bound, Adversarial/Multi-Agent, Empirical/Delayed-Feedback) with CantileveredSlab proofs (VerifiabilitySpectrumSlabs.tsx), and Goodhart's Law / the Fidelity Gap with ground-truth anchoring. 4) Publish inaugural clean Dispatch (DSP-001) and replace seed /lab entries with a grounded Lab deck (The Gnomon, Verifier Anatomy Topology, and upcoming Epistemic Boundary Instrument), updating defaultSelectedId in src/pages/lab.astro to match the new architecture node IDs. 5) Broaden site-wide metadata copy in index.astro, MonolithLayout.astro, rss.xml.ts, and scripts/generate-brand-assets.mjs (default.png/home.png) beyond single-topic enterprise containment; regenerate all OG/brand assets via pnpm generate:brand. 6) Update tests/visual/parity.spec.ts: retarget CantileveredSlab checks to /monographs/the-medium-fallacy and update the interactive chamber fallback test to GnomonChamber (.ms-gnomon-plate on /) until GNM-017 introduces EpistemicBoundaryChamber.",
   "dependsOn": [
     {
       "id": "GNM-014",
@@ -43,34 +44,34 @@
   "doneWhen": [
     {
       "id": "DW-1",
-      "check": "Bootstrap content is archived in archive/bootstrap-v1/, SEQ-01 manifest and MONO-001 exist, and fresh OG card public/og/monographs/the-medium-fallacy.png is generated",
+      "check": "Bootstrap content is archived in archive/bootstrap-v1/, seed monographs are removed from src/content/monographs/, SEQ-01 manifest and MONO-001 exist, and fresh OG card is generated",
       "assert": {
-        "kind": "file",
-        "target": "public/og/monographs/the-medium-fallacy.png"
+        "kind": "cmd",
+        "target": "test -d archive/bootstrap-v1 && test -f src/content/sequences/epistemic-instrument.json && test -f src/content/monographs/the-medium-fallacy.mdx && test ! -e src/content/monographs/deterministic-containment.mdx && test -f public/og/monographs/the-medium-fallacy.png"
       },
       "when": "before_merge"
     },
     {
       "id": "DW-2",
-      "check": "Formatting, Marrowstone contract audit, and site integrity checks pass with zero obsolete OG assets or draft leaks",
+      "check": "TypeScript typecheck, Astro production build, formatting, Marrowstone contract audit, and site integrity checks pass against freshly built output",
       "assert": {
         "kind": "cmd",
-        "target": "pnpm format:check && pnpm ms-audit && pnpm verify:integrity"
+        "target": "pnpm typecheck && pnpm build && pnpm format:check && pnpm ms-audit && pnpm verify:integrity"
       },
       "when": "before_merge"
     },
     {
       "id": "DW-3",
-      "check": "TypeScript typecheck, Astro production build, and Playwright visual/behavioral parity matrix pass (including SEQ-01 FORTHCOMING slot rendering, CantileveredSlab, ArchitectureTree, and /curved-triangle/ isolation)",
+      "check": "Playwright visual/behavioral parity matrix passes (including SEQ-01 FORTHCOMING slot rendering, CantileveredSlab on MONO-001, ArchitectureTree, GnomonChamber fallback, and /curved-triangle/ isolation)",
       "assert": {
         "kind": "cmd",
-        "target": "pnpm typecheck && pnpm build && pnpm verify:visual"
+        "target": "pnpm verify:visual"
       },
       "when": "before_merge"
     },
     {
       "id": "DW-4",
-      "check": "Editorial review approves MONO-001, SEQ-01 abstract, DSP-001, and updated site copy against Marrowstone voice",
+      "check": "Editorial review approves MONO-001, SEQ-01 abstract, DSP-001, and updated site/OG copy against Marrowstone voice",
       "assert": {
         "kind": "subagent",
         "target": "editorial-red-pen"
@@ -79,7 +80,7 @@
     },
     {
       "id": "DW-5",
-      "check": "Visual-craft review approves MONO-001 layout, /sequences/epistemic-instrument, and refreshed /lab deck",
+      "check": "Visual-craft review approves MONO-001 layout, VerifiabilitySpectrumSlabs, /sequences/epistemic-instrument, and refreshed /lab deck",
       "assert": {
         "kind": "subagent",
         "target": "surface-critic"
@@ -99,7 +100,7 @@
   "proofs": [],
   "deployEvidence": [],
   "createdAt": "2027-01-01T13:52:07.541Z",
-  "updatedAt": "2027-01-01T13:52:59.815Z",
+  "updatedAt": "2027-01-01T13:54:33.609Z",
   "history": [
     {
       "at": "2027-01-01T13:52:07.541Z",
@@ -116,6 +117,11 @@
       "at": "2027-01-01T13:52:59.815Z",
       "op": "link",
       "note": "GNM-014 blocks GNM-015: Register x Sequence schema, routes, and /dossier removal must land before bootstrap reset and SEQ-01 genesis",
+      "actor": "cli"
+    },
+    {
+      "at": "2027-01-01T13:54:33.609Z",
+      "op": "update",
       "actor": "cli"
     }
   ]
