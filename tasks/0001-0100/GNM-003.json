@@ -68,10 +68,17 @@
       "when": "after_deploy"
     }
   ],
-  "proofs": [],
+  "proofs": [
+    {
+      "dwId": "DW-1",
+      "evidence": "scripts/with-ephemeral-cf-allowlist.mjs implemented and wired in .github/workflows/release.yml",
+      "at": "2027-01-01T12:10:07.040Z",
+      "actor": "cli"
+    }
+  ],
   "deployEvidence": [],
   "createdAt": "2027-01-01T12:06:16.107Z",
-  "updatedAt": "2027-01-01T12:07:30.047Z",
+  "updatedAt": "2027-01-01T12:10:07.040Z",
   "history": [
     {
       "at": "2027-01-01T12:06:16.107Z",
@@ -90,6 +97,12 @@
       "op": "transition",
       "from": "ready",
       "to": "in_progress",
+      "actor": "cli"
+    },
+    {
+      "at": "2027-01-01T12:10:07.040Z",
+      "op": "prove",
+      "note": "DW-1: scripts/with-ephemeral-cf-allowlist.mjs implemented and wired in .github/workflows/release.yml",
       "actor": "cli"
     }
   ],
