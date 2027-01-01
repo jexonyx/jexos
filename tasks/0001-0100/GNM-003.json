@@ -114,11 +114,17 @@
       "evidence": "test -f verified both gnomon-watch-release.mjs and pr-release-watch.mjs exist",
       "at": "2027-01-01T12:38:40.682Z",
       "actor": "cli"
+    },
+    {
+      "dwId": "DW-2",
+      "evidence": "pnpm harness:check exited 0 (16/16 parity tests + agy plugin validate --strict)",
+      "at": "2027-01-01T12:38:41.296Z",
+      "actor": "cli"
     }
   ],
   "deployEvidence": [],
   "createdAt": "2027-01-01T12:06:16.107Z",
-  "updatedAt": "2027-01-01T12:38:40.682Z",
+  "updatedAt": "2027-01-01T12:38:41.296Z",
   "history": [
     {
       "at": "2027-01-01T12:06:16.107Z",
@@ -184,6 +190,12 @@
       "at": "2027-01-01T12:38:40.682Z",
       "op": "prove",
       "note": "DW-1: test -f verified both gnomon-watch-release.mjs and pr-release-watch.mjs exist",
+      "actor": "cli"
+    },
+    {
+      "at": "2027-01-01T12:38:41.296Z",
+      "op": "prove",
+      "note": "DW-2: pnpm harness:check exited 0 (16/16 parity tests + agy plugin validate --strict)",
       "actor": "cli"
     }
   ],
