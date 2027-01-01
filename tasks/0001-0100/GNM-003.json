@@ -136,7 +136,7 @@
   ],
   "deployEvidence": [],
   "createdAt": "2027-01-01T12:06:16.107Z",
-  "updatedAt": "2027-01-01T12:38:42.502Z",
+  "updatedAt": "2027-01-01T12:39:37.412Z",
   "history": [
     {
       "at": "2027-01-01T12:06:16.107Z",
@@ -221,11 +221,17 @@
       "op": "prove",
       "note": "DW-4: pnpm typecheck && pnpm build exited 0 (5 pages + /rss.xml built)",
       "actor": "cli"
+    },
+    {
+      "at": "2027-01-01T12:39:37.412Z",
+      "op": "review",
+      "note": "task-reviewer: APPROVED",
+      "actor": "cli"
     }
   ],
   "review": {
     "reviewedBy": "task-reviewer",
     "verdict": "APPROVED",
-    "at": "2027-01-01T12:07:29.380Z"
+    "at": "2027-01-01T12:39:37.412Z"
   }
 }
