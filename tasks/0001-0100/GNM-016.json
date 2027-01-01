@@ -22,7 +22,13 @@
   ],
   "why": "Part II of SEQ-01 executes the central epistemological turn of the series—moving from software as a verification medium to signal abstraction as an epistemological property—and activates the LOGOS register live on jexos.io, exercising cross-register Sequence traversal (PRAXIS -> LOGOS).",
   "what": "1) Author MONO-002 (src/content/monographs/signal-abstraction.mdx, register: logos, sequence: { slug: 'epistemic-instrument', order: 2 }) as a self-contained long-form monograph covering: (a) verifiability quantified by projection lossiness and epistemic distance rather than medium, illustrated by the collapse of verifiability inside software itself (syntax -> unit tests -> 3-year architectural maintainability); (b) the three structural epistemological failure modes—Boundary Problem (failures outside the formalized box), Grounding Problem (axiomatic vs empirical vs normative truth), and Evidentiality Problem (boolean pass/fail erasing provenance and warrant strength)—paired with CantileveredSlab deep-proof cards in EpistemicFailureSlabs.tsx; and (c) reframing a generalized verifier from an automated truth machine f(x) -> bool into an Epistemic Router emitting typed provenance-carrying warrants (CodeSlab in TypeScript) that verify what is decidable at low abstraction and escalate high-abstraction ambiguity. 2) Update src/content/sequences/epistemic-instrument.json to mark Part II PUBLISHED. 3) Optionally publish companion Dispatch DSP-002 testing the Boundary/Grounding/Evidentiality frame on a non-software domain. 4) Regenerate OG cards via pnpm generate:brand and update parity.spec.ts to verify /registers/logos activation and PRAXIS <-> LOGOS Sequence Prev/Next containment.",
-  "dependsOn": [],
+  "dependsOn": [
+    {
+      "id": "GNM-015",
+      "kind": "blocks",
+      "reason": "SEQ-01 manifest and MONO-001 genesis must land before Part II (MONO-002) activates LOGOS"
+    }
+  ],
   "doneWhen": [
     {
       "id": "DW-1",
@@ -73,12 +79,18 @@
   "proofs": [],
   "deployEvidence": [],
   "createdAt": "2027-01-01T13:52:08.423Z",
-  "updatedAt": "2027-01-01T13:52:08.423Z",
+  "updatedAt": "2027-01-01T13:53:00.945Z",
   "history": [
     {
       "at": "2027-01-01T13:52:08.423Z",
       "op": "create",
       "to": "ready",
+      "actor": "cli"
+    },
+    {
+      "at": "2027-01-01T13:53:00.945Z",
+      "op": "link",
+      "note": "GNM-015 blocks GNM-016: SEQ-01 manifest and MONO-001 genesis must land before Part II (MONO-002) activates LOGOS",
       "actor": "cli"
     }
   ]
