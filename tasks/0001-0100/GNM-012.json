@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "id": "GNM-012",
+  "title": "Publish MONO-003 (SEQ-01 Part III: The Prior as a Leak Specification)",
+  "type": "monograph",
+  "status": "ready",
+  "surface": "editorial",
+  "priority": 2,
+  "scope": [
+    "src/content/monographs/prior-as-leak-specification.mdx",
+    "src/content/sequences/epistemic-instrument.json",
+    "src/content/dispatches/*",
+    "public/og/**",
+    "tests/visual/parity.spec.ts"
+  ],
+  "nonGoals": [
+    "Do not redesign EpistemicBoundaryChamber internals (completed in GNM-011)",
+    "Do not draft SEQ-01 Part IV prose",
+    "Do not modify site routing, Register schema, MONO-001/002 prose, or public/curved-triangle/*"
+  ],
+  "why": "Part III translates the epistemological thesis of Part II into concrete Bayesian verification instrumentation—reframing prior selection as an explicit boundary-offset mechanism and operationalizing indirect boundary observability through four measurable diagnostics plus the embedded interactive chamber.",
+  "what": "1) Author MONO-003 (src/content/monographs/prior-as-leak-specification.mdx, register: praxis, sequence: { slug: 'epistemic-instrument', order: 3 }) with descriptive interactiveFallbackNote covering: (a) modeling high-abstraction domains as latent phenomenological distributions where posterior width encodes epistemic humility; (b) prior selection as a parameterized admission of formalization leakage (heavy-tailed Student-t vs Gaussian priors, directional variance along lossy sensor axes); (c) four indirect observability instruments—Posterior Predictive Checks (PPCs), Proper Scoring Rules (Brier & Log-Loss), Prior-to-Posterior KL Divergence (evidence-driven vs prior-coasting), and Epistemic vs Aleatoric Variance Decomposition—backed by KaTeX EquationSlabs (Law of Total Variance and KL information gain) and a TypeScript CodeSlab for calibration/PPC breach telemetry; and (d) embedding <EpistemicBoundaryChamber client:visible ... /> paired with a crisp reader perturbation prompt. 2) Update src/content/sequences/epistemic-instrument.json to mark Part III PUBLISHED. 3) Regenerate OG cards via pnpm generate:brand and extend parity.spec.ts for /monographs/prior-as-leak-specification.",
+  "dependsOn": [],
+  "doneWhen": [
+    {
+      "id": "DW-1",
+      "check": "MONO-003 MDX exists with interactiveFallbackNote, SEQ-01 Part III is PUBLISHED, and fresh OG card public/og/monographs/prior-as-leak-specification.png is generated",
+      "assert": {
+        "kind": "file",
+        "target": "public/og/monographs/prior-as-leak-specification.png"
+      },
+      "when": "before_merge"
+    },
+    {
+      "id": "DW-2",
+      "check": "Formatting, Marrowstone contract audit, site integrity, typecheck, and production build pass",
+      "assert": {
+        "kind": "cmd",
+        "target": "pnpm format:check && pnpm ms-audit && pnpm verify:integrity && pnpm typecheck && pnpm build"
+      },
+      "when": "before_merge"
+    },
+    {
+      "id": "DW-3",
+      "check": "Playwright visual/behavioral parity matrix passes, including KaTeX equations, embedded EpistemicBoundaryChamber canvas + SVG fallback on MONO-003, and SEQ-01 Part I->II->III traversal",
+      "assert": {
+        "kind": "cmd",
+        "target": "pnpm verify:visual"
+      },
+      "when": "before_merge"
+    },
+    {
+      "id": "DW-4",
+      "check": "Editorial review approves MONO-003 prose and mathematical plain-language intuitions against Marrowstone voice",
+      "assert": {
+        "kind": "subagent",
+        "target": "editorial-red-pen"
+      },
+      "when": "before_merge"
+    },
+    {
+      "id": "DW-5",
+      "check": "Visual-craft review approves MONO-003 reading layout and embedded SpecimenChamber integration",
+      "assert": {
+        "kind": "subagent",
+        "target": "surface-critic"
+      },
+      "when": "before_merge"
+    },
+    {
+      "id": "DW-6",
+      "check": "Local post-deploy pnpm verify:live passes against https://jexos.io including /monographs/prior-as-leak-specification and its OG card",
+      "assert": {
+        "kind": "live",
+        "target": "https://jexos.io/monographs/prior-as-leak-specification"
+      },
+      "when": "after_deploy"
+    }
+  ],
+  "proofs": [],
+  "deployEvidence": [],
+  "createdAt": "2027-01-01T13:51:36.654Z",
+  "updatedAt": "2027-01-01T13:51:36.654Z",
+  "history": [
+    {
+      "at": "2027-01-01T13:51:36.654Z",
+      "op": "create",
+      "to": "ready",
+      "actor": "cli"
+    }
+  ]
+}

@@ -88,5 +88,19 @@
     "bucket": "0001-0100",
     "path": "tasks/0001-0100/GNM-011.json",
     "updatedAt": "2027-01-01T13:51:35.869Z"
+  },
+  {
+    "id": "GNM-012",
+    "title": "Publish MONO-003 (SEQ-01 Part III: The Prior as a Leak Specification)",
+    "type": "monograph",
+    "status": "ready",
+    "surface": "editorial",
+    "priority": 2,
+    "dependsOn": [],
+    "preMergeCount": 5,
+    "postDeployCount": 1,
+    "bucket": "0001-0100",
+    "path": "tasks/0001-0100/GNM-012.json",
+    "updatedAt": "2027-01-01T13:51:36.654Z"
   }
 ]
