@@ -1,0 +1,105 @@
+{
+  "schemaVersion": 1,
+  "id": "GNM-009",
+  "title": "Archive bootstrap content and launch SEQ-01 with MONO-001 (The Medium Fallacy)",
+  "type": "monograph",
+  "status": "ready",
+  "surface": "editorial",
+  "priority": 1,
+  "scope": [
+    "archive/bootstrap-v1/**",
+    ".prettierignore",
+    "src/content/sequences/epistemic-instrument.json",
+    "src/content/monographs/*",
+    "src/content/dispatches/*",
+    "src/data/dispatches.ts",
+    "src/data/dossier.ts",
+    "src/data/lab.ts",
+    "src/data/architecture.ts",
+    "src/components/ContainmentProofShowcase.tsx",
+    "src/components/VerifiabilitySpectrumSlabs.tsx",
+    "src/pages/lab.astro",
+    "src/pages/index.astro",
+    "src/layouts/MonolithLayout.astro",
+    "src/pages/rss.xml.ts",
+    "public/og/**",
+    "tests/visual/parity.spec.ts"
+  ],
+  "nonGoals": [
+    "Do not draft SEQ-01 Parts II, III, or IV (keep them declared as FORTHCOMING slots in SEQ-01)",
+    "Do not build the interactive EpistemicBoundaryChamber yet (deferred to GNM-011)",
+    "Do not modify src/marrowstone/tokens/* or public/curved-triangle/*",
+    "Do not alter Cloudflare bot/WAF policy files"
+  ],
+  "why": "Existing site content is v1 bootstrap scaffolding. Backing it up cleanly outside Astro's build tree and launching SEQ-01 (The Epistemic Instrument) with MONO-001 establishes the real editorial canon on the new Register x Sequence architecture with zero live downtime.",
+  "what": "1) Move all v1 bootstrap content (seed deterministic-containment.mdx, entropic-context-decay.mdx, seed dispatches, src/data/dossier.ts, seed src/data/lab.ts, seed src/data/architecture.ts, src/components/ContainmentProofShowcase.tsx, and obsolete monograph OG PNGs) into archive/bootstrap-v1/ and add archive/ to .prettierignore. 2) Create SEQ-01 manifest (src/content/sequences/epistemic-instrument.json) titled 'The Epistemic Instrument' with 4 declared slots: Part I (MONO-001, PRAXIS, PUBLISHED), Part II (Signal Abstraction and the Epistemic Router, LOGOS, FORTHCOMING), Part III (The Prior as a Leak Specification, PRAXIS, FORTHCOMING), Part IV (The M-Open Wall, LOGOS, FORTHCOMING). 3) Author MONO-001 (src/content/monographs/the-medium-fallacy.mdx, register: praxis, sequence: epistemic-instrument order 1, featured: true) covering: why software transformed first (engineered zero signal abstraction, not silicon), generation abundance shifting the bottleneck to verification, the 4-stage verifier anatomy (Sensor/Formalization -> Invariant & Rubric Engine -> Execution/Crucible -> Signal Emission & Attribution) with an ArchitectureTree, the 4-class verifiability spectrum (Deterministic/Symbolic, Simulation-Bound, Adversarial/Multi-Agent, Empirical/Delayed-Feedback) with CantileveredSlab proofs, and Goodhart's Law / the Fidelity Gap with ground-truth anchoring. 4) Publish inaugural clean Dispatch (DSP-001) and replace seed /lab entries with a grounded Lab deck (The Gnomon, Verifier Anatomy Topology, and upcoming Epistemic Boundary Instrument). 5) Broaden site-wide metadata copy in index.astro, MonolithLayout.astro, and rss.xml.ts beyond single-topic enterprise containment; regenerate all OG/brand assets via pnpm generate:brand and update parity.spec.ts.",
+  "dependsOn": [],
+  "doneWhen": [
+    {
+      "id": "DW-1",
+      "check": "Bootstrap content is archived in archive/bootstrap-v1/, SEQ-01 manifest and MONO-001 exist, and fresh OG card public/og/monographs/the-medium-fallacy.png is generated",
+      "assert": {
+        "kind": "file",
+        "target": "public/og/monographs/the-medium-fallacy.png"
+      },
+      "when": "before_merge"
+    },
+    {
+      "id": "DW-2",
+      "check": "Formatting, Marrowstone contract audit, and site integrity checks pass with zero obsolete OG assets or draft leaks",
+      "assert": {
+        "kind": "cmd",
+        "target": "pnpm format:check && pnpm ms-audit && pnpm verify:integrity"
+      },
+      "when": "before_merge"
+    },
+    {
+      "id": "DW-3",
+      "check": "TypeScript typecheck, Astro production build, and Playwright visual/behavioral parity matrix pass (including SEQ-01 FORTHCOMING slot rendering, CantileveredSlab, ArchitectureTree, and /curved-triangle/ isolation)",
+      "assert": {
+        "kind": "cmd",
+        "target": "pnpm typecheck && pnpm build && pnpm verify:visual"
+      },
+      "when": "before_merge"
+    },
+    {
+      "id": "DW-4",
+      "check": "Editorial review approves MONO-001, SEQ-01 abstract, DSP-001, and updated site copy against Marrowstone voice",
+      "assert": {
+        "kind": "subagent",
+        "target": "editorial-red-pen"
+      },
+      "when": "before_merge"
+    },
+    {
+      "id": "DW-5",
+      "check": "Visual-craft review approves MONO-001 layout, /sequences/epistemic-instrument, and refreshed /lab deck",
+      "assert": {
+        "kind": "subagent",
+        "target": "surface-critic"
+      },
+      "when": "before_merge"
+    },
+    {
+      "id": "DW-6",
+      "check": "Local post-deploy pnpm verify:live passes against https://jexos.io including /monographs/the-medium-fallacy, /sequences/epistemic-instrument, /rss.xml, and OG cards",
+      "assert": {
+        "kind": "live",
+        "target": "https://jexos.io/monographs/the-medium-fallacy"
+      },
+      "when": "after_deploy"
+    }
+  ],
+  "proofs": [],
+  "deployEvidence": [],
+  "createdAt": "2027-01-01T13:51:34.336Z",
+  "updatedAt": "2027-01-01T13:51:34.336Z",
+  "history": [
+    {
+      "at": "2027-01-01T13:51:34.336Z",
+      "op": "create",
+      "to": "ready",
+      "actor": "cli"
+    }
+  ]
+}

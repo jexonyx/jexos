@@ -46,5 +46,19 @@
     "bucket": "0001-0100",
     "path": "tasks/0001-0100/GNM-008.json",
     "updatedAt": "2027-01-01T13:51:33.612Z"
+  },
+  {
+    "id": "GNM-009",
+    "title": "Archive bootstrap content and launch SEQ-01 with MONO-001 (The Medium Fallacy)",
+    "type": "monograph",
+    "status": "ready",
+    "surface": "editorial",
+    "priority": 1,
+    "dependsOn": [],
+    "preMergeCount": 5,
+    "postDeployCount": 1,
+    "bucket": "0001-0100",
+    "path": "tasks/0001-0100/GNM-009.json",
+    "updatedAt": "2027-01-01T13:51:34.336Z"
   }
 ]
