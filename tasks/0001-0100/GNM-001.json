@@ -180,7 +180,7 @@
     }
   ],
   "createdAt": "2026-12-24T02:06:31.670Z",
-  "updatedAt": "2027-01-01T11:06:14.225Z",
+  "updatedAt": "2027-01-01T11:07:00.442Z",
   "history": [
     {
       "at": "2026-12-24T02:06:31.670Z",
@@ -278,6 +278,13 @@
       "at": "2027-01-01T11:06:14.225Z",
       "op": "prove",
       "note": "DW-8: pnpm verify:live PASS (6 routes + /rss.xml + 3 OG cards @ https://jexos.io) verified locally after PR #1 (e804bc7) merged and deployed via release.yml",
+      "actor": "cli"
+    },
+    {
+      "at": "2027-01-01T11:07:00.442Z",
+      "op": "transition",
+      "from": "done",
+      "to": "done",
       "actor": "cli"
     }
   ],
