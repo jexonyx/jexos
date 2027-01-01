@@ -21,7 +21,10 @@
     "tools/agent-harness/tests/test-harness-parity.mjs",
     ".claude/skills/jexos-pr/SKILL.md",
     ".claude/settings.json",
-    ".agents/**",
+    ".agents/permissions.json",
+    ".agents/plugins/gnomon-harness/hooks.json",
+    ".agents/rules/cloudflare-brand.md",
+    ".agents/rules/publishing-release.md",
     "CLAUDE.md",
     "GEMINI.md"
   ],
@@ -37,16 +40,16 @@
   "doneWhen": [
     {
       "id": "DW-1",
-      "check": "Local PR/release watcher CLI and PostToolUse hook exist and are wired for both Claude Code and Antigravity",
+      "check": "Local PR/release watcher CLI and PostToolUse hook files exist",
       "assert": {
-        "kind": "file",
-        "target": "tools/agent-harness/bin/gnomon-watch-release.mjs"
+        "kind": "cmd",
+        "target": "test -f tools/agent-harness/bin/gnomon-watch-release.mjs && test -f tools/agent-harness/core/gates/pr-release-watch.mjs"
       },
       "when": "before_merge"
     },
     {
       "id": "DW-2",
-      "check": "Dual-driver harness compilation and parity suite pass including watcher state machine, PostToolUse trigger, and record-deploy --live-ok false tests",
+      "check": "Dual-driver harness compilation, wiring, and parity suite pass including watcher state machine, PostToolUse trigger, and record-deploy --live-ok false tests",
       "assert": {
         "kind": "cmd",
         "target": "pnpm harness:check"
@@ -109,7 +112,7 @@
   ],
   "deployEvidence": [],
   "createdAt": "2027-01-01T12:06:16.107Z",
-  "updatedAt": "2027-01-01T12:35:51.706Z",
+  "updatedAt": "2027-01-01T12:38:39.951Z",
   "history": [
     {
       "at": "2027-01-01T12:06:16.107Z",
@@ -163,6 +166,11 @@
     },
     {
       "at": "2027-01-01T12:35:51.706Z",
+      "op": "update",
+      "actor": "cli"
+    },
+    {
+      "at": "2027-01-01T12:38:39.951Z",
       "op": "update",
       "actor": "cli"
     }
