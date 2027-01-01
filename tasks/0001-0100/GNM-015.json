@@ -27,7 +27,7 @@
   ],
   "nonGoals": [
     "Do not draft SEQ-01 Parts II, III, or IV (keep them declared as FORTHCOMING slots in SEQ-01)",
-    "Do not build the interactive EpistemicBoundaryChamber yet (deferred to GNM-011)",
+    "Do not build the interactive EpistemicBoundaryChamber yet (deferred to GNM-017)",
     "Do not modify src/marrowstone/tokens/* or public/curved-triangle/*",
     "Do not alter Cloudflare bot/WAF policy files"
   ],
@@ -93,12 +93,17 @@
   "proofs": [],
   "deployEvidence": [],
   "createdAt": "2027-01-01T13:52:07.541Z",
-  "updatedAt": "2027-01-01T13:52:07.541Z",
+  "updatedAt": "2027-01-01T13:52:56.545Z",
   "history": [
     {
       "at": "2027-01-01T13:52:07.541Z",
       "op": "create",
       "to": "ready",
+      "actor": "cli"
+    },
+    {
+      "at": "2027-01-01T13:52:56.545Z",
+      "op": "update",
       "actor": "cli"
     }
   ]
