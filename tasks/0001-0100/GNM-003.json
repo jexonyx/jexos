@@ -80,11 +80,17 @@
       "evidence": "pnpm harness:check exited 0 (14/14 parity & mocked ephemeral allowlist tests)",
       "at": "2027-01-01T12:10:07.608Z",
       "actor": "cli"
+    },
+    {
+      "dwId": "DW-3",
+      "evidence": "pnpm format:check && pnpm ms-audit && pnpm verify:integrity && pnpm gnomon verify exited 0",
+      "at": "2027-01-01T12:10:08.173Z",
+      "actor": "cli"
     }
   ],
   "deployEvidence": [],
   "createdAt": "2027-01-01T12:06:16.107Z",
-  "updatedAt": "2027-01-01T12:10:07.608Z",
+  "updatedAt": "2027-01-01T12:10:08.173Z",
   "history": [
     {
       "at": "2027-01-01T12:06:16.107Z",
@@ -115,6 +121,12 @@
       "at": "2027-01-01T12:10:07.608Z",
       "op": "prove",
       "note": "DW-2: pnpm harness:check exited 0 (14/14 parity & mocked ephemeral allowlist tests)",
+      "actor": "cli"
+    },
+    {
+      "at": "2027-01-01T12:10:08.173Z",
+      "op": "prove",
+      "note": "DW-3: pnpm format:check && pnpm ms-audit && pnpm verify:integrity && pnpm gnomon verify exited 0",
       "actor": "cli"
     }
   ],
