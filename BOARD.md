@@ -6,7 +6,7 @@
 
 | ID | Status | Pri | Type | Surface | Title | DW Proofs | Dependencies |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| GNM-003 | in_progress | P1 | infra | cloudflare | Add ephemeral Cloudflare IP Access Rule wrapper for live verification in release.yml | 4/5 | — |
+| GNM-003 | in_review | P1 | infra | cloudflare | Add ephemeral Cloudflare IP Access Rule wrapper for live verification in release.yml | 4/5 | — |
 
 ## Recently Closed (2)
 
