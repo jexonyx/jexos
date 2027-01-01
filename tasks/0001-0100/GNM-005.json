@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "id": "GNM-005",
+  "title": "Rename jexos-* workflow skills to gnomon-* prefix",
+  "type": "harness",
+  "status": "ready",
+  "surface": "harness",
+  "priority": 3,
+  "scope": [
+    ".claude/skills/jexos-task/SKILL.md",
+    ".claude/skills/jexos-next/SKILL.md",
+    ".claude/skills/jexos-pr/SKILL.md",
+    ".claude/skills/gnomon-task/SKILL.md",
+    ".claude/skills/gnomon-next/SKILL.md",
+    ".claude/skills/gnomon-pr/SKILL.md",
+    "tools/agent-harness/shards/01-gnomon-lifecycle.md",
+    "tools/agent-harness/shards/05-publishing-release.md",
+    "CLAUDE.md",
+    "GEMINI.md",
+    ".agents/rules/publishing-release.md",
+    ".agents/skills.json"
+  ],
+  "nonGoals": [
+    "Do not rename Marrowstone ms-* skills (ms-artifact-builder, ms-dossier-lab-builder, ms-monograph-composer, ms-surface-auditor)",
+    "Do not rename repository identifiers, site URLs, or CI concurrency groups (e.g., release-jexos-prod in .github/workflows/release.yml)",
+    "Do not alter gnomon CLI commands, gnomon-ledger schema, or hook gate logic"
+  ],
+  "why": "The three workflow skills already title themselves Gnomon Task Planner, Gnomon Next Task Launcher, and Gnomon PR & Proof Submission, and the remaining skills follow subsystem prefixes (ms-* for Marrowstone). Using jexos-* conflates the repository name with the gnomon harness subsystem.",
+  "what": "Rename .claude/skills/jexos-{task,next,pr}/ to .claude/skills/gnomon-{task,next,pr}/, update YAML frontmatter name fields, headings, and internal cross-references inside those SKILL.md files, update slash-command references in tools/agent-harness/shards/01-gnomon-lifecycle.md and tools/agent-harness/shards/05-publishing-release.md, and run pnpm harness:compile so CLAUDE.md, GEMINI.md, .agents/rules/publishing-release.md, and .agents/skills.json remain in sync with zero stale jexos-(task|next|pr) references.",
+  "dependsOn": [],
+  "doneWhen": [
+    {
+      "id": "DW-1",
+      "check": "Renamed gnomon-task skill exists with matching YAML name field",
+      "assert": {
+        "kind": "file",
+        "target": ".claude/skills/gnomon-task/SKILL.md"
+      },
+      "when": "before_merge"
+    },
+    {
+      "id": "DW-2",
+      "check": "Renamed gnomon-next skill exists with matching YAML name field",
+      "assert": {
+        "kind": "file",
+        "target": ".claude/skills/gnomon-next/SKILL.md"
+      },
+      "when": "before_merge"
+    },
+    {
+      "id": "DW-3",
+      "check": "Renamed gnomon-pr skill exists with matching YAML name field",
+      "assert": {
+        "kind": "file",
+        "target": ".claude/skills/gnomon-pr/SKILL.md"
+      },
+      "when": "before_merge"
+    },
+    {
+      "id": "DW-4",
+      "check": "Dual-driver skill discovery, instruction parity, and .agents/skills.json checks pass",
+      "assert": {
+        "kind": "cmd",
+        "target": "pnpm harness:check"
+      },
+      "when": "before_merge"
+    },
+    {
+      "id": "DW-5",
+      "check": "Prettier formatting and gnomon ledger integrity pass",
+      "assert": {
+        "kind": "cmd",
+        "target": "pnpm format:check && pnpm gnomon verify"
+      },
+      "when": "before_merge"
+    }
+  ],
+  "proofs": [],
+  "deployEvidence": [],
+  "createdAt": "2027-01-01T12:19:21.325Z",
+  "updatedAt": "2027-01-01T12:19:21.325Z",
+  "history": [
+    {
+      "at": "2027-01-01T12:19:21.325Z",
+      "op": "create",
+      "to": "ready",
+      "actor": "cli"
+    }
+  ]
+}

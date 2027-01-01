@@ -26,5 +26,19 @@
     "bucket": "0001-0100",
     "path": "tasks/0001-0100/GNM-004.json",
     "updatedAt": "2027-01-01T12:19:01.486Z"
+  },
+  {
+    "id": "GNM-005",
+    "title": "Rename jexos-* workflow skills to gnomon-* prefix",
+    "type": "harness",
+    "status": "ready",
+    "surface": "harness",
+    "priority": 3,
+    "dependsOn": [],
+    "preMergeCount": 5,
+    "postDeployCount": 0,
+    "bucket": "0001-0100",
+    "path": "tasks/0001-0100/GNM-005.json",
+    "updatedAt": "2027-01-01T12:19:21.325Z"
   }
 ]
