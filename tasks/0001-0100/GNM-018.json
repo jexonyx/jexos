@@ -9,7 +9,6 @@
   "scope": [
     "src/content/monographs/prior-as-leak-specification.mdx",
     "src/content/sequences/epistemic-instrument.json",
-    "src/content/dispatches/*",
     "public/og/**",
     "tests/visual/parity.spec.ts"
   ],
@@ -19,7 +18,7 @@
     "Do not modify site routing, Register schema, MONO-001/002 prose, or public/curved-triangle/*"
   ],
   "why": "Part III translates the epistemological thesis of Part II into concrete Bayesian verification instrumentation—reframing prior selection as an explicit boundary-offset mechanism and operationalizing indirect boundary observability through four measurable diagnostics plus the embedded interactive chamber.",
-  "what": "1) Author MONO-003 (src/content/monographs/prior-as-leak-specification.mdx, register: praxis, sequence: { slug: 'epistemic-instrument', order: 3 }) with descriptive interactiveFallbackNote covering: (a) modeling high-abstraction domains as latent phenomenological distributions where posterior width encodes epistemic humility; (b) prior selection as a parameterized admission of formalization leakage (heavy-tailed Student-t vs Gaussian priors, directional variance along lossy sensor axes); (c) four indirect observability instruments—Posterior Predictive Checks (PPCs), Proper Scoring Rules (Brier & Log-Loss), Prior-to-Posterior KL Divergence (evidence-driven vs prior-coasting), and Epistemic vs Aleatoric Variance Decomposition—backed by KaTeX EquationSlabs (Law of Total Variance and KL information gain) and a TypeScript CodeSlab for calibration/PPC breach telemetry; and (d) embedding <EpistemicBoundaryChamber client:visible ... /> paired with a crisp reader perturbation prompt. 2) Update src/content/sequences/epistemic-instrument.json to mark Part III PUBLISHED. 3) Regenerate OG cards via pnpm generate:brand and extend parity.spec.ts for /monographs/prior-as-leak-specification.",
+  "what": "1) Author MONO-003 (src/content/monographs/prior-as-leak-specification.mdx, register: praxis, sequence: { slug: 'epistemic-instrument', order: 3 }) with an explicit custom interactiveFallbackNote covering: (a) modeling high-abstraction domains as latent phenomenological distributions where posterior width encodes epistemic humility; (b) prior selection as a parameterized admission of formalization leakage (heavy-tailed Student-t vs Gaussian priors, directional variance along lossy sensor axes); (c) four indirect observability instruments—Posterior Predictive Checks (PPCs), Proper Scoring Rules (Brier & Log-Loss), Prior-to-Posterior KL Divergence (evidence-driven vs prior-coasting), and Epistemic vs Aleatoric Variance Decomposition—backed by KaTeX EquationSlabs (Law of Total Variance and KL information gain) and a TypeScript CodeSlab for calibration/PPC breach telemetry; and (d) embedding <EpistemicBoundaryChamber client:load ... /> (or client:visible with scroll-into-view in parity.spec.ts) paired with a crisp reader perturbation prompt. 2) Update src/content/sequences/epistemic-instrument.json to mark Part III PUBLISHED. 3) Regenerate OG cards via pnpm generate:brand and extend parity.spec.ts for /monographs/prior-as-leak-specification (scrolling the chamber into view if lazy-hydrated before asserting <canvas> and SVG fallback toggle).",
   "dependsOn": [
     {
       "id": "GNM-016",
@@ -35,19 +34,19 @@
   "doneWhen": [
     {
       "id": "DW-1",
-      "check": "MONO-003 MDX exists with interactiveFallbackNote, SEQ-01 Part III is PUBLISHED, and fresh OG card public/og/monographs/prior-as-leak-specification.png is generated",
+      "check": "MONO-003 MDX exists with explicit interactiveFallbackNote, SEQ-01 Part III is PUBLISHED, and fresh OG card is generated",
       "assert": {
-        "kind": "file",
-        "target": "public/og/monographs/prior-as-leak-specification.png"
+        "kind": "cmd",
+        "target": "test -f src/content/monographs/prior-as-leak-specification.mdx && grep -q '^interactiveFallbackNote:' src/content/monographs/prior-as-leak-specification.mdx && test -f public/og/monographs/prior-as-leak-specification.png && node -e \"const s=require('./src/content/sequences/epistemic-instrument.json'); if(s.slots.find(x=>x.order===3)?.status!=='PUBLISHED') process.exit(1)\""
       },
       "when": "before_merge"
     },
     {
       "id": "DW-2",
-      "check": "Formatting, Marrowstone contract audit, site integrity, typecheck, and production build pass",
+      "check": "TypeScript typecheck, production build, formatting, Marrowstone contract audit, and site integrity pass against freshly built output",
       "assert": {
         "kind": "cmd",
-        "target": "pnpm format:check && pnpm ms-audit && pnpm verify:integrity && pnpm typecheck && pnpm build"
+        "target": "pnpm typecheck && pnpm build && pnpm format:check && pnpm ms-audit && pnpm verify:integrity"
       },
       "when": "before_merge"
     },
@@ -71,7 +70,7 @@
     },
     {
       "id": "DW-5",
-      "check": "Visual-craft review approves MONO-003 reading layout and embedded SpecimenChamber integration",
+      "check": "Visual-craft review approves MONO-003 reading layout and embedded EpistemicBoundaryChamber integration",
       "assert": {
         "kind": "subagent",
         "target": "surface-critic"
@@ -91,7 +90,7 @@
   "proofs": [],
   "deployEvidence": [],
   "createdAt": "2027-01-01T13:52:10.317Z",
-  "updatedAt": "2027-01-01T13:53:04.326Z",
+  "updatedAt": "2027-01-01T13:54:36.856Z",
   "history": [
     {
       "at": "2027-01-01T13:52:10.317Z",
@@ -114,6 +113,11 @@
       "at": "2027-01-01T13:53:04.326Z",
       "op": "link",
       "note": "GNM-017 blocks GNM-018: EpistemicBoundaryChamber specimen must exist before embedding in MONO-003",
+      "actor": "cli"
+    },
+    {
+      "at": "2027-01-01T13:54:36.856Z",
+      "op": "update",
       "actor": "cli"
     }
   ]
