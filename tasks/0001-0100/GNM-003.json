@@ -1,39 +1,52 @@
 {
   "schemaVersion": 1,
   "id": "GNM-003",
-  "title": "Add ephemeral Cloudflare IP Access Rule wrapper for live verification in release.yml",
+  "title": "Move post-deploy live verification into local PR/release watcher instead of release.yml",
   "type": "infra",
   "status": "in_review",
   "surface": "cloudflare",
   "priority": 1,
   "scope": [
-    "scripts/with-ephemeral-cf-allowlist.mjs",
     ".github/workflows/release.yml",
-    "tools/agent-harness/tests/test-harness-parity.mjs",
+    "tools/agent-harness/bin/gnomon-watch-release.mjs",
+    "tools/agent-harness/core/gates/pr-release-watch.mjs",
+    "tools/agent-harness/core/tasks/gnomon-cli.ts",
+    "tools/agent-harness/adapters/claude-code/claude-hook-entry.mjs",
+    "tools/agent-harness/core/compile-permissions.mjs",
+    "tools/agent-harness/core/compile-plugin.mjs",
+    "tools/agent-harness/manifests/permissions.policy.json",
+    "tools/agent-harness/shards/01-gnomon-lifecycle.md",
     "tools/agent-harness/shards/04-cloudflare-brand.md",
-    ".agents/rules/cloudflare-brand.md"
+    "tools/agent-harness/shards/05-publishing-release.md",
+    "tools/agent-harness/tests/test-harness-parity.mjs",
+    ".claude/skills/jexos-pr/SKILL.md",
+    ".claude/settings.json",
+    ".agents/**",
+    "CLAUDE.md",
+    "GEMINI.md"
   ],
   "nonGoals": [
     "Do not disable Cloudflare Bot Fight Mode (fight_mode) or modify scripts/waf-preview-allowlist.json",
+    "Do not punch temporary firewall rules or add Zone Firewall Services permissions to CI tokens",
     "Do not expose workers.dev or previewUrls in cloudflare.config.ts",
     "Do not alter Marrowstone UI, tokens, or site routes"
   ],
-  "why": "Cloudflare Free-plan Bot Fight Mode (fight_mode: true) runs outside the WAF Ruleset Engine and returns HTTP 403 to GitHub Actions runners during release.yml live probes, preventing automated post-deploy verification and gnomon-ledger deploy stamping.",
-  "what": "Add scripts/with-ephemeral-cf-allowlist.mjs to resolve the jexos.io zone ID and runner egress IP (via Cloudflare cdn-cgi/trace), create a short-lived IP Access Rule (mode: whitelist, tagged ephemeral), run pnpm verify:live --url https://jexos.io with bounded propagation retry, and always delete the rule in a finally block (plus sweep any stale ephemeral rules >15m old). Wire it into .github/workflows/release.yml, add unit tests with mocked fetch in test-harness-parity.mjs, and document the required Zone Firewall Services: Edit permission in shard 04.",
+  "why": "Running pnpm verify:live from GitHub Actions runners collides with Cloudflare Free-plan Bot Fight Mode (403), and a self-punching firewall in CI adds unnecessary privilege and attack surface when any live verification failure must be handled by the local agent session anyway.",
+  "what": "Remove verify:live from .github/workflows/release.yml so CI focuses strictly on building, deploying via cf deploy --prebuilt, and stamping deployed status onto gnomon-ledger (--live-ok false for Refs tasks). Add a local background watcher (tools/agent-harness/bin/gnomon-watch-release.mjs) triggered via PostToolUse hook (pr-release-watch.mjs) when a PR is created or queued for auto-merge: it tracks PR CI/merge, waits for release.yml to finish, and executes pnpm verify:live --url https://jexos.io locally so the session verifies live routes or handles failures directly.",
   "dependsOn": [],
   "doneWhen": [
     {
       "id": "DW-1",
-      "check": "Ephemeral Cloudflare IP Access Rule wrapper exists and handles create, propagation retry, finally cleanup, and stale-rule sweep",
+      "check": "Local PR/release watcher CLI and PostToolUse hook exist and are wired for both Claude Code and Antigravity",
       "assert": {
         "kind": "file",
-        "target": "scripts/with-ephemeral-cf-allowlist.mjs"
+        "target": "tools/agent-harness/bin/gnomon-watch-release.mjs"
       },
       "when": "before_merge"
     },
     {
       "id": "DW-2",
-      "check": "Dual-driver harness compilation and parity suite pass including mocked ephemeral IP allowlist unit tests",
+      "check": "Dual-driver harness compilation and parity suite pass including watcher state machine, PostToolUse trigger, and record-deploy --live-ok false tests",
       "assert": {
         "kind": "cmd",
         "target": "pnpm harness:check"
@@ -60,7 +73,7 @@
     },
     {
       "id": "DW-5",
-      "check": "Merge-driven release.yml executes cf deploy, passes live verify:live against https://jexos.io, removes ephemeral IP rule, and stamps GNM-003 on gnomon-ledger",
+      "check": "PR #3 merges via auto-merge, release.yml deploys cleanly and stamps GNM-003 deployed, and local gnomon-watch-release passes pnpm verify:live against https://jexos.io",
       "assert": {
         "kind": "live",
         "target": "https://jexos.io"
@@ -96,7 +109,7 @@
   ],
   "deployEvidence": [],
   "createdAt": "2027-01-01T12:06:16.107Z",
-  "updatedAt": "2027-01-01T12:10:09.436Z",
+  "updatedAt": "2027-01-01T12:35:51.706Z",
   "history": [
     {
       "at": "2027-01-01T12:06:16.107Z",
@@ -146,6 +159,11 @@
       "op": "transition",
       "from": "in_progress",
       "to": "in_review",
+      "actor": "cli"
+    },
+    {
+      "at": "2027-01-01T12:35:51.706Z",
+      "op": "update",
       "actor": "cli"
     }
   ],
