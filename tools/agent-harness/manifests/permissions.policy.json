@@ -10,6 +10,12 @@
     { "effect": "allow", "surface": "shell_prefix", "prefix": "pnpm ms-audit" },
     { "effect": "allow", "surface": "shell_prefix", "prefix": "pnpm verify:integrity" },
     { "effect": "allow", "surface": "shell_prefix", "prefix": "pnpm verify:visual" },
+    { "effect": "allow", "surface": "shell_prefix", "prefix": "pnpm verify:live" },
+    {
+      "effect": "allow",
+      "surface": "shell_prefix",
+      "prefix": "node tools/agent-harness/bin/gnomon-watch-release.mjs"
+    },
     { "effect": "allow", "surface": "shell_prefix", "prefix": "pnpm format" },
     { "effect": "allow", "surface": "shell_prefix", "prefix": "pnpm format:check" },
     { "effect": "allow", "surface": "shell_prefix", "prefix": "pnpm generate:brand" },

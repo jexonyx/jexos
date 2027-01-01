@@ -136,6 +136,16 @@ export function buildClaudeSettings(compiledPermissions) {
       ],
       PostToolUse: [
         {
+          matcher: 'Bash',
+          hooks: [
+            {
+              type: 'command',
+              command: `${entry} pr-release-watch`,
+              timeout: 10,
+            },
+          ],
+        },
+        {
           matcher: 'Edit|Write|MultiEdit',
           hooks: [
             {

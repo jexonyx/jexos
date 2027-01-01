@@ -590,7 +590,7 @@ export function runTaskCommand(
       } else {
         candidate.status = 'deployed';
       }
-    } else if (liveOk && !CLOSED_STATUSES.has(candidate.status)) {
+    } else if (!CLOSED_STATUSES.has(candidate.status)) {
       candidate.status = 'deployed';
     }
 

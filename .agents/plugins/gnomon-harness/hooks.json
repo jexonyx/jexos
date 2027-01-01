@@ -69,6 +69,16 @@
     ],
     "PostToolUse": [
       {
+        "matcher": "run_command",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node ../../../tools/agent-harness/adapters/agy/agy-hook-shim.mjs post-tool-use --if 'Bash(*gh pr create*)' --if 'Bash(*gh pr merge*)' -- node tools/agent-harness/adapters/claude-code/claude-hook-entry.mjs pr-release-watch",
+            "timeout": 10
+          }
+        ]
+      },
+      {
         "matcher": "edit_file|write_file|replace_file_content|multi_replace_file_content",
         "hooks": [
           {

@@ -9,7 +9,8 @@ Applies to `cloudflare.config.ts`, `astro.config.mjs`, `scripts/**`, `public/_he
 
 ## Release & Lockdown Safety
 
-- **Production deploys happen strictly on merge to `main`** via `.github/workflows/release.yml` (`cf deploy --prebuilt` + `pnpm verify:live`). Never attempt local `cf deploy` or `pnpm deploy`.
+- **Production deploys happen strictly on merge to `main`** via `.github/workflows/release.yml` (`cf deploy --prebuilt` + `gnomon record-deploy --live-ok false`). Never attempt local `cf deploy` or `pnpm deploy`.
+- **Live post-deploy verification runs from the local agent session** — never via self-punching firewall rules in CI. Cloudflare Free-plan Bot Fight Mode (`fight_mode: true`) stays intact on `jexos.io`; when a PR is raised, the `pr-release-watch` hook prompts launching `node tools/agent-harness/bin/gnomon-watch-release.mjs <pr>` in the background to wait for merge + `release.yml` and then execute `pnpm verify:live --url https://jexos.io` locally.
 - `pnpm lockdown:bots` and `pnpm lockdown:previews` mutate live Cloudflare zone configuration on `jexos.io` and always require explicit human approval (`ask`).
 
 ## 3-Way Privacy & Bot-Exclusion Parity Contract
