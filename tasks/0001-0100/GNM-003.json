@@ -3,7 +3,7 @@
   "id": "GNM-003",
   "title": "Move post-deploy live verification into local PR/release watcher instead of release.yml",
   "type": "infra",
-  "status": "in_review",
+  "status": "deployed",
   "surface": "cloudflare",
   "priority": 1,
   "scope": [
@@ -134,9 +134,18 @@
       "actor": "cli"
     }
   ],
-  "deployEvidence": [],
+  "deployEvidence": [
+    {
+      "sha": "1e08eb54fad0e3fa486ca588003cdf92af83486c",
+      "directive": "refs",
+      "runUrl": "https://github.com/jexonyx/jexos/actions/runs/53139907167",
+      "liveOk": false,
+      "summary": "Deployed prebuilt assets to https://jexos.io (awaiting local verify:live)",
+      "at": "2027-01-01T12:41:44.911Z"
+    }
+  ],
   "createdAt": "2027-01-01T12:06:16.107Z",
-  "updatedAt": "2027-01-01T12:39:37.412Z",
+  "updatedAt": "2027-01-01T12:41:44.911Z",
   "history": [
     {
       "at": "2027-01-01T12:06:16.107Z",
@@ -227,6 +236,12 @@
       "op": "review",
       "note": "task-reviewer: APPROVED",
       "actor": "cli"
+    },
+    {
+      "at": "2027-01-01T12:41:44.911Z",
+      "op": "record-deploy",
+      "note": "refs @ 1e08eb54: Deployed prebuilt assets to https://jexos.io (awaiting local verify:live)",
+      "actor": "release-ci"
     }
   ],
   "review": {
