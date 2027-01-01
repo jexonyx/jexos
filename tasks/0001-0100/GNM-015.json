@@ -33,7 +33,13 @@
   ],
   "why": "Existing site content is v1 bootstrap scaffolding. Backing it up cleanly outside Astro's build tree and launching SEQ-01 (The Epistemic Instrument) with MONO-001 establishes the real editorial canon on the new Register x Sequence architecture with zero live downtime.",
   "what": "1) Move all v1 bootstrap content (seed deterministic-containment.mdx, entropic-context-decay.mdx, seed dispatches, src/data/dossier.ts, seed src/data/lab.ts, seed src/data/architecture.ts, src/components/ContainmentProofShowcase.tsx, and obsolete monograph OG PNGs) into archive/bootstrap-v1/ and add archive/ to .prettierignore. 2) Create SEQ-01 manifest (src/content/sequences/epistemic-instrument.json) titled 'The Epistemic Instrument' with 4 declared slots: Part I (MONO-001, PRAXIS, PUBLISHED), Part II (Signal Abstraction and the Epistemic Router, LOGOS, FORTHCOMING), Part III (The Prior as a Leak Specification, PRAXIS, FORTHCOMING), Part IV (The M-Open Wall, LOGOS, FORTHCOMING). 3) Author MONO-001 (src/content/monographs/the-medium-fallacy.mdx, register: praxis, sequence: epistemic-instrument order 1, featured: true) covering: why software transformed first (engineered zero signal abstraction, not silicon), generation abundance shifting the bottleneck to verification, the 4-stage verifier anatomy (Sensor/Formalization -> Invariant & Rubric Engine -> Execution/Crucible -> Signal Emission & Attribution) with an ArchitectureTree, the 4-class verifiability spectrum (Deterministic/Symbolic, Simulation-Bound, Adversarial/Multi-Agent, Empirical/Delayed-Feedback) with CantileveredSlab proofs, and Goodhart's Law / the Fidelity Gap with ground-truth anchoring. 4) Publish inaugural clean Dispatch (DSP-001) and replace seed /lab entries with a grounded Lab deck (The Gnomon, Verifier Anatomy Topology, and upcoming Epistemic Boundary Instrument). 5) Broaden site-wide metadata copy in index.astro, MonolithLayout.astro, and rss.xml.ts beyond single-topic enterprise containment; regenerate all OG/brand assets via pnpm generate:brand and update parity.spec.ts.",
-  "dependsOn": [],
+  "dependsOn": [
+    {
+      "id": "GNM-014",
+      "kind": "blocks",
+      "reason": "Register x Sequence schema, routes, and /dossier removal must land before bootstrap reset and SEQ-01 genesis"
+    }
+  ],
   "doneWhen": [
     {
       "id": "DW-1",
@@ -93,7 +99,7 @@
   "proofs": [],
   "deployEvidence": [],
   "createdAt": "2027-01-01T13:52:07.541Z",
-  "updatedAt": "2027-01-01T13:52:56.545Z",
+  "updatedAt": "2027-01-01T13:52:59.815Z",
   "history": [
     {
       "at": "2027-01-01T13:52:07.541Z",
@@ -104,6 +110,12 @@
     {
       "at": "2027-01-01T13:52:56.545Z",
       "op": "update",
+      "actor": "cli"
+    },
+    {
+      "at": "2027-01-01T13:52:59.815Z",
+      "op": "link",
+      "note": "GNM-014 blocks GNM-015: Register x Sequence schema, routes, and /dossier removal must land before bootstrap reset and SEQ-01 genesis",
       "actor": "cli"
     }
   ]

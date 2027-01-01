@@ -173,12 +173,18 @@
     "status": "ready",
     "surface": "editorial",
     "priority": 1,
-    "dependsOn": [],
+    "dependsOn": [
+      {
+        "id": "GNM-014",
+        "kind": "blocks",
+        "reason": "Register x Sequence schema, routes, and /dossier removal must land before bootstrap reset and SEQ-01 genesis"
+      }
+    ],
     "preMergeCount": 5,
     "postDeployCount": 1,
     "bucket": "0001-0100",
     "path": "tasks/0001-0100/GNM-015.json",
-    "updatedAt": "2027-01-01T13:52:56.545Z"
+    "updatedAt": "2027-01-01T13:52:59.815Z"
   },
   {
     "id": "GNM-016",
