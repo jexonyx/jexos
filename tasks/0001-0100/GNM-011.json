@@ -23,7 +23,13 @@
   ],
   "why": "SEQ-01 Part III centers on prior tail weight as a boundary-offset mechanism and indirect observability of boundary leakage. An interactive Marrowstone SpecimenChamber—cross-listed live in /lab and ready to mount in MONO-003—makes calibration drift, epistemic vs aleatoric variance, and M-open anomalies directly tangible.",
   "what": "1) Implement pure mathematical simulation engine in src/lib/epistemicSim.ts modeling posterior predictive densities under Gaussian vs heavy-tailed Student-t priors, signal abstraction loss (delta in [0, 1]), evidence count (n), prior-to-posterior KL divergence, epistemic vs aleatoric variance decomposition, PPC tail-breach rate, and an injectable M-open out-of-frame anomaly outside prior support. 2) Build src/components/EpistemicBoundaryChamber.tsx adhering strictly to Marrowstone v2.0 invariants: 80/20 Brutalist/Biomorphic restraint, token-resolved Canvas/SVG rendering across Daylight and Subterranean surfaces, stable requestAnimationFrame dependency hygiene (MS-AUD-011), mechanical .ms-slider controls (Signal Abstraction Loss, Prior Tail Weight, Evidence Sample Size), an [INJECT M-OPEN ANOMALY] trigger that lights Oxblood boundary-leakage telemetry, and a clean [SVG PLATE] archival static fallback toggle backed by src/components/EpistemicBoundaryPlateSvg.tsx (MS-AUD-007) plus @media print hygiene (MS-AUD-012). 3) Activate the instrument in /lab (src/data/lab.ts and src/pages/lab.astro) and extend tests/visual/parity.spec.ts to verify canvas render, slider/anomaly telemetry update, SVG fallback toggle, and zero-overflow parity across Daylight/Subterranean/Mobile/Print.",
-  "dependsOn": [],
+  "dependsOn": [
+    {
+      "id": "GNM-009",
+      "kind": "blocks",
+      "reason": "Clean /lab deck and archive baseline must exist before mounting EpistemicBoundaryChamber"
+    }
+  ],
   "doneWhen": [
     {
       "id": "DW-1",
@@ -74,12 +80,18 @@
   "proofs": [],
   "deployEvidence": [],
   "createdAt": "2027-01-01T13:51:35.869Z",
-  "updatedAt": "2027-01-01T13:51:35.869Z",
+  "updatedAt": "2027-01-01T13:51:44.838Z",
   "history": [
     {
       "at": "2027-01-01T13:51:35.869Z",
       "op": "create",
       "to": "ready",
+      "actor": "cli"
+    },
+    {
+      "at": "2027-01-01T13:51:44.838Z",
+      "op": "link",
+      "note": "GNM-009 blocks GNM-011: Clean /lab deck and archive baseline must exist before mounting EpistemicBoundaryChamber",
       "actor": "cli"
     }
   ]
