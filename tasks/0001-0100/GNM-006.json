@@ -58,13 +58,24 @@
   "proofs": [],
   "deployEvidence": [],
   "createdAt": "2027-01-01T12:28:16.962Z",
-  "updatedAt": "2027-01-01T12:28:16.962Z",
+  "updatedAt": "2027-01-01T12:29:07.900Z",
   "history": [
     {
       "at": "2027-01-01T12:28:16.962Z",
       "op": "create",
       "to": "ready",
       "actor": "cli"
+    },
+    {
+      "at": "2027-01-01T12:29:07.900Z",
+      "op": "review",
+      "note": "task-reviewer: APPROVED",
+      "actor": "cli"
     }
-  ]
+  ],
+  "review": {
+    "reviewedBy": "task-reviewer",
+    "verdict": "APPROVED",
+    "at": "2027-01-01T12:29:07.900Z"
+  }
 }
