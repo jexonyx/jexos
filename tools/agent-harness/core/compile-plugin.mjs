@@ -96,6 +96,16 @@ export function buildAgyHooksJson() {
       ],
       PostToolUse: [
         {
+          matcher: 'run_command',
+          hooks: [
+            {
+              type: 'command',
+              command: `${shim} post-tool-use --if 'Bash(*gh pr create*)' --if 'Bash(*gh pr merge*)' -- ${entry} pr-release-watch`,
+              timeout: 10,
+            },
+          ],
+        },
+        {
           matcher: 'edit_file|write_file|replace_file_content|multi_replace_file_content',
           hooks: [
             {

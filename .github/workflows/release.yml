@@ -48,13 +48,7 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: pnpm exec cf deploy --prebuilt
 
-      - name: Live post-deploy route, header, RSS & OG verification
-        env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_VERIFY_API_TOKEN: ${{ secrets.CLOUDFLARE_VERIFY_API_TOKEN }}
-        run: node scripts/with-ephemeral-cf-allowlist.mjs -- pnpm verify:live --url https://jexos.io
-
-      - name: Record deploy proof onto sharded gnomon-ledger branch
+      - name: Record deploy onto sharded gnomon-ledger branch
         env:
           COMMIT_MSG: ${{ github.event.head_commit.message }}
           COMMIT_SHA: ${{ github.sha }}
@@ -72,8 +66,9 @@ jobs:
               "record-deploy", id,
               "--sha", process.env.COMMIT_SHA,
               "--directive", directive,
+              "--live-ok", "false",
               "--run-url", process.env.RUN_URL,
-              "--summary", "Deployed to https://jexos.io and passed pnpm verify:live"
+              "--summary", "Deployed prebuilt assets to https://jexos.io (awaiting local verify:live)"
             ], { stdio: "inherit" });
             execFileSync("node", ["tools/agent-harness/bin/gnomon.mjs", "sync"], { stdio: "inherit" });
           '

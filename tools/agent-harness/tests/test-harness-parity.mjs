@@ -27,9 +27,14 @@ import { GitLedgerStore } from '../core/tasks/git-ledger-store.ts';
 import { runTaskCommand } from '../core/tasks/gnomon-cli.ts';
 import { bucketForTaskId, taskFilePath } from '../core/tasks/schema.ts';
 import {
-  parseCloudflareTraceIp,
-  runWithEphemeralAllowlist,
-} from '../../../scripts/with-ephemeral-cf-allowlist.mjs';
+  classifyPrState,
+  classifyReleaseRun,
+  watchPrAndRelease,
+} from '../bin/gnomon-watch-release.mjs';
+import {
+  evaluatePrReleaseWatch,
+  extractPrNumberFromHook,
+} from '../core/gates/pr-release-watch.mjs';
 
 const REPO_ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../../..');
 
@@ -576,98 +581,177 @@ describe('5. Sharded Orphan gnomon-ledger & Ship-Proof Gate', () => {
   });
 });
 
-describe('6. Ephemeral Cloudflare IP Access Rule Wrapper', () => {
-  it('creates temporary rule, sweeps stale ephemeral rules, retries on 403 propagation, and always deletes rule', async () => {
-    assert.equal(parseCloudflareTraceIp('fl=12f\nip=203.0.113.42\nts=1\n'), '203.0.113.42');
-    assert.equal(parseCloudflareTraceIp('ip=2001:db8::1\n'), '2001:db8::1');
+describe('6. Local PR/Release Watcher, PostToolUse Trigger & record-deploy (--live-ok false)', () => {
+  it('detects PR numbers on PostToolUse(gh pr create / gh pr merge --auto) and injects watcher instruction', () => {
+    assert.equal(
+      extractPrNumberFromHook(
+        'gh pr create --title x',
+        'https://github.com/jexonyx/jexos/pull/42\n'
+      ),
+      '42'
+    );
+    assert.equal(extractPrNumberFromHook('gh pr merge 42 --auto --squash', ''), '42');
 
-    const calls = [];
-    const mockFetch = async (url, init = {}) => {
-      const method = init.method || 'GET';
-      calls.push({ method, url, body: init.body ? JSON.parse(init.body) : undefined });
+    const verdict = evaluatePrReleaseWatch({
+      event: 'post_tool_use',
+      tool: { kind: 'shell', command: 'gh pr create --base main' },
+      toolOutput: 'https://github.com/jexonyx/jexos/pull/42\n',
+    });
+    assert.equal(verdict.decision, 'allow');
+    assert.match(verdict.injectSystemMessage, /gnomon-watch-release\.mjs 42/);
 
-      if (url.includes('/cdn-cgi/trace')) {
-        return new Response('fl=1\nip=203.0.113.99\n', { status: 200 });
-      }
-      if (url.includes('/zones?name=jexos.io')) {
-        return new Response(JSON.stringify({ success: true, result: [{ id: 'zone-123' }] }), {
-          status: 200,
-        });
-      }
-      if (method === 'GET' && url.includes('/firewall/access_rules/rules')) {
-        return new Response(
-          JSON.stringify({
-            success: true,
-            result: [
+    const ignored = evaluatePrReleaseWatch({
+      event: 'post_tool_use',
+      tool: { kind: 'shell', command: 'git status' },
+      toolOutput: '',
+    });
+    assert.equal(ignored.injectSystemMessage, undefined);
+  });
+
+  it('tracks PR -> release.yml -> local verify:live across success and failure states', async () => {
+    assert.equal(classifyPrState({ state: 'OPEN', mergeStateStatus: 'DIRTY' }).status, 'conflict');
+    assert.equal(
+      classifyPrState({
+        state: 'OPEN',
+        statusCheckRollup: [{ name: 'PR Gate', conclusion: 'FAILURE' }],
+      }).status,
+      'ci_failed'
+    );
+    assert.equal(
+      classifyReleaseRun([
+        { databaseId: 9, status: 'completed', conclusion: 'failure', url: 'https://x' },
+      ]).status,
+      'failed'
+    );
+
+    let prPoll = 0;
+    let relPoll = 0;
+    const happy = await watchPrAndRelease({
+      prNumber: '3',
+      url: 'https://jexos.io',
+      intervalMs: 0,
+      sleepImpl: async () => {},
+      log: () => {},
+      fetchPr: async () =>
+        ++prPoll === 1
+          ? { state: 'OPEN', mergeStateStatus: 'CLEAN', statusCheckRollup: [] }
+          : { state: 'MERGED', mergeCommit: { oid: 'deadbeef12345678' } },
+      fetchReleaseRuns: async () =>
+        ++relPoll === 1
+          ? [{ databaseId: 101, status: 'in_progress', conclusion: null, url: 'https://run/101' }]
+          : [
               {
-                id: 'stale-1',
-                notes: 'ephemeral: gnomon release verify-live (run:old)',
-                created_on: '2020-01-01T00:00:00Z',
-              },
-              {
-                id: 'manual-keep',
-                notes: 'permanent office ip',
-                created_on: '2020-01-01T00:00:00Z',
+                databaseId: 101,
+                status: 'completed',
+                conclusion: 'success',
+                url: 'https://run/101',
               },
             ],
-          }),
-          { status: 200 }
-        );
-      }
-      if (method === 'POST' && url.includes('/firewall/access_rules/rules')) {
-        return new Response(JSON.stringify({ success: true, result: { id: 'rule-ephem-99' } }), {
-          status: 200,
-        });
-      }
-      if (method === 'DELETE' && url.includes('/firewall/access_rules/rules/')) {
-        return new Response(JSON.stringify({ success: true, result: { id: 'deleted' } }), {
-          status: 200,
-        });
-      }
-      throw new Error(`Unexpected fetch: ${method} ${url}`);
-    };
-
-    const resOk = await runWithEphemeralAllowlist({
-      token: 'test-token',
-      runId: '42',
-      initialDelayMs: 0,
-      retryDelayMs: 0,
-      fetchImpl: mockFetch,
-      sleepImpl: async () => {},
-      execCommand: (attempt) =>
-        attempt === 1
-          ? { status: 1, stdout: '', stderr: 'LIVE PROBE FAIL: /: expected HTTP 200, got 403\n' }
-          : { status: 0, stdout: 'verify-live PASS\n', stderr: '' },
+      runVerifyLive: async () => ({ status: 0, stdout: 'verify-live PASS\n', stderr: '' }),
     });
+    assert.equal(happy.ok, true);
+    assert.equal(happy.code, 'LIVE_VERIFIED');
+    assert.equal(happy.exitCode, 0);
+    assert.equal(happy.mergeSha, 'deadbeef12345678');
 
-    assert.equal(resOk.ok, true);
-    assert.equal(resOk.attempts, 2);
-    assert.equal(resOk.ip, '203.0.113.99');
-    assert.ok(calls.some((c) => c.method === 'DELETE' && c.url.endsWith('/stale-1')));
-    assert.ok(!calls.some((c) => c.method === 'DELETE' && c.url.endsWith('/manual-keep')));
-    assert.ok(calls.some((c) => c.method === 'DELETE' && c.url.endsWith('/rule-ephem-99')));
-
-    // Confirm DELETE cleanup still executes when wrapped verification fails with non-403 error
-    const failDeletes = [];
-    const resFail = await runWithEphemeralAllowlist({
-      token: 'test-token',
-      zoneId: 'zone-123',
-      runId: '43',
-      initialDelayMs: 0,
-      retryDelayMs: 0,
-      fetchImpl: async (url, init = {}) => {
-        if ((init.method || 'GET') === 'DELETE') failDeletes.push(url);
-        return mockFetch(url, init);
-      },
+    let verifyCalled = false;
+    const relFail = await watchPrAndRelease({
+      prNumber: '3',
+      intervalMs: 0,
       sleepImpl: async () => {},
-      execCommand: () => ({
+      log: () => {},
+      fetchPr: async () => ({ state: 'MERGED', mergeCommit: { oid: 'deadbeef12345678' } }),
+      fetchReleaseRuns: async () => [
+        { databaseId: 102, status: 'completed', conclusion: 'failure', url: 'https://run/102' },
+      ],
+      runVerifyLive: async () => {
+        verifyCalled = true;
+        return { status: 0, stdout: '', stderr: '' };
+      },
+    });
+    assert.equal(relFail.ok, false);
+    assert.equal(relFail.code, 'RELEASE_FAILED');
+    assert.equal(verifyCalled, false);
+
+    const liveFail = await watchPrAndRelease({
+      prNumber: '3',
+      intervalMs: 0,
+      sleepImpl: async () => {},
+      log: () => {},
+      fetchPr: async () => ({ state: 'MERGED', mergeCommit: { oid: 'deadbeef12345678' } }),
+      fetchReleaseRuns: async () => [
+        { databaseId: 103, status: 'completed', conclusion: 'success', url: 'https://run/103' },
+      ],
+      runVerifyLive: async () => ({
         status: 1,
         stdout: '',
-        stderr: 'LIVE PROBE FAIL: /: expected HTTP 200, got 500\n',
+        stderr: 'LIVE PROBE FAIL: / got 500\n',
       }),
     });
-    assert.equal(resFail.ok, false);
-    assert.equal(resFail.attempts, 1);
-    assert.ok(failDeletes.some((u) => u.endsWith('/rule-ephem-99')));
+    assert.equal(liveFail.ok, false);
+    assert.equal(liveFail.code, 'LIVE_VERIFY_FAILED');
+  });
+
+  it('transitions Refs tasks to deployed on record-deploy --live-ok false without fabricating after_deploy proofs', () => {
+    const tmpRepo = mkdtempSync(path.join(os.tmpdir(), 'gnomon-deploy-test-'));
+    try {
+      execFileSync('git', ['init', '-b', 'main'], { cwd: tmpRepo, stdio: 'pipe' });
+      execFileSync('git', ['config', 'user.name', 'Test'], { cwd: tmpRepo, stdio: 'pipe' });
+      execFileSync('git', ['config', 'user.email', 'test@jexos.io'], {
+        cwd: tmpRepo,
+        stdio: 'pipe',
+      });
+      writeFileSync(path.join(tmpRepo, 'README.md'), '# test\n');
+      execFileSync('git', ['add', 'README.md'], { cwd: tmpRepo, stdio: 'pipe' });
+      execFileSync('git', ['commit', '-m', 'init'], { cwd: tmpRepo, stdio: 'pipe' });
+
+      assert.equal(runTaskCommand(tmpRepo, 'init', []).exitCode, 0);
+      const spec = path.join(tmpRepo, 'spec.json');
+      writeFileSync(
+        spec,
+        JSON.stringify({
+          title: 'Deploy route',
+          type: 'infra',
+          surface: 'cloudflare',
+          priority: 1,
+          scope: ['scripts/**'],
+          nonGoals: [],
+          why: 'Test deploy stamping.',
+          what: 'Test record-deploy --live-ok false.',
+          doneWhen: [
+            {
+              id: 'DW-1',
+              check: 'Live check',
+              assert: { kind: 'live', target: 'https://jexos.io' },
+              when: 'after_deploy',
+            },
+          ],
+        })
+      );
+      assert.equal(runTaskCommand(tmpRepo, 'create', ['--file', spec]).exitCode, 0);
+      assert.equal(
+        runTaskCommand(tmpRepo, 'record-deploy', [
+          'GNM-001',
+          '--sha',
+          'abcdef123456',
+          '--directive',
+          'refs',
+          '--live-ok',
+          'false',
+          '--summary',
+          'Deployed prebuilt assets',
+        ]).exitCode,
+        0
+      );
+
+      const store = new GitLedgerStore(tmpRepo);
+      const task = store.getTask('GNM-001');
+      assert.equal(task.status, 'deployed');
+      assert.equal(task.proofs.length, 0);
+      assert.equal(task.deployEvidence.length, 1);
+      assert.equal(task.deployEvidence[0].liveOk, false);
+    } finally {
+      rmSync(tmpRepo, { recursive: true, force: true });
+    }
   });
 });

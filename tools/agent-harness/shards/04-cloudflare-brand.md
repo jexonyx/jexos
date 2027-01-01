@@ -4,8 +4,8 @@ Applies to `cloudflare.config.ts`, `astro.config.mjs`, `scripts/**`, `public/_he
 
 ## Release & Lockdown Safety
 
-- **Production deploys happen strictly on merge to `main`** via `.github/workflows/release.yml` (`cf deploy --prebuilt` + ephemeral Cloudflare IP Access Rule wrapper `scripts/with-ephemeral-cf-allowlist.mjs` around `pnpm verify:live`). Never attempt local `cf deploy` or `pnpm deploy`.
-- Because `jexos.io` uses Cloudflare Free-plan Bot Fight Mode (`fight_mode: true`), which runs outside the WAF Ruleset Engine, `release.yml` temporarily whitelists the runner's egress IP via a Cloudflare IP Access Rule (`Zone -> Firewall Services: Edit` scoped to `jexos.io` on `CLOUDFLARE_API_TOKEN` or `CLOUDFLARE_VERIFY_API_TOKEN`) and deletes it in `finally`.
+- **Production deploys happen strictly on merge to `main`** via `.github/workflows/release.yml` (`cf deploy --prebuilt` + `gnomon record-deploy --live-ok false`). Never attempt local `cf deploy` or `pnpm deploy`.
+- **Live post-deploy verification runs from the local agent session** — never via self-punching firewall rules in CI. Cloudflare Free-plan Bot Fight Mode (`fight_mode: true`) stays intact on `jexos.io`; when a PR is raised, the `pr-release-watch` hook prompts launching `node tools/agent-harness/bin/gnomon-watch-release.mjs <pr>` in the background to wait for merge + `release.yml` and then execute `pnpm verify:live --url https://jexos.io` locally.
 - `pnpm lockdown:bots` and `pnpm lockdown:previews` mutate live Cloudflare zone configuration on `jexos.io` and always require explicit human approval (`ask`).
 
 ## 3-Way Privacy & Bot-Exclusion Parity Contract

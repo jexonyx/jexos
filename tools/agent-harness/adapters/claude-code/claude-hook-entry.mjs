@@ -21,6 +21,7 @@ const GATE_FILES = {
   'site-integrity': 'site-integrity.mjs',
   'task-context-inject': 'task-context-inject.mjs',
   'ship-proof-gate': 'ship-proof-gate.mjs',
+  'pr-release-watch': 'pr-release-watch.mjs',
 };
 
 async function main() {

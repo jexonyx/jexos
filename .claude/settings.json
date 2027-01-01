@@ -26,6 +26,10 @@
       "Bash(pnpm verify:integrity *)",
       "Bash(pnpm verify:visual)",
       "Bash(pnpm verify:visual *)",
+      "Bash(pnpm verify:live)",
+      "Bash(pnpm verify:live *)",
+      "Bash(node tools/agent-harness/bin/gnomon-watch-release.mjs)",
+      "Bash(node tools/agent-harness/bin/gnomon-watch-release.mjs *)",
       "Bash(pnpm format)",
       "Bash(pnpm format *)",
       "Bash(pnpm format:check)",
@@ -140,6 +144,16 @@
       }
     ],
     "PostToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/tools/agent-harness/adapters/claude-code/claude-hook-entry.mjs\" pr-release-watch",
+            "timeout": 10
+          }
+        ]
+      },
       {
         "matcher": "Edit|Write|MultiEdit",
         "hooks": [

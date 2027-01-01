@@ -48,5 +48,7 @@ Ensure every pull request landing on `main` carries complete deterministic proof
    - Open PR with title `GNM-NNN: <summary>`, the single directive line, and a filled `## Proof` Markdown table (`| ID | Check | Proof |`).
    - Queue squash auto-merge immediately (`gh pr merge --auto --squash`) so GitHub merges automatically as soon as `PR Gate` passes.
    - Transition task (`pnpm gnomon transition <GNM-NNN> in_review`) and sync (`pnpm gnomon sync`).
-7. **Post-Merge Release:**
-   Never run local `cf deploy`. Merging to `main` triggers `.github/workflows/release.yml`, which deploys `jexos.io`, runs `pnpm verify:live`, and stamps deploy evidence onto `gnomon-ledger`.
+7. **Watch Release & Run Local Live Verification:**
+   - Never run local `cf deploy`. Merging to `main` triggers `.github/workflows/release.yml`, which deploys `jexos.io` and stamps `deployed` onto `gnomon-ledger` (`--live-ok false` for `Refs` tasks).
+   - Immediately launch the background watcher (`node tools/agent-harness/bin/gnomon-watch-release.mjs <pr-number>`) prompted by `pr-release-watch`. It polls PR CI/merge, waits for `release.yml`, and runs `pnpm verify:live --url https://jexos.io` locally.
+   - When the watcher exits `0` (`LIVE_VERIFIED`), run `pnpm gnomon sync --no-push`, record the `after_deploy` `DW-n` proof (`pnpm gnomon prove`), transition `<GNM-NNN>` to `done`, and `pnpm gnomon sync`. If the watcher exits non-zero, diagnose and fix directly in this session.

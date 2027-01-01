@@ -16,9 +16,10 @@
 4. Run applicable semantic reviewers (`editorial-red-pen`, `surface-critic`).
 5. Record satisfied `before_merge` proofs (`pnpm gnomon prove GNM-NNN --dw DW-n --evidence "..."`).
 6. Commit with `GNM-NNN: <imperative summary>` (Prettier formats staged files automatically), push branch, open PR with title `GNM-NNN: <summary>`, a filled `## Proof` table, and `Closes GNM-NNN` (or `Refs GNM-NNN` if any `after_deploy` row exists), and queue auto-merge (`gh pr merge --auto --squash`).
-7. Transition task to `in_review` and sync ledger (`pnpm gnomon sync`). Once `PR Gate` passes, GitHub automatically squash-merges into `main` and triggers `.github/workflows/release.yml`.
+7. Transition task to `in_review`, sync ledger (`pnpm gnomon sync`), and launch the background release watcher (`node tools/agent-harness/bin/gnomon-watch-release.mjs <pr>`).
 
 ## 3. Post-Merge Release & Phase B Closeout
 
-- Merging to `main` triggers `.github/workflows/release.yml`: deploys `jexos.io`, runs `pnpm verify:live`, and stamps deploy evidence on `gnomon-ledger`.
-- For `Refs GNM-NNN` tasks, verify remaining `after_deploy` `DW-n` rows live, record proof (`pnpm gnomon prove`), then transition to `done`.
+- Once `PR Gate` passes, GitHub squash-merges into `main` and `.github/workflows/release.yml` deploys `jexos.io` and stamps `deployed` onto `gnomon-ledger` (`--live-ok false` for `Refs` tasks; `Closes` tasks auto-close to `done`).
+- The local background watcher automatically executes `pnpm verify:live --url https://jexos.io` from the local network once `release.yml` succeeds (waking the session immediately on any PR/release/live failure).
+- On `LIVE_VERIFIED`, sync the ledger (`pnpm gnomon sync --no-push`), record `after_deploy` `DW-n` proof (`pnpm gnomon prove`), transition `GNM-NNN` to `done`, and `pnpm gnomon sync`.
