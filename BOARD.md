@@ -1,8 +1,8 @@
 # GNOMON — Sharded Task Ledger (`gnomon-ledger`)
 
-> Generated deterministically by `gnomon`. Do not hand-edit this branch. Updated: `2027-01-01T13:51:36.654Z`
+> Generated deterministically by `gnomon`. Do not hand-edit this branch. Updated: `2027-01-01T13:51:37.471Z`
 
-## Active Tasks (7)
+## Active Tasks (8)
 
 | ID | Status | Pri | Type | Surface | Title | DW Proofs | Dependencies |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -12,6 +12,7 @@
 | GNM-010 | ready | P2 | monograph | editorial | Publish MONO-002 (SEQ-01 Part II: Signal Abstraction and the Epistemic Router) | 0/5 | — |
 | GNM-011 | ready | P2 | artifact | specimen | Build interactive EpistemicBoundaryChamber specimen with archival SVG plate | 0/5 | — |
 | GNM-012 | ready | P2 | monograph | editorial | Publish MONO-003 (SEQ-01 Part III: The Prior as a Leak Specification) | 0/6 | — |
+| GNM-013 | ready | P2 | monograph | editorial | Publish MONO-004 (SEQ-01 Part IV: The M-Open Wall) and complete SEQ-01 | 0/6 | — |
 | GNM-007 | ready | P3 | harness | harness | Rename jexos-* workflow skills to gnomon-* prefix | 0/6 | blocks:GNM-006 |
 
 ## Recently Closed (5)
