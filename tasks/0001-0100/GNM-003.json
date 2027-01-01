@@ -74,11 +74,17 @@
       "evidence": "scripts/with-ephemeral-cf-allowlist.mjs implemented and wired in .github/workflows/release.yml",
       "at": "2027-01-01T12:10:07.040Z",
       "actor": "cli"
+    },
+    {
+      "dwId": "DW-2",
+      "evidence": "pnpm harness:check exited 0 (14/14 parity & mocked ephemeral allowlist tests)",
+      "at": "2027-01-01T12:10:07.608Z",
+      "actor": "cli"
     }
   ],
   "deployEvidence": [],
   "createdAt": "2027-01-01T12:06:16.107Z",
-  "updatedAt": "2027-01-01T12:10:07.040Z",
+  "updatedAt": "2027-01-01T12:10:07.608Z",
   "history": [
     {
       "at": "2027-01-01T12:06:16.107Z",
@@ -103,6 +109,12 @@
       "at": "2027-01-01T12:10:07.040Z",
       "op": "prove",
       "note": "DW-1: scripts/with-ephemeral-cf-allowlist.mjs implemented and wired in .github/workflows/release.yml",
+      "actor": "cli"
+    },
+    {
+      "at": "2027-01-01T12:10:07.608Z",
+      "op": "prove",
+      "note": "DW-2: pnpm harness:check exited 0 (14/14 parity & mocked ephemeral allowlist tests)",
       "actor": "cli"
     }
   ],
