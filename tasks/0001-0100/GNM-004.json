@@ -3,7 +3,7 @@
   "id": "GNM-004",
   "title": "Isolate gnomon implementation sessions into dedicated git worktrees",
   "type": "harness",
-  "status": "ready",
+  "status": "canceled",
   "surface": "harness",
   "priority": 2,
   "scope": [
@@ -58,7 +58,7 @@
   "proofs": [],
   "deployEvidence": [],
   "createdAt": "2027-01-01T12:19:01.486Z",
-  "updatedAt": "2027-01-01T12:28:08.336Z",
+  "updatedAt": "2027-01-01T12:28:09.604Z",
   "history": [
     {
       "at": "2027-01-01T12:19:01.486Z",
@@ -71,6 +71,14 @@
       "op": "review",
       "note": "task-reviewer: FINDINGS",
       "actor": "cli"
+    },
+    {
+      "at": "2027-01-01T12:28:09.604Z",
+      "op": "transition-override",
+      "from": "ready",
+      "to": "canceled",
+      "actor": "cli",
+      "note": "OVERRIDE: Superseded by revised task incorporating task-reviewer FINDINGS (gnomon CLI has no update subcommand)"
     }
   ],
   "review": {
