@@ -8,7 +8,7 @@
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | GNM-003 | in_review | P1 | infra | cloudflare | Add ephemeral Cloudflare IP Access Rule wrapper for live verification in release.yml | 4/5 | — |
 | GNM-004 | ready | P2 | harness | harness | Isolate gnomon implementation sessions into dedicated git worktrees | 0/3 | — |
-| GNM-005 | ready | P3 | harness | harness | Rename jexos-* workflow skills to gnomon-* prefix | 0/5 | — |
+| GNM-005 | ready | P3 | harness | harness | Rename jexos-* workflow skills to gnomon-* prefix | 0/5 | blocks:GNM-004 |
 
 ## Recently Closed (2)
 
