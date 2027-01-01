@@ -34,11 +34,17 @@
     "status": "ready",
     "surface": "harness",
     "priority": 3,
-    "dependsOn": [],
+    "dependsOn": [
+      {
+        "id": "GNM-006",
+        "kind": "blocks",
+        "reason": "Both tasks edit 01-gnomon-lifecycle.md, 05-publishing-release.md, and the next/pr skills; isolate worktrees first, then rename skills to avoid merge conflicts."
+      }
+    ],
     "preMergeCount": 6,
     "postDeployCount": 0,
     "bucket": "0001-0100",
     "path": "tasks/0001-0100/GNM-007.json",
-    "updatedAt": "2027-01-01T12:28:23.350Z"
+    "updatedAt": "2027-01-01T12:28:26.625Z"
   }
 ]
