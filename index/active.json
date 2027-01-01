@@ -200,11 +200,11 @@
         "reason": "SEQ-01 manifest and MONO-001 genesis must land before Part II (MONO-002) activates LOGOS"
       }
     ],
-    "preMergeCount": 4,
+    "preMergeCount": 5,
     "postDeployCount": 1,
     "bucket": "0001-0100",
     "path": "tasks/0001-0100/GNM-016.json",
-    "updatedAt": "2027-01-01T13:53:00.945Z"
+    "updatedAt": "2027-01-01T13:54:34.737Z"
   },
   {
     "id": "GNM-017",
