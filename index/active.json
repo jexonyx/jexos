@@ -54,12 +54,18 @@
     "status": "ready",
     "surface": "editorial",
     "priority": 1,
-    "dependsOn": [],
+    "dependsOn": [
+      {
+        "id": "GNM-008",
+        "kind": "blocks",
+        "reason": "New Register x Sequence schema and routes must land before archiving bootstrap content and launching SEQ-01"
+      }
+    ],
     "preMergeCount": 5,
     "postDeployCount": 1,
     "bucket": "0001-0100",
     "path": "tasks/0001-0100/GNM-009.json",
-    "updatedAt": "2027-01-01T13:51:34.336Z"
+    "updatedAt": "2027-01-01T13:51:42.932Z"
   },
   {
     "id": "GNM-010",
