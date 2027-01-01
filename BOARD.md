@@ -11,7 +11,7 @@
 | GNM-006 | ready | P2 | harness | harness | Isolate gnomon implementation sessions into dedicated git worktrees | 0/3 | — |
 | GNM-010 | ready | P2 | monograph | editorial | Publish MONO-002 (SEQ-01 Part II: Signal Abstraction and the Epistemic Router) | 0/5 | blocks:GNM-009 |
 | GNM-011 | ready | P2 | artifact | specimen | Build interactive EpistemicBoundaryChamber specimen with archival SVG plate | 0/5 | blocks:GNM-009 |
-| GNM-012 | ready | P2 | monograph | editorial | Publish MONO-003 (SEQ-01 Part III: The Prior as a Leak Specification) | 0/6 | blocks:GNM-010 |
+| GNM-012 | ready | P2 | monograph | editorial | Publish MONO-003 (SEQ-01 Part III: The Prior as a Leak Specification) | 0/6 | blocks:GNM-010, blocks:GNM-011 |
 | GNM-013 | ready | P2 | monograph | editorial | Publish MONO-004 (SEQ-01 Part IV: The M-Open Wall) and complete SEQ-01 | 0/6 | — |
 | GNM-007 | ready | P3 | harness | harness | Rename jexos-* workflow skills to gnomon-* prefix | 0/6 | blocks:GNM-006 |
 
