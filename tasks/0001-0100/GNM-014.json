@@ -32,7 +32,7 @@
     "public/og/**"
   ],
   "nonGoals": [
-    "Do not archive or delete the bootstrap monographs yet (keep them temporarily wired under register: praxis so live jexos.io stays populated until GNM-009 swaps them out)",
+    "Do not archive or delete the bootstrap monographs yet (keep them temporarily wired under register: praxis so live jexos.io stays populated until GNM-015 swaps them out)",
     "Do not draft SEQ-01 Epistemic Instrument prose or build the EpistemicBoundaryChamber",
     "Do not modify src/marrowstone/tokens/*, src/marrowstone/ui/* primitives, or public/curved-triangle/*",
     "Do not alter Cloudflare bot/WAF policies (public/_headers, public/robots.txt, scripts/waf-preview-allowlist.json)",
@@ -100,12 +100,17 @@
   "proofs": [],
   "deployEvidence": [],
   "createdAt": "2027-01-01T13:52:06.675Z",
-  "updatedAt": "2027-01-01T13:52:06.675Z",
+  "updatedAt": "2027-01-01T13:52:55.486Z",
   "history": [
     {
       "at": "2027-01-01T13:52:06.675Z",
       "op": "create",
       "to": "ready",
+      "actor": "cli"
+    },
+    {
+      "at": "2027-01-01T13:52:55.486Z",
+      "op": "update",
       "actor": "cli"
     }
   ]
