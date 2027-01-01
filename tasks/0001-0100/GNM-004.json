@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "id": "GNM-004",
+  "title": "Isolate gnomon implementation sessions into dedicated git worktrees",
+  "type": "harness",
+  "status": "ready",
+  "surface": "harness",
+  "priority": 2,
+  "scope": [
+    ".claude/skills/jexos-next/SKILL.md",
+    ".claude/skills/jexos-pr/SKILL.md",
+    "tools/agent-harness/shards/01-gnomon-lifecycle.md",
+    "tools/agent-harness/shards/05-publishing-release.md",
+    "CLAUDE.md",
+    "GEMINI.md",
+    ".agents/rules/publishing-release.md",
+    "tools/agent-harness/core/gates/lineage-gate.mjs",
+    "tools/agent-harness/tests/test-harness-parity.mjs"
+  ],
+  "nonGoals": [
+    "Do not replace git-ledger-store.ts plumbing (GIT_INDEX_FILE + commit-tree + update-ref) with a gnomon-ledger worktree",
+    "Do not weaken ledger-guard or merge-deploy-gate or add blanket shell allow rules in permissions.policy.json",
+    "Do not alter Marrowstone UI, tokens, site content, or Cloudflare deployment config",
+    "Do not rename jexos-* skills in this task (tracked separately)"
+  ],
+  "why": "jexos-next/SKILL.md and lifecycle shards currently instruct agents to run git checkout -b in place inside the primary checkout. When tasks overlap or an in_review task remains checked out, new sessions inherit stale branch context from task-context-inject.mjs, and edits made to a sibling worktree from the primary checkout escape projectDir so ship-proof-gate.mjs silently skips edit tracking and Stop-gate checks. Meanwhile, format-on-commit.mjs, lineage-gate.mjs, and git-ledger-store.ts already support worktrees.",
+  "what": "Update .claude/skills/jexos-next/SKILL.md, .claude/skills/jexos-pr/SKILL.md, tools/agent-harness/shards/01-gnomon-lifecycle.md, and tools/agent-harness/shards/05-publishing-release.md (then run pnpm harness:compile) so implementation sessions keep the primary checkout parked on main, create a sibling worktree via git worktree add -b gnm-NNN/<slug> ../jexos-wt/gnm-NNN origin/main, bootstrap dependencies with pnpm install --frozen-lockfile, open/run the implementation session inside that worktree, and document post-PR/post-merge git worktree remove cleanup. Add parity tests covering worktree branch rules in test-harness-parity.mjs.",
+  "dependsOn": [],
+  "doneWhen": [
+    {
+      "id": "DW-1",
+      "check": "jexos-next skill documents git worktree add isolation off origin/main and running the session inside the worktree",
+      "assert": {
+        "kind": "file",
+        "target": ".claude/skills/jexos-next/SKILL.md"
+      },
+      "when": "before_merge"
+    },
+    {
+      "id": "DW-2",
+      "check": "Dual-driver harness compilation and parity tests pass with shards and generated CLAUDE.md/GEMINI.md/.agents/rules in sync",
+      "assert": {
+        "kind": "cmd",
+        "target": "pnpm harness:check"
+      },
+      "when": "before_merge"
+    },
+    {
+      "id": "DW-3",
+      "check": "Prettier formatting, Marrowstone contract audit, site integrity, and gnomon ledger verify pass",
+      "assert": {
+        "kind": "cmd",
+        "target": "pnpm format:check && pnpm ms-audit && pnpm verify:integrity && pnpm gnomon verify"
+      },
+      "when": "before_merge"
+    }
+  ],
+  "proofs": [],
+  "deployEvidence": [],
+  "createdAt": "2027-01-01T12:19:01.486Z",
+  "updatedAt": "2027-01-01T12:19:01.486Z",
+  "history": [
+    {
+      "at": "2027-01-01T12:19:01.486Z",
+      "op": "create",
+      "to": "ready",
+      "actor": "cli"
+    }
+  ]
+}
