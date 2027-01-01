@@ -3,7 +3,7 @@
   "id": "GNM-003",
   "title": "Move post-deploy live verification into local PR/release watcher instead of release.yml",
   "type": "infra",
-  "status": "deployed",
+  "status": "done",
   "surface": "cloudflare",
   "priority": 1,
   "scope": [
@@ -151,7 +151,7 @@
     }
   ],
   "createdAt": "2027-01-01T12:06:16.107Z",
-  "updatedAt": "2027-01-01T12:42:18.036Z",
+  "updatedAt": "2027-01-01T12:42:33.485Z",
   "history": [
     {
       "at": "2027-01-01T12:06:16.107Z",
@@ -253,6 +253,13 @@
       "at": "2027-01-01T12:42:18.036Z",
       "op": "prove",
       "note": "DW-5: PR #3 merged (1e08eb54), release.yml run 53139907167 succeeded & stamped deployed, local gnomon-watch-release passed pnpm verify:live (6 routes + /rss.xml + 3 OG cards @ https://jexos.io)",
+      "actor": "cli"
+    },
+    {
+      "at": "2027-01-01T12:42:33.485Z",
+      "op": "transition",
+      "from": "deployed",
+      "to": "done",
       "actor": "cli"
     }
   ],

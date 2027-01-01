@@ -2,18 +2,18 @@
 
 > Generated deterministically by `gnomon`. Do not hand-edit this branch. Updated: `2027-01-01T12:28:23.349Z`
 
-## Active Tasks (3)
+## Active Tasks (2)
 
 | ID | Status | Pri | Type | Surface | Title | DW Proofs | Dependencies |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| GNM-003 | deployed | P1 | infra | cloudflare | Move post-deploy live verification into local PR/release watcher instead of release.yml | 5/5 | — |
 | GNM-006 | ready | P2 | harness | harness | Isolate gnomon implementation sessions into dedicated git worktrees | 0/3 | — |
 | GNM-007 | ready | P3 | harness | harness | Rename jexos-* workflow skills to gnomon-* prefix | 0/6 | blocks:GNM-006 |
 
-## Recently Closed (4)
+## Recently Closed (5)
 
 | ID | Status | Pri | Type | Surface | Title | DW Proofs | Dependencies |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| GNM-003 | done | P1 | infra | cloudflare | Move post-deploy live verification into local PR/release watcher instead of release.yml | 5/5 | — |
 | GNM-005 | canceled | P3 | harness | harness | Rename jexos-* workflow skills to gnomon-* prefix | 0/5 | blocks:GNM-004 |
 | GNM-004 | canceled | P2 | harness | harness | Isolate gnomon implementation sessions into dedicated git worktrees | 0/3 | — |
 | GNM-001 | done | P1 | harness | harness | Bootstrap dual-driver hexagonal agent harness and gnomon task ledger | 8/8 | relates:GNM-002 |
