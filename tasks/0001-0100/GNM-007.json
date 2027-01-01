@@ -93,7 +93,7 @@
   "proofs": [],
   "deployEvidence": [],
   "createdAt": "2027-01-01T12:28:23.350Z",
-  "updatedAt": "2027-01-01T12:28:26.625Z",
+  "updatedAt": "2027-01-01T12:29:04.878Z",
   "history": [
     {
       "at": "2027-01-01T12:28:23.350Z",
@@ -106,6 +106,17 @@
       "op": "link",
       "note": "GNM-006 blocks GNM-007: Both tasks edit 01-gnomon-lifecycle.md, 05-publishing-release.md, and the next/pr skills; isolate worktrees first, then rename skills to avoid merge conflicts.",
       "actor": "cli"
+    },
+    {
+      "at": "2027-01-01T12:29:04.878Z",
+      "op": "review",
+      "note": "task-reviewer: APPROVED",
+      "actor": "cli"
     }
-  ]
+  ],
+  "review": {
+    "reviewedBy": "task-reviewer",
+    "verdict": "APPROVED",
+    "at": "2027-01-01T12:29:04.878Z"
+  }
 }
