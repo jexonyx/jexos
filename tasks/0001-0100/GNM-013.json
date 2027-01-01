@@ -21,7 +21,13 @@
   ],
   "why": "Part IV resolves the central tension at the end of Bayesian verification—the M-closed vs M-open wall—synthesizing the dual-loop Living Epistemic Instrument architecture, grounding it in a concrete high-abstraction non-software domain, and completing SEQ-01 back to the Gnomon's thesis on human judgment.",
   "what": "1) Author MONO-004 (src/content/monographs/the-m-open-wall.mdx, register: logos, sequence: { slug: 'epistemic-instrument', order: 4 }) covering: (a) why classical Bayesian updating is closed-world (M-closed) and breaks under M-open misspecification where novel failure modes have zero prior support; (b) the Dual-Loop Living Epistemic Instrument separating the inner probabilistic core (calibrated re-weighting inside the boundary) from the outer structural/empirical escalation gate (detecting anomaly, epistemic variance spike, and calibration drift to trigger state-space expansion and boundary re-specification); (c) a worked high-abstraction non-software domain walkthrough (e.g. clinical triage or legal risk adjudication) tracing deterministic floor -> Bayesian calibration -> outer-loop expansion; and (d) closing synthesis on the Gnomon horizon—humanity's enduring role migrating permanently to the M-open boundary where frames are redrawn. 2) Add dual-loop topology nodes in src/data/architecture.ts and mount ArchitectureTree in MONO-004. 3) Update src/content/sequences/epistemic-instrument.json to mark Part IV PUBLISHED and Sequence status COMPLETE (4/4). 4) Regenerate OG cards via pnpm generate:brand and extend parity.spec.ts for complete 4/4 SEQ-01 traversal.",
-  "dependsOn": [],
+  "dependsOn": [
+    {
+      "id": "GNM-012",
+      "kind": "blocks",
+      "reason": "Part III must precede Part IV to complete SEQ-01"
+    }
+  ],
   "doneWhen": [
     {
       "id": "DW-1",
@@ -81,12 +87,18 @@
   "proofs": [],
   "deployEvidence": [],
   "createdAt": "2027-01-01T13:51:37.471Z",
-  "updatedAt": "2027-01-01T13:51:37.471Z",
+  "updatedAt": "2027-01-01T13:51:47.700Z",
   "history": [
     {
       "at": "2027-01-01T13:51:37.471Z",
       "op": "create",
       "to": "ready",
+      "actor": "cli"
+    },
+    {
+      "at": "2027-01-01T13:51:47.700Z",
+      "op": "link",
+      "note": "GNM-012 blocks GNM-013: Part III must precede Part IV to complete SEQ-01",
       "actor": "cli"
     }
   ]
