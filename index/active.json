@@ -213,12 +213,18 @@
     "status": "ready",
     "surface": "specimen",
     "priority": 2,
-    "dependsOn": [],
+    "dependsOn": [
+      {
+        "id": "GNM-015",
+        "kind": "blocks",
+        "reason": "Clean Lab baseline and archive structure must land before activating EpistemicBoundaryChamber in /lab"
+      }
+    ],
     "preMergeCount": 4,
     "postDeployCount": 1,
     "bucket": "0001-0100",
     "path": "tasks/0001-0100/GNM-017.json",
-    "updatedAt": "2027-01-01T13:52:57.622Z"
+    "updatedAt": "2027-01-01T13:53:02.069Z"
   },
   {
     "id": "GNM-018",
