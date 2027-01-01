@@ -3,7 +3,7 @@
   "id": "GNM-005",
   "title": "Rename jexos-* workflow skills to gnomon-* prefix",
   "type": "harness",
-  "status": "ready",
+  "status": "canceled",
   "surface": "harness",
   "priority": 3,
   "scope": [
@@ -84,7 +84,7 @@
   "proofs": [],
   "deployEvidence": [],
   "createdAt": "2027-01-01T12:19:21.325Z",
-  "updatedAt": "2027-01-01T12:28:08.928Z",
+  "updatedAt": "2027-01-01T12:28:10.271Z",
   "history": [
     {
       "at": "2027-01-01T12:19:21.325Z",
@@ -103,6 +103,14 @@
       "op": "review",
       "note": "task-reviewer: FINDINGS",
       "actor": "cli"
+    },
+    {
+      "at": "2027-01-01T12:28:10.271Z",
+      "op": "transition-override",
+      "from": "ready",
+      "to": "canceled",
+      "actor": "cli",
+      "note": "OVERRIDE: Superseded by revised task incorporating task-reviewer FINDINGS (gnomon CLI has no update subcommand)"
     }
   ],
   "review": {
