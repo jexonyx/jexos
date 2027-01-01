@@ -22,7 +22,7 @@
     "Do not introduce hardcoded hex/rgb values, border-radius > 0, or blur shadows"
   ],
   "why": "SEQ-01 Part III centers on prior tail weight as a boundary-offset mechanism and indirect observability of boundary leakage. An interactive Marrowstone SpecimenChamber—cross-listed live in /lab and ready to mount in MONO-003—makes calibration drift, epistemic vs aleatoric variance, and M-open anomalies directly tangible.",
-  "what": "1) Implement pure mathematical simulation engine in src/lib/epistemicSim.ts modeling posterior predictive densities under Gaussian vs heavy-tailed Student-t priors, signal abstraction loss (delta in [0, 1]), evidence count (n), prior-to-posterior KL divergence, epistemic vs aleatoric variance decomposition, PPC tail-breach rate, and an injectable M-open out-of-frame anomaly outside prior support. 2) Build src/components/EpistemicBoundaryChamber.tsx adhering strictly to Marrowstone v2.0 invariants: 80/20 Brutalist/Biomorphic restraint, token-resolved Canvas/SVG rendering across Daylight and Subterranean surfaces, stable requestAnimationFrame dependency hygiene (MS-AUD-011), mechanical .ms-slider controls (Signal Abstraction Loss, Prior Tail Weight, Evidence Sample Size), an [INJECT M-OPEN ANOMALY] trigger that lights Oxblood boundary-leakage telemetry, and a clean [SVG PLATE] archival static fallback toggle backed by src/components/EpistemicBoundaryPlateSvg.tsx (MS-AUD-007) plus @media print hygiene (MS-AUD-012). 3) Activate the instrument in /lab (src/data/lab.ts and src/pages/lab.astro) and extend tests/visual/parity.spec.ts to verify canvas render, slider/anomaly telemetry update, SVG fallback toggle, and zero-overflow parity across Daylight/Subterranean/Mobile/Print.",
+  "what": "1) Implement pure mathematical simulation engine in src/lib/epistemicSim.ts modeling posterior predictive densities under Gaussian vs heavy-tailed Student-t priors, signal abstraction loss (delta in [0, 1]), evidence count (n), prior-to-posterior KL divergence, epistemic vs aleatoric variance decomposition, PPC tail-breach rate, and an injectable M-open out-of-frame anomaly outside prior support. 2) Build src/components/EpistemicBoundaryChamber.tsx reusing .ms-chamber/.ms-slider primitives (without modifying SpecimenChamber.tsx) and adhering strictly to Marrowstone v2.0 invariants: 80/20 Brutalist/Biomorphic restraint, token-resolved Canvas/SVG rendering via var(--*) across Daylight and Subterranean surfaces (MS-AUD-004), stable requestAnimationFrame dependency hygiene (MS-AUD-011), mechanical .ms-slider controls (Signal Abstraction Loss, Prior Tail Weight, Evidence Sample Size), an [INJECT M-OPEN ANOMALY] trigger lighting Oxblood boundary-leakage telemetry, and a clean [SVG PLATE] archival static fallback toggle backed by src/components/EpistemicBoundaryPlateSvg.tsx using var(--*) tokens (MS-AUD-007) plus @media print hygiene (MS-AUD-012). (Because MS-AUD-007/008 in marrowstone-audit.mjs only auto-match *SpecimenChamber.tsx, surface-critic explicitly audits those invariants.) 3) Activate the instrument in /lab (src/data/lab.ts and src/pages/lab.astro) and extend tests/visual/parity.spec.ts to verify canvas render, slider/anomaly telemetry update, SVG fallback toggle, and zero-overflow parity across Daylight/Subterranean/Mobile/Print.",
   "dependsOn": [
     {
       "id": "GNM-015",
@@ -42,10 +42,10 @@
     },
     {
       "id": "DW-2",
-      "check": "Formatting, Marrowstone contract audit (MS-AUD-001..012), site integrity, typecheck, and production build pass",
+      "check": "TypeScript typecheck, production build, formatting, Marrowstone contract audit (MS-AUD-001..012), and site integrity pass against freshly built output",
       "assert": {
         "kind": "cmd",
-        "target": "pnpm format:check && pnpm ms-audit && pnpm verify:integrity && pnpm typecheck && pnpm build"
+        "target": "pnpm typecheck && pnpm build && pnpm format:check && pnpm ms-audit && pnpm verify:integrity"
       },
       "when": "before_merge"
     },
@@ -60,7 +60,7 @@
     },
     {
       "id": "DW-4",
-      "check": "Semantic visual-craft review approves EpistemicBoundaryChamber (80/20 restraint, chromatic discipline, viscous motion, archival SVG plate fallback)",
+      "check": "Semantic visual-craft review approves EpistemicBoundaryChamber and EpistemicBoundaryPlateSvg (80/20 restraint, chromatic discipline, viscous motion, rAF dep hygiene, archival SVG plate fallback)",
       "assert": {
         "kind": "subagent",
         "target": "surface-critic"
@@ -80,7 +80,7 @@
   "proofs": [],
   "deployEvidence": [],
   "createdAt": "2027-01-01T13:52:09.360Z",
-  "updatedAt": "2027-01-01T13:53:02.069Z",
+  "updatedAt": "2027-01-01T13:54:35.802Z",
   "history": [
     {
       "at": "2027-01-01T13:52:09.360Z",
@@ -97,6 +97,11 @@
       "at": "2027-01-01T13:53:02.069Z",
       "op": "link",
       "note": "GNM-015 blocks GNM-017: Clean Lab baseline and archive structure must land before activating EpistemicBoundaryChamber in /lab",
+      "actor": "cli"
+    },
+    {
+      "at": "2027-01-01T13:54:35.802Z",
+      "op": "update",
       "actor": "cli"
     }
   ]
