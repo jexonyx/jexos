@@ -160,6 +160,12 @@
       "evidence": "Deployed to https://jexos.io via release.yml; pnpm verify:live PASS: 6 routes + /rss.xml + 3 OG cards (https://github.com/jexonyx/jexos/actions/runs/51490901491)",
       "at": "2027-01-01T11:02:53.287Z",
       "actor": "release-ci"
+    },
+    {
+      "dwId": "DW-8",
+      "evidence": "pnpm verify:live PASS (6 routes + /rss.xml + 3 OG cards @ https://jexos.io) verified locally after PR #1 (e804bc7) merged and deployed via release.yml",
+      "at": "2027-01-01T11:06:14.225Z",
+      "actor": "cli"
     }
   ],
   "deployEvidence": [
@@ -174,7 +180,7 @@
     }
   ],
   "createdAt": "2026-12-24T02:06:31.670Z",
-  "updatedAt": "2027-01-01T11:04:45.169Z",
+  "updatedAt": "2027-01-01T11:06:14.225Z",
   "history": [
     {
       "at": "2026-12-24T02:06:31.670Z",
@@ -266,6 +272,12 @@
       "op": "transition",
       "from": "deployed",
       "to": "done",
+      "actor": "cli"
+    },
+    {
+      "at": "2027-01-01T11:06:14.225Z",
+      "op": "prove",
+      "note": "DW-8: pnpm verify:live PASS (6 routes + /rss.xml + 3 OG cards @ https://jexos.io) verified locally after PR #1 (e804bc7) merged and deployed via release.yml",
       "actor": "cli"
     }
   ],
