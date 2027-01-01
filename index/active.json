@@ -3,7 +3,7 @@
     "id": "GNM-003",
     "title": "Add ephemeral Cloudflare IP Access Rule wrapper for live verification in release.yml",
     "type": "infra",
-    "status": "ready",
+    "status": "in_progress",
     "surface": "cloudflare",
     "priority": 1,
     "dependsOn": [],
@@ -11,6 +11,6 @@
     "postDeployCount": 1,
     "bucket": "0001-0100",
     "path": "tasks/0001-0100/GNM-003.json",
-    "updatedAt": "2027-01-01T12:07:29.380Z"
+    "updatedAt": "2027-01-01T12:07:30.047Z"
   }
 ]
