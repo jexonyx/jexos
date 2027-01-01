@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "id": "GNM-003",
+  "title": "Add ephemeral Cloudflare IP Access Rule wrapper for live verification in release.yml",
+  "type": "infra",
+  "status": "ready",
+  "surface": "cloudflare",
+  "priority": 1,
+  "scope": [
+    "scripts/with-ephemeral-cf-allowlist.mjs",
+    ".github/workflows/release.yml",
+    "tools/agent-harness/tests/test-harness-parity.mjs",
+    "tools/agent-harness/shards/04-cloudflare-brand.md",
+    ".agents/rules/cloudflare-brand.md"
+  ],
+  "nonGoals": [
+    "Do not disable Cloudflare Bot Fight Mode (fight_mode) or modify scripts/waf-preview-allowlist.json",
+    "Do not expose workers.dev or previewUrls in cloudflare.config.ts",
+    "Do not alter Marrowstone UI, tokens, or site routes"
+  ],
+  "why": "Cloudflare Free-plan Bot Fight Mode (fight_mode: true) runs outside the WAF Ruleset Engine and returns HTTP 403 to GitHub Actions runners during release.yml live probes, preventing automated post-deploy verification and gnomon-ledger deploy stamping.",
+  "what": "Add scripts/with-ephemeral-cf-allowlist.mjs to resolve the jexos.io zone ID and runner egress IP (via Cloudflare cdn-cgi/trace), create a short-lived IP Access Rule (mode: whitelist, tagged ephemeral), run pnpm verify:live --url https://jexos.io with bounded propagation retry, and always delete the rule in a finally block (plus sweep any stale ephemeral rules >15m old). Wire it into .github/workflows/release.yml, add unit tests with mocked fetch in test-harness-parity.mjs, and document the required Zone Firewall Services: Edit permission in shard 04.",
+  "dependsOn": [],
+  "doneWhen": [
+    {
+      "id": "DW-1",
+      "check": "Ephemeral Cloudflare IP Access Rule wrapper exists and handles create, propagation retry, finally cleanup, and stale-rule sweep",
+      "assert": {
+        "kind": "file",
+        "target": "scripts/with-ephemeral-cf-allowlist.mjs"
+      },
+      "when": "before_merge"
+    },
+    {
+      "id": "DW-2",
+      "check": "Dual-driver harness compilation and parity suite pass including mocked ephemeral IP allowlist unit tests",
+      "assert": {
+        "kind": "cmd",
+        "target": "pnpm harness:check"
+      },
+      "when": "before_merge"
+    },
+    {
+      "id": "DW-3",
+      "check": "Prettier formatting, Marrowstone contract audit, site integrity, and gnomon ledger verify pass",
+      "assert": {
+        "kind": "cmd",
+        "target": "pnpm format:check && pnpm ms-audit && pnpm verify:integrity && pnpm gnomon verify"
+      },
+      "when": "before_merge"
+    },
+    {
+      "id": "DW-4",
+      "check": "TypeScript typecheck and Astro static production build succeed",
+      "assert": {
+        "kind": "cmd",
+        "target": "pnpm typecheck && pnpm build"
+      },
+      "when": "before_merge"
+    },
+    {
+      "id": "DW-5",
+      "check": "Merge-driven release.yml executes cf deploy, passes live verify:live against https://jexos.io, removes ephemeral IP rule, and stamps GNM-003 on gnomon-ledger",
+      "assert": {
+        "kind": "live",
+        "target": "https://jexos.io"
+      },
+      "when": "after_deploy"
+    }
+  ],
+  "proofs": [],
+  "deployEvidence": [],
+  "createdAt": "2027-01-01T12:06:16.107Z",
+  "updatedAt": "2027-01-01T12:06:16.107Z",
+  "history": [
+    {
+      "at": "2027-01-01T12:06:16.107Z",
+      "op": "create",
+      "to": "ready",
+      "actor": "cli"
+    }
+  ]
+}
