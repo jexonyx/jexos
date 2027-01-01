@@ -1,0 +1,112 @@
+{
+  "schemaVersion": 1,
+  "id": "GNM-008",
+  "title": "Refactor site architecture to Register x Sequence archival model and remove /dossier",
+  "type": "ui",
+  "status": "ready",
+  "surface": "marrowstone-ui",
+  "priority": 1,
+  "scope": [
+    "src/content.config.ts",
+    "src/data/registers.ts",
+    "src/lib/archive.ts",
+    "src/content/sequences/*",
+    "src/content/dispatches/*",
+    "src/content/monographs/*",
+    "src/pages/index.astro",
+    "src/pages/sequences/index.astro",
+    "src/pages/sequences/[slug].astro",
+    "src/pages/registers/[slug].astro",
+    "src/pages/monographs/[slug].astro",
+    "src/pages/lab.astro",
+    "src/pages/rss.xml.ts",
+    "src/pages/dossier.astro",
+    "src/layouts/MonolithLayout.astro",
+    "src/components/SiteChrome.tsx",
+    "src/styles/site.css",
+    "src/data/lab.ts",
+    "scripts/generate-brand-assets.mjs",
+    "scripts/verify-live.mjs",
+    "tools/agent-harness/core/gates/site-integrity.mjs",
+    "tests/visual/parity.spec.ts",
+    "public/og/**"
+  ],
+  "nonGoals": [
+    "Do not archive or delete the bootstrap monographs yet (keep them temporarily wired under register: praxis so live jexos.io stays populated until GNM-009 swaps them out)",
+    "Do not draft SEQ-01 Epistemic Instrument prose or build the EpistemicBoundaryChamber",
+    "Do not modify src/marrowstone/tokens/*, src/marrowstone/ui/* primitives, or public/curved-triangle/*",
+    "Do not alter Cloudflare bot/WAF policies (public/_headers, public/robots.txt, scripts/waf-preview-allowlist.json)",
+    "Do not touch GNM-006 or GNM-007 harness workflow files"
+  ],
+  "why": "jexos.io is a multi-domain publication, archive, and instrumentation deck—not a CV. As writing expands across applied systems, epistemology, and future unrelated domains released out of logical order, the site needs an orthogonal Register x Sequence hierarchy with strict reading-flow containment, flat immutable permalinks, dynamic navigation, and no /dossier route.",
+  "what": "1) Remove /dossier completely (delete src/pages/dossier.astro and public/og/dossier.png; update nav, footer, index hero links, lab links, OG generator, site-integrity, verify-live, and parity tests). 2) Introduce canonical Register definitions in src/data/registers.ts (active: praxis [Applied Systems & Mechanism], logos [Epistemology & First Principles]; dormant schema-ready canon: ethos, morphe, topos, mythos—only active registers with published entries surface in UI). 3) Extend src/content.config.ts with monograph fields (register, optional sequence: { slug, order }, crossRefs), a sequences collection (idCode SEQ-NN, title, subtitle, abstract, status, slots with order/label/slug/title/register/status PUBLISHED|FORTHCOMING|PLANNED), and an MDX dispatches collection (idCode DSP-NNN, title, pubDate, status, register, optional sequence, tags, href); migrate seed monographs' frontmatter temporarily to register: praxis and seed dispatches into src/content/dispatches/. 4) Implement src/lib/archive.ts enforcing decoupled ordering (idCode vs pubDate vs sequence.order), DRAFT exclusion across all pages/indexes/RSS/⌘K, sequence-contained Prev/Next that skips unreleased slots with forthcoming cues, and register-contained Prev/Next for standalone monographs. 5) Update SpineNav to 01 / ARCHIVE (/), 02 / SEQUENCES (/sequences), 03 / LAB (/lab), auto-hydrate SiteChrome ⌘K actions from collections, add /sequences, /sequences/[slug], /registers/[slug], Register filter controls on /, and Sequence manifest + crossRefs rail on /monographs/[slug]. 6) Update brand/OG generation (replace dossier.png with sequences.png), site-integrity checks, verify-live probes, and Playwright visual/print/isolation parity matrix.",
+  "dependsOn": [],
+  "doneWhen": [
+    {
+      "id": "DW-1",
+      "check": "/dossier page is removed and new Register, Sequence, and archive traversal modules exist",
+      "assert": {
+        "kind": "cmd",
+        "target": "test ! -f src/pages/dossier.astro && test -f src/data/registers.ts && test -f src/lib/archive.ts && test -f src/pages/sequences/index.astro && test -f src/pages/sequences/[slug].astro && test -f src/pages/registers/[slug].astro"
+      },
+      "when": "before_merge"
+    },
+    {
+      "id": "DW-2",
+      "check": "Fresh brand & OG assets exist (sequences.png present, dossier.png removed) and formatting, Marrowstone contract audit, site integrity, and harness checks pass",
+      "assert": {
+        "kind": "cmd",
+        "target": "test -f public/og/sequences.png && test ! -f public/og/dossier.png && pnpm format:check && pnpm ms-audit && pnpm verify:integrity && pnpm harness:check"
+      },
+      "when": "before_merge"
+    },
+    {
+      "id": "DW-3",
+      "check": "TypeScript typecheck and Astro static production build pass",
+      "assert": {
+        "kind": "cmd",
+        "target": "pnpm typecheck && pnpm build"
+      },
+      "when": "before_merge"
+    },
+    {
+      "id": "DW-4",
+      "check": "Playwright visual/behavioral matrix passes across /, /sequences, /registers/praxis, /lab, monographs, dynamic ⌘K Command Palette, @media print hygiene, /rss.xml, and /curved-triangle/ isolation",
+      "assert": {
+        "kind": "cmd",
+        "target": "pnpm verify:visual"
+      },
+      "when": "before_merge"
+    },
+    {
+      "id": "DW-5",
+      "check": "Semantic visual-craft review approves Register/Sequence navigation, frontispiece filter bar, and traversal containment chrome",
+      "assert": {
+        "kind": "subagent",
+        "target": "surface-critic"
+      },
+      "when": "before_merge"
+    },
+    {
+      "id": "DW-6",
+      "check": "Local post-deploy pnpm verify:live passes against https://jexos.io covering /, /sequences, /registers/*, /lab, /monographs/*, /rss.xml, /curved-triangle/, and OG cards",
+      "assert": {
+        "kind": "live",
+        "target": "https://jexos.io/"
+      },
+      "when": "after_deploy"
+    }
+  ],
+  "proofs": [],
+  "deployEvidence": [],
+  "createdAt": "2027-01-01T13:51:33.612Z",
+  "updatedAt": "2027-01-01T13:51:33.612Z",
+  "history": [
+    {
+      "at": "2027-01-01T13:51:33.612Z",
+      "op": "create",
+      "to": "ready",
+      "actor": "cli"
+    }
+  ]
+}
