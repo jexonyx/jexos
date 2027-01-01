@@ -1,13 +1,14 @@
 # GNOMON — Sharded Task Ledger (`gnomon-ledger`)
 
-> Generated deterministically by `gnomon`. Do not hand-edit this branch. Updated: `2027-01-01T12:28:16.962Z`
+> Generated deterministically by `gnomon`. Do not hand-edit this branch. Updated: `2027-01-01T12:28:23.349Z`
 
-## Active Tasks (2)
+## Active Tasks (3)
 
 | ID | Status | Pri | Type | Surface | Title | DW Proofs | Dependencies |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | GNM-003 | in_review | P1 | infra | cloudflare | Add ephemeral Cloudflare IP Access Rule wrapper for live verification in release.yml | 4/5 | — |
 | GNM-006 | ready | P2 | harness | harness | Isolate gnomon implementation sessions into dedicated git worktrees | 0/3 | — |
+| GNM-007 | ready | P3 | harness | harness | Rename jexos-* workflow skills to gnomon-* prefix | 0/6 | — |
 
 ## Recently Closed (4)
 
