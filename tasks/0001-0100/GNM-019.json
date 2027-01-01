@@ -10,13 +10,13 @@
     "src/content/monographs/the-m-open-wall.mdx",
     "src/content/sequences/epistemic-instrument.json",
     "src/data/architecture.ts",
-    "src/content/dispatches/*",
     "public/og/**",
     "tests/visual/parity.spec.ts"
   ],
   "nonGoals": [
     "Do not alter site routing, Register definitions, or archive schema",
     "Do not rewrite MONO-001..003 prose",
+    "Do not modify existing MONO-001 or /lab node exports in src/data/architecture.ts (append new MONO-004 nodes only)",
     "Do not modify src/marrowstone/tokens/* or public/curved-triangle/*"
   ],
   "why": "Part IV resolves the central tension at the end of Bayesian verification—the M-closed vs M-open wall—synthesizing the dual-loop Living Epistemic Instrument architecture, grounding it in a concrete high-abstraction non-software domain, and completing SEQ-01 back to the Gnomon's thesis on human judgment.",
@@ -31,19 +31,19 @@
   "doneWhen": [
     {
       "id": "DW-1",
-      "check": "MONO-004 MDX exists, SEQ-01 status is COMPLETE (4/4 PUBLISHED), and fresh OG card public/og/monographs/the-m-open-wall.png is generated",
+      "check": "MONO-004 MDX exists, SEQ-01 status is COMPLETE with 4/4 PUBLISHED slots, and fresh OG card is generated",
       "assert": {
-        "kind": "file",
-        "target": "public/og/monographs/the-m-open-wall.png"
+        "kind": "cmd",
+        "target": "test -f src/content/monographs/the-m-open-wall.mdx && test -f public/og/monographs/the-m-open-wall.png && node -e \"const s=require('./src/content/sequences/epistemic-instrument.json'); if(s.status!=='COMPLETE' || s.slots.length!==4 || s.slots.some(x=>x.status!=='PUBLISHED')) process.exit(1)\""
       },
       "when": "before_merge"
     },
     {
       "id": "DW-2",
-      "check": "Formatting, Marrowstone contract audit, site integrity, typecheck, and production build pass",
+      "check": "TypeScript typecheck, production build, formatting, Marrowstone contract audit, and site integrity pass against freshly built output",
       "assert": {
         "kind": "cmd",
-        "target": "pnpm format:check && pnpm ms-audit && pnpm verify:integrity && pnpm typecheck && pnpm build"
+        "target": "pnpm typecheck && pnpm build && pnpm format:check && pnpm ms-audit && pnpm verify:integrity"
       },
       "when": "before_merge"
     },
@@ -87,7 +87,7 @@
   "proofs": [],
   "deployEvidence": [],
   "createdAt": "2027-01-01T13:52:11.293Z",
-  "updatedAt": "2027-01-01T13:53:05.512Z",
+  "updatedAt": "2027-01-01T13:54:37.915Z",
   "history": [
     {
       "at": "2027-01-01T13:52:11.293Z",
@@ -99,6 +99,11 @@
       "at": "2027-01-01T13:53:05.512Z",
       "op": "link",
       "note": "GNM-018 blocks GNM-019: SEQ-01 Part III (MONO-003) precedes Part IV (MONO-004) completion",
+      "actor": "cli"
+    },
+    {
+      "at": "2027-01-01T13:54:37.915Z",
+      "op": "update",
       "actor": "cli"
     }
   ]
