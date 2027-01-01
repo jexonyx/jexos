@@ -132,6 +132,12 @@
       "evidence": "pnpm typecheck && pnpm build exited 0 (5 pages + /rss.xml built)",
       "at": "2027-01-01T12:38:42.502Z",
       "actor": "cli"
+    },
+    {
+      "dwId": "DW-5",
+      "evidence": "PR #3 merged (1e08eb54), release.yml run 53139907167 succeeded & stamped deployed, local gnomon-watch-release passed pnpm verify:live (6 routes + /rss.xml + 3 OG cards @ https://jexos.io)",
+      "at": "2027-01-01T12:42:18.036Z",
+      "actor": "cli"
     }
   ],
   "deployEvidence": [
@@ -145,7 +151,7 @@
     }
   ],
   "createdAt": "2027-01-01T12:06:16.107Z",
-  "updatedAt": "2027-01-01T12:41:44.911Z",
+  "updatedAt": "2027-01-01T12:42:18.036Z",
   "history": [
     {
       "at": "2027-01-01T12:06:16.107Z",
@@ -242,6 +248,12 @@
       "op": "record-deploy",
       "note": "refs @ 1e08eb54: Deployed prebuilt assets to https://jexos.io (awaiting local verify:live)",
       "actor": "release-ci"
+    },
+    {
+      "at": "2027-01-01T12:42:18.036Z",
+      "op": "prove",
+      "note": "DW-5: PR #3 merged (1e08eb54), release.yml run 53139907167 succeeded & stamped deployed, local gnomon-watch-release passed pnpm verify:live (6 routes + /rss.xml + 3 OG cards @ https://jexos.io)",
+      "actor": "cli"
     }
   ],
   "review": {
