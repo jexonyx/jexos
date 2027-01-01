@@ -1,14 +1,15 @@
 # GNOMON — Sharded Task Ledger (`gnomon-ledger`)
 
-> Generated deterministically by `gnomon`. Do not hand-edit this branch. Updated: `2027-01-01T13:51:34.336Z`
+> Generated deterministically by `gnomon`. Do not hand-edit this branch. Updated: `2027-01-01T13:51:35.082Z`
 
-## Active Tasks (4)
+## Active Tasks (5)
 
 | ID | Status | Pri | Type | Surface | Title | DW Proofs | Dependencies |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | GNM-008 | ready | P1 | ui | marrowstone-ui | Refactor site architecture to Register x Sequence archival model and remove /dossier | 0/6 | — |
 | GNM-009 | ready | P1 | monograph | editorial | Archive bootstrap content and launch SEQ-01 with MONO-001 (The Medium Fallacy) | 0/6 | — |
 | GNM-006 | ready | P2 | harness | harness | Isolate gnomon implementation sessions into dedicated git worktrees | 0/3 | — |
+| GNM-010 | ready | P2 | monograph | editorial | Publish MONO-002 (SEQ-01 Part II: Signal Abstraction and the Epistemic Router) | 0/5 | — |
 | GNM-007 | ready | P3 | harness | harness | Rename jexos-* workflow skills to gnomon-* prefix | 0/6 | blocks:GNM-006 |
 
 ## Recently Closed (5)

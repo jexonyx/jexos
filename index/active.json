@@ -60,5 +60,19 @@
     "bucket": "0001-0100",
     "path": "tasks/0001-0100/GNM-009.json",
     "updatedAt": "2027-01-01T13:51:34.336Z"
+  },
+  {
+    "id": "GNM-010",
+    "title": "Publish MONO-002 (SEQ-01 Part II: Signal Abstraction and the Epistemic Router)",
+    "type": "monograph",
+    "status": "ready",
+    "surface": "editorial",
+    "priority": 2,
+    "dependsOn": [],
+    "preMergeCount": 4,
+    "postDeployCount": 1,
+    "bucket": "0001-0100",
+    "path": "tasks/0001-0100/GNM-010.json",
+    "updatedAt": "2027-01-01T13:51:35.083Z"
   }
 ]
