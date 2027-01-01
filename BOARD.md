@@ -6,7 +6,7 @@
 
 | ID | Status | Pri | Type | Surface | Title | DW Proofs | Dependencies |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| GNM-001 | in_review | P1 | harness | harness | Bootstrap dual-driver hexagonal agent harness and gnomon task ledger | 7/8 | relates:GNM-002 |
+| GNM-001 | deployed | P1 | harness | harness | Bootstrap dual-driver hexagonal agent harness and gnomon task ledger | 8/8 | relates:GNM-002 |
 
 ## Recently Closed (1)
 

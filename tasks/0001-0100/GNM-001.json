@@ -3,7 +3,7 @@
   "id": "GNM-001",
   "title": "Bootstrap dual-driver hexagonal agent harness and gnomon task ledger",
   "type": "harness",
-  "status": "in_review",
+  "status": "deployed",
   "surface": "harness",
   "priority": 1,
   "scope": [
@@ -154,11 +154,27 @@
       "evidence": "pnpm verify:visual exited 0 (15/15 Playwright Daylight/Subterranean/Mobile/Print & behavioral tests passed)",
       "at": "2026-12-24T02:09:55.465Z",
       "actor": "cli"
+    },
+    {
+      "dwId": "DW-8",
+      "evidence": "Deployed to https://jexos.io via release.yml; pnpm verify:live PASS: 6 routes + /rss.xml + 3 OG cards (https://github.com/jexonyx/jexos/actions/runs/51490901491)",
+      "at": "2027-01-01T11:02:53.287Z",
+      "actor": "release-ci"
     }
   ],
-  "deployEvidence": [],
+  "deployEvidence": [
+    {
+      "sha": "e804bc704c1da4f106d40b3ee9432828ae992e42",
+      "prNumber": 1,
+      "directive": "refs",
+      "runUrl": "https://github.com/jexonyx/jexos/actions/runs/51490901491",
+      "liveOk": true,
+      "summary": "Deployed to https://jexos.io via release.yml; pnpm verify:live PASS: 6 routes + /rss.xml + 3 OG cards",
+      "at": "2027-01-01T11:02:53.287Z"
+    }
+  ],
   "createdAt": "2026-12-24T02:06:31.670Z",
-  "updatedAt": "2026-12-29T05:27:37.659Z",
+  "updatedAt": "2027-01-01T11:02:53.287Z",
   "history": [
     {
       "at": "2026-12-24T02:06:31.670Z",
@@ -238,6 +254,12 @@
       "op": "link",
       "note": "GNM-002 relates GNM-001: Uses GNM-001's visual matrix and release workflow; GNM-001 DW-8 is still open because verify:live gets 403 in release CI",
       "actor": "cli:d94ea202"
+    },
+    {
+      "at": "2027-01-01T11:02:53.287Z",
+      "op": "record-deploy",
+      "note": "refs @ e804bc70: Deployed to https://jexos.io via release.yml; pnpm verify:live PASS: 6 routes + /rss.xml + 3 OG cards",
+      "actor": "release-ci"
     }
   ],
   "review": {
