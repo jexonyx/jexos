@@ -26,6 +26,10 @@ import {
 import { GitLedgerStore } from '../core/tasks/git-ledger-store.ts';
 import { runTaskCommand } from '../core/tasks/gnomon-cli.ts';
 import { bucketForTaskId, taskFilePath } from '../core/tasks/schema.ts';
+import {
+  parseCloudflareTraceIp,
+  runWithEphemeralAllowlist,
+} from '../../../scripts/with-ephemeral-cf-allowlist.mjs';
 
 const REPO_ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../../..');
 
@@ -569,5 +573,101 @@ describe('5. Sharded Orphan gnomon-ledger & Ship-Proof Gate', () => {
     } finally {
       rmSync(tmpRepo, { recursive: true, force: true });
     }
+  });
+});
+
+describe('6. Ephemeral Cloudflare IP Access Rule Wrapper', () => {
+  it('creates temporary rule, sweeps stale ephemeral rules, retries on 403 propagation, and always deletes rule', async () => {
+    assert.equal(parseCloudflareTraceIp('fl=12f\nip=203.0.113.42\nts=1\n'), '203.0.113.42');
+    assert.equal(parseCloudflareTraceIp('ip=2001:db8::1\n'), '2001:db8::1');
+
+    const calls = [];
+    const mockFetch = async (url, init = {}) => {
+      const method = init.method || 'GET';
+      calls.push({ method, url, body: init.body ? JSON.parse(init.body) : undefined });
+
+      if (url.includes('/cdn-cgi/trace')) {
+        return new Response('fl=1\nip=203.0.113.99\n', { status: 200 });
+      }
+      if (url.includes('/zones?name=jexos.io')) {
+        return new Response(JSON.stringify({ success: true, result: [{ id: 'zone-123' }] }), {
+          status: 200,
+        });
+      }
+      if (method === 'GET' && url.includes('/firewall/access_rules/rules')) {
+        return new Response(
+          JSON.stringify({
+            success: true,
+            result: [
+              {
+                id: 'stale-1',
+                notes: 'ephemeral: gnomon release verify-live (run:old)',
+                created_on: '2020-01-01T00:00:00Z',
+              },
+              {
+                id: 'manual-keep',
+                notes: 'permanent office ip',
+                created_on: '2020-01-01T00:00:00Z',
+              },
+            ],
+          }),
+          { status: 200 }
+        );
+      }
+      if (method === 'POST' && url.includes('/firewall/access_rules/rules')) {
+        return new Response(JSON.stringify({ success: true, result: { id: 'rule-ephem-99' } }), {
+          status: 200,
+        });
+      }
+      if (method === 'DELETE' && url.includes('/firewall/access_rules/rules/')) {
+        return new Response(JSON.stringify({ success: true, result: { id: 'deleted' } }), {
+          status: 200,
+        });
+      }
+      throw new Error(`Unexpected fetch: ${method} ${url}`);
+    };
+
+    const resOk = await runWithEphemeralAllowlist({
+      token: 'test-token',
+      runId: '42',
+      initialDelayMs: 0,
+      retryDelayMs: 0,
+      fetchImpl: mockFetch,
+      sleepImpl: async () => {},
+      execCommand: (attempt) =>
+        attempt === 1
+          ? { status: 1, stdout: '', stderr: 'LIVE PROBE FAIL: /: expected HTTP 200, got 403\n' }
+          : { status: 0, stdout: 'verify-live PASS\n', stderr: '' },
+    });
+
+    assert.equal(resOk.ok, true);
+    assert.equal(resOk.attempts, 2);
+    assert.equal(resOk.ip, '203.0.113.99');
+    assert.ok(calls.some((c) => c.method === 'DELETE' && c.url.endsWith('/stale-1')));
+    assert.ok(!calls.some((c) => c.method === 'DELETE' && c.url.endsWith('/manual-keep')));
+    assert.ok(calls.some((c) => c.method === 'DELETE' && c.url.endsWith('/rule-ephem-99')));
+
+    // Confirm DELETE cleanup still executes when wrapped verification fails with non-403 error
+    const failDeletes = [];
+    const resFail = await runWithEphemeralAllowlist({
+      token: 'test-token',
+      zoneId: 'zone-123',
+      runId: '43',
+      initialDelayMs: 0,
+      retryDelayMs: 0,
+      fetchImpl: async (url, init = {}) => {
+        if ((init.method || 'GET') === 'DELETE') failDeletes.push(url);
+        return mockFetch(url, init);
+      },
+      sleepImpl: async () => {},
+      execCommand: () => ({
+        status: 1,
+        stdout: '',
+        stderr: 'LIVE PROBE FAIL: /: expected HTTP 200, got 500\n',
+      }),
+    });
+    assert.equal(resFail.ok, false);
+    assert.equal(resFail.attempts, 1);
+    assert.ok(failDeletes.some((u) => u.endsWith('/rule-ephem-99')));
   });
 });

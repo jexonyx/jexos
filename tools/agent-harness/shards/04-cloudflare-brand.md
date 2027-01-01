@@ -4,7 +4,8 @@ Applies to `cloudflare.config.ts`, `astro.config.mjs`, `scripts/**`, `public/_he
 
 ## Release & Lockdown Safety
 
-- **Production deploys happen strictly on merge to `main`** via `.github/workflows/release.yml` (`cf deploy --prebuilt` + `pnpm verify:live`). Never attempt local `cf deploy` or `pnpm deploy`.
+- **Production deploys happen strictly on merge to `main`** via `.github/workflows/release.yml` (`cf deploy --prebuilt` + ephemeral Cloudflare IP Access Rule wrapper `scripts/with-ephemeral-cf-allowlist.mjs` around `pnpm verify:live`). Never attempt local `cf deploy` or `pnpm deploy`.
+- Because `jexos.io` uses Cloudflare Free-plan Bot Fight Mode (`fight_mode: true`), which runs outside the WAF Ruleset Engine, `release.yml` temporarily whitelists the runner's egress IP via a Cloudflare IP Access Rule (`Zone -> Firewall Services: Edit` scoped to `jexos.io` on `CLOUDFLARE_API_TOKEN` or `CLOUDFLARE_VERIFY_API_TOKEN`) and deletes it in `finally`.
 - `pnpm lockdown:bots` and `pnpm lockdown:previews` mutate live Cloudflare zone configuration on `jexos.io` and always require explicit human approval (`ask`).
 
 ## 3-Way Privacy & Bot-Exclusion Parity Contract
