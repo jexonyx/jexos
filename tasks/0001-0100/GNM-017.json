@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "id": "GNM-017",
+  "title": "Build interactive EpistemicBoundaryChamber specimen with archival SVG plate",
+  "type": "artifact",
+  "status": "ready",
+  "surface": "specimen",
+  "priority": 2,
+  "scope": [
+    "src/lib/epistemicSim.ts",
+    "src/components/EpistemicBoundaryChamber.tsx",
+    "src/components/EpistemicBoundaryPlateSvg.tsx",
+    "src/styles/site.css",
+    "src/data/lab.ts",
+    "src/pages/lab.astro",
+    "tests/visual/parity.spec.ts"
+  ],
+  "nonGoals": [
+    "Do not author MONO-003 prose (embedding into MONO-003 is handled in GNM-012)",
+    "Do not modify src/marrowstone/tokens/* or existing SpecimenChamber Marching Squares code",
+    "Do not touch public/curved-triangle/* or Cloudflare bot/WAF policies",
+    "Do not introduce hardcoded hex/rgb values, border-radius > 0, or blur shadows"
+  ],
+  "why": "SEQ-01 Part III centers on prior tail weight as a boundary-offset mechanism and indirect observability of boundary leakage. An interactive Marrowstone SpecimenChamber—cross-listed live in /lab and ready to mount in MONO-003—makes calibration drift, epistemic vs aleatoric variance, and M-open anomalies directly tangible.",
+  "what": "1) Implement pure mathematical simulation engine in src/lib/epistemicSim.ts modeling posterior predictive densities under Gaussian vs heavy-tailed Student-t priors, signal abstraction loss (delta in [0, 1]), evidence count (n), prior-to-posterior KL divergence, epistemic vs aleatoric variance decomposition, PPC tail-breach rate, and an injectable M-open out-of-frame anomaly outside prior support. 2) Build src/components/EpistemicBoundaryChamber.tsx adhering strictly to Marrowstone v2.0 invariants: 80/20 Brutalist/Biomorphic restraint, token-resolved Canvas/SVG rendering across Daylight and Subterranean surfaces, stable requestAnimationFrame dependency hygiene (MS-AUD-011), mechanical .ms-slider controls (Signal Abstraction Loss, Prior Tail Weight, Evidence Sample Size), an [INJECT M-OPEN ANOMALY] trigger that lights Oxblood boundary-leakage telemetry, and a clean [SVG PLATE] archival static fallback toggle backed by src/components/EpistemicBoundaryPlateSvg.tsx (MS-AUD-007) plus @media print hygiene (MS-AUD-012). 3) Activate the instrument in /lab (src/data/lab.ts and src/pages/lab.astro) and extend tests/visual/parity.spec.ts to verify canvas render, slider/anomaly telemetry update, SVG fallback toggle, and zero-overflow parity across Daylight/Subterranean/Mobile/Print.",
+  "dependsOn": [],
+  "doneWhen": [
+    {
+      "id": "DW-1",
+      "check": "Epistemic simulation engine, interactive chamber component, and archival static SVG plate exist",
+      "assert": {
+        "kind": "cmd",
+        "target": "test -f src/lib/epistemicSim.ts && test -f src/components/EpistemicBoundaryChamber.tsx && test -f src/components/EpistemicBoundaryPlateSvg.tsx"
+      },
+      "when": "before_merge"
+    },
+    {
+      "id": "DW-2",
+      "check": "Formatting, Marrowstone contract audit (MS-AUD-001..012), site integrity, typecheck, and production build pass",
+      "assert": {
+        "kind": "cmd",
+        "target": "pnpm format:check && pnpm ms-audit && pnpm verify:integrity && pnpm typecheck && pnpm build"
+      },
+      "when": "before_merge"
+    },
+    {
+      "id": "DW-3",
+      "check": "Playwright visual/behavioral parity matrix passes, including EpistemicBoundaryChamber canvas render, anomaly breach telemetry, SVG plate fallback toggle, and Daylight/Subterranean/Mobile/Print checks",
+      "assert": {
+        "kind": "cmd",
+        "target": "pnpm verify:visual"
+      },
+      "when": "before_merge"
+    },
+    {
+      "id": "DW-4",
+      "check": "Semantic visual-craft review approves EpistemicBoundaryChamber (80/20 restraint, chromatic discipline, viscous motion, archival SVG plate fallback)",
+      "assert": {
+        "kind": "subagent",
+        "target": "surface-critic"
+      },
+      "when": "before_merge"
+    },
+    {
+      "id": "DW-5",
+      "check": "Local post-deploy pnpm verify:live passes against https://jexos.io/lab",
+      "assert": {
+        "kind": "live",
+        "target": "https://jexos.io/lab"
+      },
+      "when": "after_deploy"
+    }
+  ],
+  "proofs": [],
+  "deployEvidence": [],
+  "createdAt": "2027-01-01T13:52:09.360Z",
+  "updatedAt": "2027-01-01T13:52:09.360Z",
+  "history": [
+    {
+      "at": "2027-01-01T13:52:09.360Z",
+      "op": "create",
+      "to": "ready",
+      "actor": "cli"
+    }
+  ]
+}

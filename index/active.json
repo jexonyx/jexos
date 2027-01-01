@@ -193,5 +193,19 @@
     "bucket": "0001-0100",
     "path": "tasks/0001-0100/GNM-016.json",
     "updatedAt": "2027-01-01T13:52:08.423Z"
+  },
+  {
+    "id": "GNM-017",
+    "title": "Build interactive EpistemicBoundaryChamber specimen with archival SVG plate",
+    "type": "artifact",
+    "status": "ready",
+    "surface": "specimen",
+    "priority": 2,
+    "dependsOn": [],
+    "preMergeCount": 4,
+    "postDeployCount": 1,
+    "bucket": "0001-0100",
+    "path": "tasks/0001-0100/GNM-017.json",
+    "updatedAt": "2027-01-01T13:52:09.360Z"
   }
 ]
