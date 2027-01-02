@@ -37,7 +37,7 @@
     "id": "GNM-014",
     "title": "Refactor site architecture to Register x Sequence archival model and remove /dossier",
     "type": "ui",
-    "status": "in_review",
+    "status": "deployed",
     "surface": "marrowstone-ui",
     "priority": 1,
     "dependsOn": [],
@@ -45,7 +45,7 @@
     "postDeployCount": 1,
     "bucket": "0001-0100",
     "path": "tasks/0001-0100/GNM-014.json",
-    "updatedAt": "2027-01-02T03:05:04.302Z"
+    "updatedAt": "2027-01-02T03:06:42.961Z"
   },
   {
     "id": "GNM-015",
