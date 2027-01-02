@@ -3,7 +3,7 @@
   "id": "GNM-008",
   "title": "Refactor site architecture to Register x Sequence archival model and remove /dossier",
   "type": "ui",
-  "status": "ready",
+  "status": "canceled",
   "surface": "marrowstone-ui",
   "priority": 1,
   "scope": [
@@ -100,12 +100,19 @@
   "proofs": [],
   "deployEvidence": [],
   "createdAt": "2027-01-01T13:51:33.612Z",
-  "updatedAt": "2027-01-01T13:51:33.612Z",
+  "updatedAt": "2027-01-02T02:48:18.741Z",
   "history": [
     {
       "at": "2027-01-01T13:51:33.612Z",
       "op": "create",
       "to": "ready",
+      "actor": "cli"
+    },
+    {
+      "at": "2027-01-02T02:48:18.741Z",
+      "op": "transition",
+      "from": "ready",
+      "to": "canceled",
       "actor": "cli"
     }
   ]
