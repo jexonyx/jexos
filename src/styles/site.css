@@ -183,6 +183,93 @@ html[data-surface='subterranean'] .astro-code span {
   color: var(--ink-muted);
 }
 
+/* --- REGISTER FILTER BAR (/) --- */
+.ms-register-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 18px;
+  padding: 12px 32px;
+  border-bottom: 1px solid var(--border-datum);
+  background-color: var(--surface-canvas);
+}
+
+.ms-register-filter-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.ms-register-filter-label {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  margin-right: 4px;
+}
+
+.ms-register-ledger-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.ms-register-ledger-link {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  text-decoration: none;
+  border-bottom: 1px solid var(--border-datum);
+}
+
+.ms-register-ledger-link:hover {
+  color: var(--accent-signal);
+  border-bottom-color: var(--accent-signal);
+  background-color: transparent;
+}
+
+.ms-archive-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.ms-badge-link {
+  text-decoration: none;
+}
+
+.ms-badge-link:hover {
+  background-color: var(--ink-primary);
+  color: var(--surface-canvas);
+  border-color: var(--ink-primary);
+}
+
+.ms-empty-inline {
+  margin: 16px 0 0 0;
+  padding: 14px 16px;
+  border: 1px solid var(--border-datum);
+  background-color: var(--surface-slab);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  letter-spacing: 0.05em;
+  color: var(--ink-muted);
+}
+
+.ms-archive-item[hidden],
+.ms-dispatch-slot[hidden],
+.ms-empty-inline[hidden] {
+  display: none;
+}
+
 /* --- ARCHIVE INDEX LIST (/) --- */
 .ms-archive-list {
   display: flex;
@@ -323,10 +410,142 @@ html[data-surface='subterranean'] .astro-code span {
   padding-left: 10px;
 }
 
-.ms-monograph-toc a:hover {
+.ms-monograph-toc a:hover,
+.ms-monograph-toc a[data-current='true'] {
   color: var(--ink-primary);
   border-left-color: var(--accent-signal);
   background-color: transparent;
+}
+
+.ms-rail-section + .ms-rail-section {
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border-datum);
+}
+
+.ms-rail-title {
+  margin: 0 0 10px 0;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--ink-primary);
+}
+
+.ms-rail-note {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--ink-muted);
+}
+
+.ms-seq-rail-list,
+.ms-crossref-list {
+  list-style: none;
+  margin: 10px 0 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ms-seq-rail-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 6px 0 6px 10px;
+  border-left: 2px solid var(--border-datum);
+}
+
+.ms-seq-rail-item[data-current='true'] {
+  border-left-color: var(--accent-signal);
+  background-color: var(--surface-slab);
+  padding-right: 8px;
+}
+
+.ms-seq-rail-part {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.ms-seq-rail-current {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--ink-primary);
+}
+
+.ms-seq-rail-link {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  line-height: 1.4;
+  color: var(--ink-muted);
+  text-decoration: none;
+}
+
+.ms-seq-rail-link:hover {
+  color: var(--accent-signal);
+  background-color: transparent;
+}
+
+.ms-seq-rail-muted {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1.4;
+  color: var(--ink-muted);
+}
+
+.ms-crossref-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 8px 10px;
+  border: 1px solid var(--border-datum);
+  background-color: var(--surface-slab);
+}
+
+.ms-crossref-link {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  text-decoration: none;
+  color: var(--ink-primary);
+}
+
+.ms-crossref-link:hover {
+  background-color: transparent;
+}
+
+.ms-crossref-link:hover .ms-crossref-title {
+  color: var(--accent-signal);
+}
+
+.ms-crossref-code {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-signal);
+}
+
+.ms-crossref-title {
+  font-family: var(--font-display);
+  font-size: 0.98rem;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--ink-primary);
+}
+
+.ms-crossref-note {
+  font-family: var(--font-sans);
+  font-size: 0.84rem;
+  line-height: 1.45;
+  color: var(--ink-muted);
 }
 
 .ms-monograph-nav {
@@ -367,39 +586,164 @@ html[data-surface='subterranean'] .astro-code span {
   color: var(--accent-signal);
 }
 
-/* --- DOSSIER & LAB LAYOUT HELPERS --- */
-.ms-dossier-meta-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px 20px;
+.ms-monograph-nav-unreleased {
+  color: var(--ink-muted);
+}
+
+.ms-monograph-nav-cue,
+.ms-monograph-nav-cue-link {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.ms-monograph-nav-cue-link {
+  color: var(--accent-signal);
+  text-decoration: none;
+}
+
+.ms-monograph-nav-cue-link:hover {
+  text-decoration: underline;
+  background-color: transparent;
+}
+
+/* --- SEQUENCES & EMPTY ARCHIVAL PLATE --- */
+.ms-empty-plate {
+  padding: 40px 32px;
+  background-color: var(--surface-canvas);
+}
+
+.ms-sequence-list,
+.ms-slot-list {
+  display: flex;
+  flex-direction: column;
+  list-style: none;
   margin: 0;
   padding: 0;
 }
 
-.ms-dossier-meta-item {
+.ms-sequence-card {
+  border-bottom: 1px solid var(--border-datum);
+  background-color: var(--surface-canvas);
+}
+
+.ms-sequence-card:last-child {
+  border-bottom: none;
+}
+
+.ms-sequence-card-head {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr) auto;
+  gap: 16px 24px;
+  align-items: start;
+  padding: 24px 32px;
+}
+
+.ms-sequence-abstract {
+  margin: 12px 0 0 0;
+  max-width: var(--measure-prose);
+  font-family: var(--font-sans);
+  font-size: 0.94rem;
+  line-height: 1.62;
+  color: var(--ink-muted);
+}
+
+.ms-sequence-slot-strip {
+  list-style: none;
+  margin: 0;
+  padding: 12px 32px 18px 32px;
+  border-top: 1px solid var(--border-datum);
+  background-color: var(--surface-slab);
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px 16px;
+}
+
+.ms-sequence-slot-pill {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 3px;
+  padding-left: 10px;
+  border-left: 2px solid var(--border-datum);
   min-width: 0;
 }
 
-.ms-dossier-meta-term {
+.ms-sequence-slot-pill[data-status='PUBLISHED'] {
+  border-left-color: var(--accent-organic);
+}
+
+.ms-sequence-slot-pill[data-status='FORTHCOMING'] {
+  border-left-color: var(--accent-signal);
+}
+
+.ms-slot-pill-label {
   font-family: var(--font-mono);
   font-size: 10px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--ink-muted);
-  margin: 0;
 }
 
-.ms-dossier-meta-val {
+.ms-slot-pill-link {
   font-family: var(--font-mono);
-  font-size: 12px;
-  font-weight: 600;
+  font-size: 11.5px;
+  line-height: 1.4;
   color: var(--ink-primary);
-  margin: 0;
-  overflow-wrap: anywhere;
+  text-decoration: none;
 }
+
+.ms-slot-pill-link:hover {
+  color: var(--accent-signal);
+  background-color: transparent;
+}
+
+.ms-slot-pill-muted {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1.4;
+  color: var(--ink-muted);
+}
+
+.ms-slot-row {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr) auto;
+  gap: 16px 24px;
+  align-items: start;
+  padding: 24px 32px;
+  border-bottom: 1px solid var(--border-datum);
+  background-color: var(--surface-canvas);
+}
+
+.ms-slot-row:last-child {
+  border-bottom: none;
+}
+
+.ms-slot-row[data-status='PUBLISHED']:hover {
+  background-color: var(--surface-slab);
+}
+
+.ms-slot-row[data-status='FORTHCOMING'],
+.ms-slot-row[data-status='PLANNED'] {
+  background-color: var(--surface-slab);
+}
+
+.ms-slot-title-unreleased {
+  color: var(--ink-muted);
+}
+
+.ms-slot-pending-tag {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  padding: 6px 10px;
+  border: 1px solid var(--border-datum);
+}
+
+/* --- LAB LAYOUT HELPERS --- */
 
 .ms-lab-stack {
   display: flex;
@@ -620,14 +964,23 @@ html[data-surface='subterranean'] .astro-code span {
 
 /* --- RESPONSIVE BREAKPOINTS (Zero Horizontal Overflow at 390px) --- */
 @media (max-width: 960px) {
-  .ms-section-bar {
+  .ms-section-bar,
+  .ms-register-filter {
     padding: 10px 16px;
   }
 
-  .ms-archive-item {
+  .ms-archive-item,
+  .ms-sequence-card-head,
+  .ms-slot-row {
     grid-template-columns: minmax(0, 1fr);
     gap: 12px;
     padding: 20px 16px;
+  }
+
+  .ms-sequence-slot-strip,
+  .ms-empty-plate {
+    padding-left: 16px;
+    padding-right: 16px;
   }
 
   .ms-archive-cta {
@@ -645,10 +998,6 @@ html[data-surface='subterranean'] .astro-code span {
   .ms-monograph-nav-cell + .ms-monograph-nav-cell {
     border-left: none;
     border-top: 1px solid var(--border-datum);
-  }
-
-  .ms-dossier-meta-grid {
-    grid-template-columns: minmax(0, 1fr);
   }
 
   .ms-gnomon-plate-header,
@@ -673,6 +1022,7 @@ html[data-surface='subterranean'] .astro-code span {
 /* --- PRINT HYGIENE --- */
 @media print {
   .ms-hero-actions,
+  .ms-register-filter,
   .ms-proof-toolbar,
   .ms-monograph-nav,
   .ms-site-footer,

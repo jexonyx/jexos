@@ -1,0 +1,189 @@
+---
+import { MarginNote, SpecimenStrip, type CommandHeading } from '../../marrowstone/ui/index.js';
+import MonolithLayout from '../../layouts/MonolithLayout.astro';
+import {
+  getActiveRegistersWithCounts,
+  getPublishedDispatches,
+  getPublishedMonographs,
+  getPublishedSequences,
+  isRegisterSurfaced,
+  resolveAllSequences,
+} from '../../lib/archive';
+
+const [monographs, sequences, dispatches] = await Promise.all([
+  getPublishedMonographs(),
+  getPublishedSequences(),
+  getPublishedDispatches(),
+]);
+
+const manifests = resolveAllSequences(sequences, monographs);
+const activeRegisters = getActiveRegistersWithCounts(monographs, dispatches);
+const totalPublishedParts = manifests.reduce((sum, m) => sum + m.publishedCount, 0);
+
+const pageHeadings: CommandHeading[] = [
+  { id: 'sequences-overview', label: 'Conceptual Sequences', level: 1 },
+  { id: 'sequence-ledger', label: 'Sequence Ledger', level: 2 },
+];
+---
+
+<MonolithLayout
+  title="Conceptual Sequences"
+  description="Ordered multi-part conceptual sequences traversing Registers with strict reading-flow containment."
+  defaultSurface="daylight"
+  currentPath="/sequences"
+  headings={pageHeadings}
+  ogType="website"
+  ogImage="/og/sequences.png"
+  ogImageAlt="JEXOS Conceptual Sequences — Ordered multi-part reading arcs spanning Registers."
+>
+  <div class="ms-grid">
+    <div class="ms-span-12">
+      <SpecimenStrip
+        items={[
+          { label: 'INDEX', value: 'CONCEPTUAL SEQUENCES' },
+          {
+            label: 'SEQUENCES',
+            value: String(manifests.length).padStart(2, '0'),
+            tone: manifests.length > 0 ? 'organic' : 'signal',
+          },
+          { label: 'PUBLISHED PARTS', value: String(totalPublishedParts).padStart(2, '0') },
+          { label: 'ORDERING', value: 'LOGICAL SLOT' },
+        ]}
+      />
+    </div>
+
+    <section class="ms-span-8 ms-cell" aria-labelledby="sequences-overview">
+      <div class="ms-section-kicker" data-tone="signal">
+        02 / CONCEPTUAL SEQUENCES // READING ARCS
+      </div>
+      <h1 id="sequences-overview" class="ms-h1">
+        Conceptual Sequences
+      </h1>
+      <p class="ms-lead">
+        Multi-part monographs bound by a shared inquiry. Sequences define logical reading order
+        across Registers while individual specimens keep flat, immutable permalinks and may release
+        out of logical order.
+      </p>
+    </section>
+
+    <aside class="ms-span-4 ms-cell ms-cell-right">
+      <MarginNote client:load id="01">
+        Reading flow inside any Sequence is strictly contained: traversal steps across released
+        parts in logical order, marking unreleased slots as <strong>FORTHCOMING</strong> rather than
+        leaking into unrelated domains.
+      </MarginNote>
+    </aside>
+
+    <div class="ms-span-12 ms-section-bar">
+      <span>
+        SECTION 01 // <strong>SEQUENCE LEDGER</strong>
+      </span>
+      <span>
+        {manifests.length === 1
+          ? '01 ACTIVE SEQUENCE'
+          : `${String(manifests.length).padStart(2, '0')} SEQUENCES`}
+      </span>
+    </div>
+
+    <section class="ms-span-12 ms-cell-flush" aria-labelledby="sequence-ledger">
+      <h2 id="sequence-ledger" class="ms-sr-only">
+        Sequence Ledger
+      </h2>
+
+      {manifests.length === 0 ? (
+        <div class="ms-empty-plate">
+          <div class="ms-section-kicker" data-tone="signal">
+            SEQUENCE LEDGER // STANDING BY
+          </div>
+          <h3 class="ms-section-heading">No Conceptual Sequences Opened Yet</h3>
+          <p class="ms-archive-subtitle">
+            Standalone monographs currently anchor the live archive. Multi-part conceptual sequences
+            and their declared slot manifests will surface here as soon as their inaugural specimen
+            enters publication.
+          </p>
+          <div class="ms-hero-actions">
+            <a class="ms-btn ms-hero-link-btn" data-active="true" href="/">
+              01 / RETURN TO ARCHIVE →
+            </a>
+            {activeRegisters.map((item) => (
+              <a class="ms-btn ms-hero-link-btn" href={`/registers/${item.register.slug}`}>
+                OPEN {item.register.name} REGISTER
+              </a>
+            ))}
+          </div>
+        </div>
+      ) : (
+        <div class="ms-sequence-list">
+          {manifests.map((manifest) => (
+            <article class="ms-sequence-card">
+              <div class="ms-sequence-card-head">
+                <div class="ms-archive-meta">
+                  <span class="ms-archive-code">{manifest.entry.data.idCode}</span>
+                  <span>
+                    {String(manifest.publishedCount).padStart(2, '0')} /{' '}
+                    {String(manifest.totalSlots).padStart(2, '0')} PUBLISHED
+                  </span>
+                  <span
+                    class="ms-badge"
+                    data-tone={manifest.entry.data.status === 'COMPLETE' ? 'organic' : 'signal'}
+                  >
+                    {manifest.entry.data.status}
+                  </span>
+                </div>
+
+                <div class="ms-archive-main">
+                  <div class="ms-archive-badges">
+                    {manifest.registers.map((reg) =>
+                      isRegisterSurfaced(reg.slug, activeRegisters) ? (
+                        <a
+                          class="ms-badge ms-badge-link"
+                          data-tone={reg.tone}
+                          href={`/registers/${reg.slug}`}
+                        >
+                          {reg.name}
+                        </a>
+                      ) : (
+                        <span class="ms-badge" data-tone={reg.tone}>
+                          {reg.name}
+                        </span>
+                      )
+                    )}
+                  </div>
+
+                  <h3 class="ms-archive-title">
+                    <a href={`/sequences/${manifest.slug}`}>{manifest.entry.data.title}</a>
+                  </h3>
+                  <p class="ms-archive-subtitle">{manifest.entry.data.subtitle}</p>
+                  <p class="ms-sequence-abstract">{manifest.entry.data.abstract}</p>
+                </div>
+
+                <div class="ms-archive-cta">
+                  <a class="ms-btn ms-hero-link-btn" href={`/sequences/${manifest.slug}`}>
+                    OPEN MANIFEST →
+                  </a>
+                </div>
+              </div>
+
+              <ol class="ms-sequence-slot-strip" aria-label={`${manifest.entry.data.idCode} slots`}>
+                {manifest.slots.map((slot) => (
+                  <li class="ms-sequence-slot-pill" data-status={slot.effectiveStatus}>
+                    <span class="ms-slot-pill-label">{slot.label}</span>
+                    {slot.href ? (
+                      <a class="ms-slot-pill-link" href={slot.href}>
+                        {slot.title}
+                      </a>
+                    ) : (
+                      <span class="ms-slot-pill-muted">
+                        {slot.title} ({slot.effectiveStatus})
+                      </span>
+                    )}
+                  </li>
+                ))}
+              </ol>
+            </article>
+          ))}
+        </div>
+      )}
+    </section>
+  </div>
+</MonolithLayout>

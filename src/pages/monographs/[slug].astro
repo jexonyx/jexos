@@ -1,34 +1,59 @@
 ---
-import { getCollection, render } from 'astro:content';
+import { render } from 'astro:content';
 import { SpecimenStrip, type CommandHeading } from '../../marrowstone/ui/index.js';
 import MonolithLayout from '../../layouts/MonolithLayout.astro';
+import { getRegister } from '../../data/registers';
+import {
+  entrySlug,
+  formatIsoDate,
+  getMonographTraversal,
+  getPublishedMonographs,
+  getPublishedSequences,
+  resolveAllSequences,
+  resolveCrossRefs,
+} from '../../lib/archive';
 
 export async function getStaticPaths() {
-  const entries = (await getCollection('monographs')).sort(
-    (a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime()
-  );
+  const [entries, sequences] = await Promise.all([
+    getPublishedMonographs(),
+    getPublishedSequences(),
+  ]);
+  const manifests = resolveAllSequences(sequences, entries);
 
-  return entries.map((entry, index) => {
-    const slug = entry.id.replace(/\.mdx?$/, '');
-    const newer = index > 0 ? entries[index - 1] : null;
-    const older = index < entries.length - 1 ? entries[index + 1] : null;
+  return entries.map((entry) => {
+    const slug = entrySlug(entry);
+    const traversal = getMonographTraversal(entry, entries, manifests);
+    const crossRefs = resolveCrossRefs(entry, entries);
     return {
       params: { slug },
-      props: { entry, newer, older },
+      props: { entry, traversal, crossRefs },
     };
   });
 }
 
-const { entry, newer, older } = Astro.props;
+const { entry, traversal, crossRefs } = Astro.props;
 const { Content, headings } = await render(entry);
-const slug = entry.id.replace(/\.mdx?$/, '');
-const isoDate = entry.data.pubDate.toISOString().slice(0, 10);
+const slug = entrySlug(entry);
+const isoDate = formatIsoDate(entry.data.pubDate);
+const register = getRegister(entry.data.register);
 
 const commandHeadings: CommandHeading[] = headings.map((heading) => ({
   id: heading.slug,
   label: heading.text,
   level: heading.depth,
 }));
+
+const stripItems = [
+  { label: 'SPECIMEN', value: entry.data.idCode, tone: 'signal' as const },
+  { label: 'REGISTER', value: register.name, tone: register.tone },
+  { label: 'DATE', value: isoDate },
+  {
+    label: 'STATUS',
+    value: entry.data.status,
+    tone: (entry.data.status === 'PUBLISHED' ? 'organic' : 'signal') as 'organic' | 'signal',
+  },
+  { label: 'READ', value: entry.data.readTime },
+];
 ---
 
 <MonolithLayout
@@ -41,29 +66,27 @@ const commandHeadings: CommandHeading[] = headings.map((heading) => ({
   ogImage={`/og/monographs/${slug}.png`}
   ogImageAlt={`${entry.data.idCode} — ${entry.data.title}`}
   publishedTime={entry.data.pubDate.toISOString()}
-  articleSection={entry.data.domain}
-  articleTags={entry.data.tags}
+  articleSection={register.label}
+  articleTags={[register.name, ...entry.data.tags]}
 >
   <div class="ms-grid">
     <div class="ms-span-12">
-      <SpecimenStrip
-        items={[
-          { label: 'SPECIMEN', value: entry.data.idCode, tone: 'signal' },
-          { label: 'DATE', value: isoDate },
-          {
-            label: 'STATUS',
-            value: entry.data.status,
-            tone: entry.data.status === 'PUBLISHED' ? 'organic' : 'signal',
-          },
-          { label: 'READ', value: entry.data.readTime },
-          { label: 'DOMAIN', value: entry.data.domain },
-        ]}
-      />
+      <SpecimenStrip items={stripItems} />
     </div>
 
     <header class="ms-span-8 ms-cell">
       <div class="ms-section-kicker">
-        <a href="/">← ARCHIVE</a> // {entry.data.idCode} // {entry.data.domain}
+        <a href="/">← ARCHIVE</a> // <a href={`/registers/${register.slug}`}>{register.name}</a>
+        {traversal.mode === 'sequence' && (
+          <>
+            {' // '}
+            <a href={`/sequences/${traversal.sequence.slug}`}>
+              {traversal.sequence.entry.data.idCode} · {traversal.currentSlot.label}
+            </a>
+          </>
+        )}
+        {' // '}
+        {entry.data.idCode}
       </div>
       <h1 class="ms-h1">{entry.data.title}</h1>
       <p class="ms-lead">{entry.data.subtitle}</p>
@@ -74,20 +97,80 @@ const commandHeadings: CommandHeading[] = headings.map((heading) => ({
       </ul>
     </header>
 
-    <aside class="ms-span-4 ms-cell ms-cell-right" aria-label="Monograph contents">
-      <div class="ms-section-kicker" data-tone="signal">
-        DOCUMENT INDEX
+    <aside class="ms-span-4 ms-cell ms-cell-right" aria-label="Monograph index and context">
+      <div class="ms-rail-section">
+        <div class="ms-section-kicker" data-tone="signal">
+          DOCUMENT INDEX
+        </div>
+        {headings.length > 0 ? (
+          <ol class="ms-monograph-toc">
+            {headings.map((heading) => (
+              <li>
+                <a href={`#${heading.slug}`}>{heading.text}</a>
+              </li>
+            ))}
+          </ol>
+        ) : (
+          <p class="ms-archive-subtitle">Single-section architectural monograph.</p>
+        )}
       </div>
-      {headings.length > 0 ? (
-        <ol class="ms-monograph-toc">
-          {headings.map((heading) => (
-            <li>
-              <a href={`#${heading.slug}`}>{heading.text}</a>
-            </li>
-          ))}
-        </ol>
-      ) : (
-        <p class="ms-archive-subtitle">Single-section architectural monograph.</p>
+
+      {traversal.mode === 'sequence' && (
+        <div class="ms-rail-section">
+          <div class="ms-section-kicker">
+            SEQUENCE //{' '}
+            <a href={`/sequences/${traversal.sequence.slug}`}>
+              {traversal.sequence.entry.data.idCode}
+            </a>
+          </div>
+          <p class="ms-rail-title">{traversal.sequence.entry.data.title}</p>
+          <ol class="ms-seq-rail-list" aria-label="Sequence manifest">
+            {traversal.sequence.slots.map((slot) => {
+              const isCurrent = slot.order === traversal.currentSlot.order;
+              return (
+                <li
+                  class="ms-seq-rail-item"
+                  data-current={isCurrent ? 'true' : undefined}
+                  data-status={slot.effectiveStatus}
+                >
+                  <span class="ms-seq-rail-part">{slot.label}</span>
+                  {isCurrent ? (
+                    <span class="ms-seq-rail-current" aria-current="page">
+                      {slot.title}
+                    </span>
+                  ) : slot.href ? (
+                    <a class="ms-seq-rail-link" href={slot.href}>
+                      {slot.title}
+                    </a>
+                  ) : (
+                    <span class="ms-seq-rail-muted">
+                      {slot.title} · {slot.effectiveStatus}
+                    </span>
+                  )}
+                </li>
+              );
+            })}
+          </ol>
+        </div>
+      )}
+
+      {crossRefs.length > 0 && (
+        <div class="ms-rail-section">
+          <div class="ms-section-kicker">CROSS-REFERENCES</div>
+          <ul class="ms-crossref-list" aria-label="Cross-referenced monographs">
+            {crossRefs.map((ref) => (
+              <li class="ms-crossref-item">
+                <a class="ms-crossref-link" href={ref.href}>
+                  <span class="ms-crossref-code">
+                    {ref.entry.data.idCode} · {ref.register.name}
+                  </span>
+                  <span class="ms-crossref-title">{ref.entry.data.title}</span>
+                </a>
+                {ref.note && <span class="ms-crossref-note">{ref.note}</span>}
+              </li>
+            ))}
+          </ul>
+        </div>
       )}
     </aside>
 
@@ -97,32 +180,106 @@ const commandHeadings: CommandHeading[] = headings.map((heading) => ({
       </div>
     </article>
 
-    <nav class="ms-span-12 ms-monograph-nav" aria-label="Adjacent monographs">
-      <div class="ms-monograph-nav-cell">
-        <span class="ms-monograph-nav-label">← ARCHIVE / NEWER SPECIMEN</span>
-        {newer ? (
-          <a class="ms-monograph-nav-title" href={`/monographs/${newer.id.replace(/\.mdx?$/, '')}`}>
-            {newer.data.idCode} // {newer.data.title}
-          </a>
-        ) : (
-          <a class="ms-monograph-nav-title" href="/">
-            Return to Monograph Archive
-          </a>
-        )}
-      </div>
+    {traversal.mode === 'sequence' ? (
+      <nav
+        class="ms-span-12 ms-monograph-nav"
+        aria-label={`${traversal.sequence.entry.data.idCode} sequence traversal`}
+      >
+        <div class="ms-monograph-nav-cell">
+          <span class="ms-monograph-nav-label">
+            ← PREVIOUS IN {traversal.sequence.entry.data.idCode}
+          </span>
+          {traversal.prev && traversal.prev.href ? (
+            <>
+              <a class="ms-monograph-nav-title" href={traversal.prev.href}>
+                {traversal.prev.label} // {traversal.prev.title}
+              </a>
+              {traversal.skippedBefore.length > 0 && (
+                <span class="ms-monograph-nav-cue">
+                  SKIPPING UNRELEASED:{' '}
+                  {traversal.skippedBefore.map((s) => `${s.label} (${s.status})`).join(', ')}
+                </span>
+              )}
+            </>
+          ) : (
+            <>
+              <a class="ms-monograph-nav-title" href={`/sequences/${traversal.sequence.slug}`}>
+                {traversal.sequence.entry.data.idCode} // {traversal.sequence.entry.data.title}
+              </a>
+              {traversal.skippedBefore.length > 0 && (
+                <span class="ms-monograph-nav-cue">
+                  EARLIER SLOT {traversal.skippedBefore[0].status}:{' '}
+                  {traversal.skippedBefore[0].label} — {traversal.skippedBefore[0].title}
+                </span>
+              )}
+            </>
+          )}
+        </div>
 
-      <div class="ms-monograph-nav-cell">
-        <span class="ms-monograph-nav-label">NEXT SPECIMEN / LAB →</span>
-        {older ? (
-          <a class="ms-monograph-nav-title" href={`/monographs/${older.id.replace(/\.mdx?$/, '')}`}>
-            {older.data.idCode} // {older.data.title}
-          </a>
-        ) : (
-          <a class="ms-monograph-nav-title" href="/lab">
-            03 / Systems &amp; Code Lab
-          </a>
-        )}
-      </div>
-    </nav>
+        <div class="ms-monograph-nav-cell">
+          <span class="ms-monograph-nav-label">
+            NEXT IN {traversal.sequence.entry.data.idCode} →
+          </span>
+          {traversal.next && traversal.next.href ? (
+            <>
+              <a class="ms-monograph-nav-title" href={traversal.next.href}>
+                {traversal.next.label} // {traversal.next.title}
+              </a>
+              {traversal.skippedAfter.length > 0 && (
+                <span class="ms-monograph-nav-cue">
+                  SKIPPING UNRELEASED:{' '}
+                  {traversal.skippedAfter.map((s) => `${s.label} (${s.status})`).join(', ')}
+                </span>
+              )}
+            </>
+          ) : traversal.skippedAfter.length > 0 ? (
+            <>
+              <span class="ms-monograph-nav-title ms-monograph-nav-unreleased">
+                {traversal.skippedAfter[0].status}: {traversal.skippedAfter[0].label} —{' '}
+                {traversal.skippedAfter[0].title}
+              </span>
+              <a class="ms-monograph-nav-cue-link" href={`/sequences/${traversal.sequence.slug}`}>
+                OPEN {traversal.sequence.entry.data.idCode} MANIFEST →
+              </a>
+            </>
+          ) : (
+            <a class="ms-monograph-nav-title" href={`/sequences/${traversal.sequence.slug}`}>
+              End of {traversal.sequence.entry.data.idCode} — Return to Sequence Manifest
+            </a>
+          )}
+        </div>
+      </nav>
+    ) : (
+      <nav
+        class="ms-span-12 ms-monograph-nav"
+        aria-label={`${traversal.register.name} register traversal`}
+      >
+        <div class="ms-monograph-nav-cell">
+          <span class="ms-monograph-nav-label">← NEWER IN {traversal.register.name}</span>
+          {traversal.prev ? (
+            <a class="ms-monograph-nav-title" href={`/monographs/${traversal.prev.slug}`}>
+              {traversal.prev.entry.data.idCode} // {traversal.prev.entry.data.title}
+            </a>
+          ) : (
+            <a class="ms-monograph-nav-title" href={`/registers/${traversal.register.slug}`}>
+              All {traversal.register.name} Entries ({traversal.register.label})
+            </a>
+          )}
+        </div>
+
+        <div class="ms-monograph-nav-cell">
+          <span class="ms-monograph-nav-label">OLDER IN {traversal.register.name} →</span>
+          {traversal.next ? (
+            <a class="ms-monograph-nav-title" href={`/monographs/${traversal.next.slug}`}>
+              {traversal.next.entry.data.idCode} // {traversal.next.entry.data.title}
+            </a>
+          ) : (
+            <a class="ms-monograph-nav-title" href={`/registers/${traversal.register.slug}`}>
+              Return to {traversal.register.name} Register
+            </a>
+          )}
+        </div>
+      </nav>
+    )}
   </div>
 </MonolithLayout>

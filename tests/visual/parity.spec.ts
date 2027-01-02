@@ -2,7 +2,8 @@ import { expect, test, type Page } from '@playwright/test';
 
 const ROUTES = [
   '/',
-  '/dossier',
+  '/sequences',
+  '/registers/praxis',
   '/lab',
   '/monographs/deterministic-containment',
   '/monographs/entropic-context-decay',
@@ -71,14 +72,60 @@ test.describe('Marrowstone Visual & Behavioral Parity Matrix', () => {
     });
   }
 
-  test('Command Palette opens with Ctrl+K / Meta+K and closes on Escape', async ({ page }) => {
+  test('Dynamic Command Palette opens with Ctrl+K, hydrates Archive/Sequences/Registers/Monographs, omits /dossier, and closes on Escape', async ({
+    page,
+  }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto('/', { waitUntil: 'networkidle' });
     await page.keyboard.press('Control+k');
     const dialog = page.locator('[role="dialog"]');
     await expect(dialog).toBeVisible();
+
+    const text = await dialog.innerText();
+    expect(text).toContain('01 / Archive & Dispatches');
+    expect(text).toContain('02 / Conceptual Sequences');
+    expect(text).toContain('03 / Systems & Code Lab');
+    expect(text).toContain('REGISTER // PRAXIS');
+    expect(text).toContain('MONO-001');
+    expect(text).toContain('MONO-002');
+    expect(text.toLowerCase()).not.toContain('/dossier');
+
     await page.keyboard.press('Escape');
     await expect(dialog).toBeHidden();
+  });
+
+  test('Frontispiece Register filter controls toggle active state and preserve matching entries', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto('/', { waitUntil: 'networkidle' });
+
+    const allBtn = page.locator('[data-register-filter="all"]');
+    const praxisBtn = page.locator('[data-register-filter="praxis"]');
+    await expect(allBtn).toHaveAttribute('aria-pressed', 'true');
+    await expect(praxisBtn).toHaveAttribute('aria-pressed', 'false');
+
+    await praxisBtn.click();
+    await expect(praxisBtn).toHaveAttribute('aria-pressed', 'true');
+    await expect(allBtn).toHaveAttribute('aria-pressed', 'false');
+    await expect(page.locator('.ms-archive-item:visible')).toHaveCount(2);
+
+    await allBtn.click();
+    await expect(allBtn).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator('.ms-archive-item:visible')).toHaveCount(2);
+  });
+
+  test('Monograph cross-references and Register-contained traversal render cleanly without /dossier links', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto('/monographs/deterministic-containment', { waitUntil: 'networkidle' });
+
+    await expect(page.locator('a[href="/dossier"]')).toHaveCount(0);
+    await expect(
+      page.locator('.ms-crossref-list a[href="/monographs/entropic-context-decay"]')
+    ).toHaveCount(1);
+    await expect(page.locator('.ms-monograph-nav')).toContainText('PRAXIS');
   });
 
   test('SpecimenChamber renders canvas and switches cleanly to static SVG fallback plate', async ({
@@ -122,16 +169,31 @@ test.describe('Marrowstone Visual & Behavioral Parity Matrix', () => {
     await expect(activeSlabs).toHaveCount(0);
   });
 
-  test('@media print hides interactive controls on /dossier and monographs', async ({ page }) => {
+  test('@media print hides interactive controls on / and monographs', async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
-    await page.goto('/dossier', { waitUntil: 'networkidle' });
+    await page.goto('/', { waitUntil: 'networkidle' });
     await page.emulateMedia({ media: 'print' });
 
-    const spineActionsDisplay = await page.evaluate(() => {
-      const el = document.querySelector('.ms-spine-actions');
-      return el ? getComputedStyle(el).display : 'none';
+    const homePrintHidden = await page.evaluate(() => {
+      const spine = document.querySelector('.ms-spine-actions');
+      const filter = document.querySelector('.ms-register-filter');
+      return {
+        spine: spine ? getComputedStyle(spine).display : 'none',
+        filter: filter ? getComputedStyle(filter).display : 'none',
+      };
     });
-    expect(spineActionsDisplay).toBe('none');
+    expect(homePrintHidden.spine).toBe('none');
+    expect(homePrintHidden.filter).toBe('none');
+
+    await page.emulateMedia({ media: 'screen' });
+    await page.goto('/monographs/deterministic-containment', { waitUntil: 'networkidle' });
+    await page.emulateMedia({ media: 'print' });
+
+    const monoNavDisplay = await page.evaluate(() => {
+      const nav = document.querySelector('.ms-monograph-nav');
+      return nav ? getComputedStyle(nav).display : 'none';
+    });
+    expect(monoNavDisplay).toBe('none');
   });
 
   test('/curved-triangle/ is isolated: no exits, and its controls never navigate', async ({

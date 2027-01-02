@@ -1,5 +1,5 @@
 ---
-import { getCollection } from 'astro:content';
+import { render } from 'astro:content';
 import {
   DispatchEntry,
   MarginNote,
@@ -8,71 +8,134 @@ import {
 } from '../marrowstone/ui/index.js';
 import GnomonChamber from '../components/GnomonChamber';
 import MonolithLayout from '../layouts/MonolithLayout.astro';
-import { DISPATCH_ENTRIES } from '../data/dispatches';
+import { getRegister } from '../data/registers';
+import {
+  entrySlug,
+  findMonographSequence,
+  formatIsoDate,
+  getActiveRegistersWithCounts,
+  getPublishedDispatches,
+  getPublishedMonographs,
+  getPublishedSequences,
+  resolveAllSequences,
+} from '../lib/archive';
 
-const allMonographs = (await getCollection('monographs')).sort(
-  (a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime()
+const [allMonographs, allSequences, allDispatches] = await Promise.all([
+  getPublishedMonographs(),
+  getPublishedSequences(),
+  getPublishedDispatches(),
+]);
+
+const manifests = resolveAllSequences(allSequences, allMonographs);
+const activeRegisters = getActiveRegistersWithCounts(allMonographs, allDispatches);
+
+const renderedDispatches = await Promise.all(
+  allDispatches.map(async (entry) => {
+    const { Content } = await render(entry);
+    return {
+      entry,
+      Content,
+      register: getRegister(entry.data.register),
+      isoDate: formatIsoDate(entry.data.pubDate),
+    };
+  })
 );
 
 const featured = allMonographs.find((entry) => entry.data.featured) ?? allMonographs[0];
-const featuredSlug = featured.id.replace(/\.mdx?$/, '');
+const featuredSlug = featured ? entrySlug(featured) : null;
+const featuredRegister = featured ? getRegister(featured.data.register) : null;
+const featuredSequence = featured ? findMonographSequence(featured, manifests) : null;
 
 const pageHeadings: CommandHeading[] = [
-  { id: 'featured-monograph', label: `Featured: ${featured.data.title}`, level: 1 },
+  ...(featured
+    ? [{ id: 'featured-monograph', label: `Featured: ${featured.data.title}`, level: 1 }]
+    : []),
   { id: 'monograph-archive', label: 'Monograph Archive', level: 2 },
   { id: 'short-form-dispatches', label: 'Short-Form Dispatches', level: 2 },
 ];
 ---
 
 <MonolithLayout
-  title="Monographs & Dispatches"
-  description="Long-form technical monographs, architectural proofs, and short-form systems engineering dispatches."
+  title="Archive & Dispatches"
+  description="Long-form technical monographs, conceptual sequences, and short-form dispatches organized across orthogonal Registers."
   defaultSurface="daylight"
   currentPath="/"
   headings={pageHeadings}
   ogType="website"
   ogImage="/og/home.png"
-  ogImageAlt="JEXOS — Technical monographs, architectural proofs, and short-form dispatches."
+  ogImageAlt="JEXOS — Technical monographs, conceptual sequences, and short-form dispatches."
 >
   <div class="ms-grid">
     <div class="ms-span-12">
       <SpecimenStrip
         items={[
-          { label: 'ARCHIVE', value: 'MONOGRAPHS & DISPATCHES' },
-          { label: 'MONOGRAPHS', value: `0${allMonographs.length}`, tone: 'organic' },
-          { label: 'DISPATCHES', value: `0${DISPATCH_ENTRIES.length}` },
-          { label: 'SURFACE', value: 'DAYLIGHT DEFAULT' },
+          { label: 'ARCHIVE', value: 'REGISTER × SEQUENCE' },
+          {
+            label: 'MONOGRAPHS',
+            value: String(allMonographs.length).padStart(2, '0'),
+            tone: 'organic',
+          },
+          { label: 'DISPATCHES', value: String(allDispatches.length).padStart(2, '0') },
+          {
+            label: 'REGISTERS',
+            value: `${String(activeRegisters.length).padStart(2, '0')} ACTIVE`,
+          },
         ]}
       />
     </div>
 
-    <section class="ms-span-8 ms-cell" aria-labelledby="featured-monograph">
-      <div class="ms-section-kicker" data-tone="signal">
-        FEATURED MONOGRAPH // {featured.data.idCode} // {featured.data.domain}
-      </div>
-      <h1 id="featured-monograph" class="ms-h1">
-        {featured.data.title}
-      </h1>
-      <p class="ms-lead">{featured.data.subtitle}</p>
+    {featured && featuredSlug && featuredRegister ? (
+      <section class="ms-span-8 ms-cell" aria-labelledby="featured-monograph">
+        <div class="ms-section-kicker" data-tone="signal">
+          FEATURED MONOGRAPH // {featured.data.idCode} //{' '}
+          <a href={`/registers/${featuredRegister.slug}`}>{featuredRegister.name}</a>
+          {featuredSequence && (
+            <>
+              {' // '}
+              <a href={`/sequences/${featuredSequence.manifest.slug}`}>
+                {featuredSequence.manifest.entry.data.idCode} · {featuredSequence.slot.label}
+              </a>
+            </>
+          )}
+        </div>
+        <h1 id="featured-monograph" class="ms-h1">
+          {featured.data.title}
+        </h1>
+        <p class="ms-lead">{featured.data.subtitle}</p>
 
-      <ul class="ms-tag-list" aria-label="Featured monograph topics">
-        {featured.data.tags.map((tag) => (
-          <li class="ms-tag-chip">{tag}</li>
-        ))}
-      </ul>
+        <ul class="ms-tag-list" aria-label="Featured monograph topics">
+          {featured.data.tags.map((tag) => (
+            <li class="ms-tag-chip">{tag}</li>
+          ))}
+        </ul>
 
-      <div class="ms-hero-actions">
-        <a class="ms-btn ms-hero-link-btn" data-active="true" href={`/monographs/${featuredSlug}`}>
-          READ MONOGRAPH ({featured.data.readTime}) →
-        </a>
-        <a class="ms-btn ms-hero-link-btn" href="/dossier">
-          PUBLIC DOSSIER
-        </a>
-        <a class="ms-btn ms-hero-link-btn" href="/lab">
-          SYSTEMS LAB
-        </a>
-      </div>
-    </section>
+        <div class="ms-hero-actions">
+          <a
+            class="ms-btn ms-hero-link-btn"
+            data-active="true"
+            href={`/monographs/${featuredSlug}`}
+          >
+            READ MONOGRAPH ({featured.data.readTime}) →
+          </a>
+          <a class="ms-btn ms-hero-link-btn" href="/sequences">
+            02 / SEQUENCES
+          </a>
+          <a class="ms-btn ms-hero-link-btn" href="/lab">
+            03 / SYSTEMS LAB
+          </a>
+        </div>
+      </section>
+    ) : (
+      <section class="ms-span-8 ms-cell" aria-labelledby="featured-monograph">
+        <div class="ms-section-kicker" data-tone="signal">
+          ARCHIVE // STANDING BY
+        </div>
+        <h1 id="featured-monograph" class="ms-h1">
+          JEXOS Archival Publication
+        </h1>
+        <p class="ms-lead">No monographs have been released to the live register yet.</p>
+      </section>
+    )}
 
     <GnomonChamber
       client:load
@@ -87,8 +150,51 @@ const pageHeadings: CommandHeading[] = [
       <span>
         SECTION 01 // <strong>MONOGRAPH ARCHIVE</strong>
       </span>
-      <span>{allMonographs.length} PUBLISHED SPECIMENS</span>
+      <span data-archive-count>
+        {allMonographs.length} OF {allMonographs.length} PUBLISHED SPECIMENS
+      </span>
     </div>
+
+    {activeRegisters.length > 0 && (
+      <div
+        class="ms-span-12 ms-register-filter"
+        role="toolbar"
+        aria-label="Filter archive by register"
+      >
+        <div class="ms-register-filter-controls">
+          <span class="ms-register-filter-label">REGISTER</span>
+          <button
+            type="button"
+            class="ms-btn"
+            data-register-filter="all"
+            data-active="true"
+            aria-pressed="true"
+          >
+            ALL ({String(allMonographs.length).padStart(2, '0')})
+          </button>
+          {activeRegisters.map((item) => (
+            <button
+              type="button"
+              class="ms-btn"
+              data-register-filter={item.register.slug}
+              data-tone={item.register.tone === 'signal' ? 'signal' : undefined}
+              data-active="false"
+              aria-pressed="false"
+            >
+              {item.register.name} ({String(item.monographCount).padStart(2, '0')})
+            </button>
+          ))}
+        </div>
+
+        <div class="ms-register-ledger-links">
+          {activeRegisters.map((item) => (
+            <a class="ms-register-ledger-link" href={`/registers/${item.register.slug}`}>
+              {item.register.code} · {item.register.name} LEDGER →
+            </a>
+          ))}
+        </div>
+      </div>
+    )}
 
     <section class="ms-span-12 ms-cell-flush" aria-labelledby="monograph-archive">
       <h2 id="monograph-archive" class="ms-sr-only">
@@ -96,10 +202,13 @@ const pageHeadings: CommandHeading[] = [
       </h2>
       <div class="ms-archive-list">
         {allMonographs.map((entry) => {
-          const slug = entry.id.replace(/\.mdx?$/, '');
-          const isoDate = entry.data.pubDate.toISOString().slice(0, 10);
+          const slug = entrySlug(entry);
+          const isoDate = formatIsoDate(entry.data.pubDate);
+          const reg = getRegister(entry.data.register);
+          const seqMatch = findMonographSequence(entry, manifests);
+
           return (
-            <article class="ms-archive-item">
+            <article class="ms-archive-item" data-register={entry.data.register}>
               <div class="ms-archive-meta">
                 <span class="ms-archive-code">{entry.data.idCode}</span>
                 <time datetime={isoDate}>{isoDate}</time>
@@ -113,6 +222,21 @@ const pageHeadings: CommandHeading[] = [
               </div>
 
               <div class="ms-archive-main">
+                <div class="ms-archive-badges">
+                  <a
+                    class="ms-badge ms-badge-link"
+                    data-tone={reg.tone}
+                    href={`/registers/${reg.slug}`}
+                  >
+                    {reg.name} · {reg.label}
+                  </a>
+                  {seqMatch && (
+                    <a class="ms-badge ms-badge-link" href={`/sequences/${seqMatch.manifest.slug}`}>
+                      {seqMatch.manifest.entry.data.idCode} · {seqMatch.slot.label}
+                    </a>
+                  )}
+                </div>
+
                 <h3 class="ms-archive-title">
                   <a href={`/monographs/${slug}`}>{entry.data.title}</a>
                 </h3>
@@ -139,7 +263,7 @@ const pageHeadings: CommandHeading[] = [
       <span>
         SECTION 02 // <strong>SHORT-FORM DISPATCHES</strong>
       </span>
-      <span>FIELD LOGS &amp; ARCHITECTURE NOTES</span>
+      <span>FIELD LOGS &amp; REGISTER NOTES</span>
     </div>
 
     <section class="ms-span-8 ms-cell" aria-labelledby="short-form-dispatches">
@@ -147,33 +271,92 @@ const pageHeadings: CommandHeading[] = [
         Short-Form Dispatches
       </h2>
       <p class="ms-lead">
-        Brief operational notes recorded between full-length architectural monographs.
+        Brief operational and epistemic notes recorded between full-length monographs.
       </p>
 
       <div class="ms-dispatch-list ms-dispatch-band">
-        {DISPATCH_ENTRIES.map((dispatch) => (
-          <DispatchEntry
-            id={dispatch.id}
-            date={dispatch.date}
-            tags={dispatch.tags}
-            title={dispatch.title}
-            href={dispatch.href}
-          >
-            <p>{dispatch.body}</p>
-          </DispatchEntry>
+        {renderedDispatches.map(({ entry, Content, register, isoDate }) => (
+          <div class="ms-dispatch-slot" data-register={entry.data.register}>
+            <DispatchEntry
+              id={entry.data.idCode}
+              date={isoDate}
+              tags={[register.name, ...entry.data.tags]}
+              title={entry.data.title}
+              href={entry.data.href}
+            >
+              <Content />
+            </DispatchEntry>
+          </div>
         ))}
       </div>
+      <p class="ms-empty-inline" data-dispatch-empty hidden>
+        No published dispatches in this register yet.
+      </p>
     </section>
 
     <aside class="ms-span-4 ms-cell ms-cell-right">
       <MarginNote client:load id="01">
         Press <strong>⌘K</strong> (or <strong>Ctrl+K</strong>) anywhere to jump across monographs,
-        headings, dossier sections, or switch between Daylight and Subterranean surfaces.
+        conceptual sequences, active registers, headings, or switch between Daylight and
+        Subterranean surfaces.
       </MarginNote>
       <MarginNote client:load id="02">
-        All monographs syndicate automatically to <a href="/rss.xml">/rss.xml</a> with clean
-        canonical permalinks and archival static fallback notices for interactive diagrams.
+        All monographs live at flat immutable permalinks and syndicate automatically to{' '}
+        <a href="/rss.xml">/rss.xml</a> with Register tags and archival static fallback notices.
       </MarginNote>
     </aside>
   </div>
 </MonolithLayout>
+
+<script>
+  (() => {
+    const buttons = Array.from(
+      document.querySelectorAll<HTMLButtonElement>('[data-register-filter]')
+    );
+    const monographRows = Array.from(
+      document.querySelectorAll<HTMLElement>('.ms-archive-item[data-register]')
+    );
+    const dispatchSlots = Array.from(
+      document.querySelectorAll<HTMLElement>('.ms-dispatch-slot[data-register]')
+    );
+    const countEl = document.querySelector<HTMLElement>('[data-archive-count]');
+    const emptyDispatchEl = document.querySelector<HTMLElement>('[data-dispatch-empty]');
+
+    if (buttons.length === 0) return;
+
+    function applyFilter(selected: string) {
+      for (const btn of buttons) {
+        const active = btn.dataset.registerFilter === selected;
+        btn.dataset.active = active ? 'true' : 'false';
+        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+      }
+
+      let visibleMonographs = 0;
+      for (const row of monographRows) {
+        const matches = selected === 'all' || row.dataset.register === selected;
+        row.hidden = !matches;
+        if (matches) visibleMonographs += 1;
+      }
+
+      let visibleDispatches = 0;
+      for (const slot of dispatchSlots) {
+        const matches = selected === 'all' || slot.dataset.register === selected;
+        slot.hidden = !matches;
+        if (matches) visibleDispatches += 1;
+      }
+
+      if (countEl) {
+        countEl.textContent = `${visibleMonographs} OF ${monographRows.length} PUBLISHED SPECIMENS`;
+      }
+      if (emptyDispatchEl) {
+        emptyDispatchEl.hidden = visibleDispatches > 0;
+      }
+    }
+
+    for (const btn of buttons) {
+      btn.addEventListener('click', () => {
+        applyFilter(btn.dataset.registerFilter ?? 'all');
+      });
+    }
+  })();
+</script>

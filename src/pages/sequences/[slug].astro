@@ -1,0 +1,211 @@
+---
+import { SpecimenStrip, type CommandHeading } from '../../marrowstone/ui/index.js';
+import MonolithLayout from '../../layouts/MonolithLayout.astro';
+import {
+  formatIsoDate,
+  getActiveRegistersWithCounts,
+  getPublishedDispatches,
+  getPublishedMonographs,
+  getPublishedSequences,
+  isRegisterSurfaced,
+  resolveSequenceManifest,
+} from '../../lib/archive';
+
+export async function getStaticPaths() {
+  const [sequences, monographs, dispatches] = await Promise.all([
+    getPublishedSequences(),
+    getPublishedMonographs(),
+    getPublishedDispatches(),
+  ]);
+
+  if (sequences.length === 0) {
+    return [];
+  }
+
+  const activeRegisters = getActiveRegistersWithCounts(monographs, dispatches);
+
+  return sequences.map((seq) => {
+    const manifest = resolveSequenceManifest(seq, monographs);
+    return {
+      params: { slug: manifest.slug },
+      props: { manifest, activeRegisters },
+    };
+  });
+}
+
+const { manifest, activeRegisters } = Astro.props;
+const { entry } = manifest;
+
+const pageHeadings: CommandHeading[] = [
+  { id: 'sequence-title', label: `${entry.data.idCode} — ${entry.data.title}`, level: 1 },
+  { id: 'sequence-manifest', label: 'Declared Slot Manifest', level: 2 },
+];
+---
+
+<MonolithLayout
+  title={`${entry.data.idCode} — ${entry.data.title}`}
+  description={entry.data.subtitle}
+  defaultSurface="daylight"
+  currentPath={`/sequences/${manifest.slug}`}
+  headings={pageHeadings}
+  ogType="website"
+  ogImage="/og/sequences.png"
+  ogImageAlt={`${entry.data.idCode} — ${entry.data.title}`}
+>
+  <div class="ms-grid">
+    <div class="ms-span-12">
+      <SpecimenStrip
+        items={[
+          { label: 'SEQUENCE', value: entry.data.idCode, tone: 'signal' },
+          {
+            label: 'STATUS',
+            value: entry.data.status,
+            tone: entry.data.status === 'COMPLETE' ? 'organic' : 'signal',
+          },
+          {
+            label: 'RELEASED',
+            value: `${String(manifest.publishedCount).padStart(2, '0')} / ${String(manifest.totalSlots).padStart(2, '0')}`,
+          },
+          {
+            label: 'REGISTERS',
+            value: manifest.registers.map((r) => r.name).join(' · '),
+          },
+        ]}
+      />
+    </div>
+
+    <header class="ms-span-8 ms-cell">
+      <div class="ms-section-kicker" data-tone="signal">
+        <a href="/sequences">← SEQUENCES</a> // {entry.data.idCode}
+      </div>
+      <h1 id="sequence-title" class="ms-h1">
+        {entry.data.title}
+      </h1>
+      <p class="ms-lead">{entry.data.subtitle}</p>
+      <p class="ms-sequence-abstract">{entry.data.abstract}</p>
+    </header>
+
+    <aside class="ms-span-4 ms-cell ms-cell-right" aria-label="Sequence metadata">
+      <div class="ms-rail-section">
+        <div class="ms-section-kicker" data-tone="signal">
+          REGISTERS TRAVERSED
+        </div>
+        <div class="ms-archive-badges">
+          {manifest.registers.map((reg) =>
+            isRegisterSurfaced(reg.slug, activeRegisters) ? (
+              <a
+                class="ms-badge ms-badge-link"
+                data-tone={reg.tone}
+                href={`/registers/${reg.slug}`}
+              >
+                {reg.code} · {reg.name}
+              </a>
+            ) : (
+              <span class="ms-badge" data-tone={reg.tone}>
+                {reg.code} · {reg.name}
+              </span>
+            )
+          )}
+        </div>
+      </div>
+
+      <div class="ms-rail-section">
+        <div class="ms-section-kicker">CONTAINMENT RULE</div>
+        <p class="ms-rail-note">
+          Parts are indexed in logical slot order regardless of publication date. Unreleased slots
+          remain declared placeholders until published.
+        </p>
+      </div>
+    </aside>
+
+    <div class="ms-span-12 ms-section-bar">
+      <span>
+        SECTION 01 // <strong>DECLARED SLOT MANIFEST</strong>
+      </span>
+      <span>
+        {manifest.publishedCount} PUBLISHED · {manifest.totalSlots - manifest.publishedCount}{' '}
+        UNRELEASED
+      </span>
+    </div>
+
+    <section class="ms-span-12 ms-cell-flush" aria-labelledby="sequence-manifest">
+      <h2 id="sequence-manifest" class="ms-sr-only">
+        Declared Slot Manifest
+      </h2>
+      <ol class="ms-slot-list">
+        {manifest.slots.map((slot) => (
+          <li class="ms-slot-row" data-status={slot.effectiveStatus}>
+            <div class="ms-archive-meta">
+              <span class="ms-archive-code">{slot.label}</span>
+              <span>SLOT {String(slot.order).padStart(2, '0')}</span>
+              <span
+                class="ms-badge"
+                data-tone={
+                  slot.effectiveStatus === 'PUBLISHED'
+                    ? 'organic'
+                    : slot.effectiveStatus === 'FORTHCOMING'
+                      ? 'signal'
+                      : undefined
+                }
+              >
+                {slot.effectiveStatus}
+              </span>
+            </div>
+
+            <div class="ms-archive-main">
+              <div class="ms-archive-badges">
+                {isRegisterSurfaced(slot.register.slug, activeRegisters) ? (
+                  <a
+                    class="ms-badge ms-badge-link"
+                    data-tone={slot.register.tone}
+                    href={`/registers/${slot.register.slug}`}
+                  >
+                    {slot.register.name}
+                  </a>
+                ) : (
+                  <span class="ms-badge" data-tone={slot.register.tone}>
+                    {slot.register.name}
+                  </span>
+                )}
+                {slot.monograph && (
+                  <span class="ms-badge">
+                    {slot.monograph.data.idCode} · {formatIsoDate(slot.monograph.data.pubDate)} ·{' '}
+                    {slot.monograph.data.readTime}
+                  </span>
+                )}
+              </div>
+
+              {slot.href && slot.monograph ? (
+                <>
+                  <h3 class="ms-archive-title">
+                    <a href={slot.href}>{slot.title}</a>
+                  </h3>
+                  <p class="ms-archive-subtitle">{slot.monograph.data.subtitle}</p>
+                </>
+              ) : (
+                <>
+                  <h3 class="ms-archive-title ms-slot-title-unreleased">{slot.title}</h3>
+                  <p class="ms-archive-subtitle">
+                    {slot.effectiveStatus === 'FORTHCOMING'
+                      ? 'Forthcoming specimen declared in this sequence manifest; not yet published.'
+                      : 'Planned sequence slot reserved for future publication.'}
+                  </p>
+                </>
+              )}
+            </div>
+
+            <div class="ms-archive-cta">
+              {slot.href ? (
+                <a class="ms-btn ms-hero-link-btn" href={slot.href}>
+                  OPEN SPECIMEN →
+                </a>
+              ) : (
+                <span class="ms-slot-pending-tag">{slot.effectiveStatus}</span>
+              )}
+            </div>
+          </li>
+        ))}
+      </ol>
+    </section>
+  </div>
+</MonolithLayout>
