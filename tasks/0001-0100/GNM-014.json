@@ -110,11 +110,17 @@
       "evidence": "pnpm typecheck, pnpm build (6 pages + rss.xml), OG sequences.png present / dossier.png absent, pnpm format:check, pnpm ms-audit (0 blockers), pnpm verify:integrity (0 errors), and pnpm harness:check (16/16 pass) all exited 0",
       "at": "2027-01-02T03:02:05.336Z",
       "actor": "cli"
+    },
+    {
+      "dwId": "DW-3",
+      "evidence": "pnpm verify:visual passed 22/22 Playwright parity tests across /, /sequences, /registers/praxis, /lab, monographs, dynamic Cmd+K, Register filters, @media print, /rss.xml, and /curved-triangle/ isolation",
+      "at": "2027-01-02T03:02:06.127Z",
+      "actor": "cli"
     }
   ],
   "deployEvidence": [],
   "createdAt": "2027-01-01T13:52:06.675Z",
-  "updatedAt": "2027-01-02T03:02:05.336Z",
+  "updatedAt": "2027-01-02T03:02:06.127Z",
   "history": [
     {
       "at": "2027-01-01T13:52:06.675Z",
@@ -155,6 +161,12 @@
       "at": "2027-01-02T03:02:05.336Z",
       "op": "prove",
       "note": "DW-2: pnpm typecheck, pnpm build (6 pages + rss.xml), OG sequences.png present / dossier.png absent, pnpm format:check, pnpm ms-audit (0 blockers), pnpm verify:integrity (0 errors), and pnpm harness:check (16/16 pass) all exited 0",
+      "actor": "cli"
+    },
+    {
+      "at": "2027-01-02T03:02:06.127Z",
+      "op": "prove",
+      "note": "DW-3: pnpm verify:visual passed 22/22 Playwright parity tests across /, /sequences, /registers/praxis, /lab, monographs, dynamic Cmd+K, Register filters, @media print, /rss.xml, and /curved-triangle/ isolation",
       "actor": "cli"
     }
   ],
