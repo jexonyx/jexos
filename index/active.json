@@ -34,20 +34,6 @@
     "updatedAt": "2027-01-01T12:29:04.878Z"
   },
   {
-    "id": "GNM-014",
-    "title": "Refactor site architecture to Register x Sequence archival model and remove /dossier",
-    "type": "ui",
-    "status": "deployed",
-    "surface": "marrowstone-ui",
-    "priority": 1,
-    "dependsOn": [],
-    "preMergeCount": 5,
-    "postDeployCount": 1,
-    "bucket": "0001-0100",
-    "path": "tasks/0001-0100/GNM-014.json",
-    "updatedAt": "2027-01-02T03:07:33.719Z"
-  },
-  {
     "id": "GNM-015",
     "title": "Archive bootstrap content and launch SEQ-01 with MONO-001 (The Medium Fallacy)",
     "type": "monograph",

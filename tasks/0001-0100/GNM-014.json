@@ -3,7 +3,7 @@
   "id": "GNM-014",
   "title": "Refactor site architecture to Register x Sequence archival model and remove /dossier",
   "type": "ui",
-  "status": "deployed",
+  "status": "done",
   "surface": "marrowstone-ui",
   "priority": 1,
   "scope": [
@@ -147,7 +147,7 @@
     }
   ],
   "createdAt": "2027-01-01T13:52:06.675Z",
-  "updatedAt": "2027-01-02T03:07:33.719Z",
+  "updatedAt": "2027-01-02T03:08:00.955Z",
   "history": [
     {
       "at": "2027-01-01T13:52:06.675Z",
@@ -225,6 +225,13 @@
       "at": "2027-01-02T03:07:33.719Z",
       "op": "prove",
       "note": "DW-6: PR #4 merged (2527ae64), release.yml succeeded (run 53239746907), and local verify:live PASS (7 routes + /rss.xml + 5 OG cards @ https://jexos.io)",
+      "actor": "cli"
+    },
+    {
+      "at": "2027-01-02T03:08:00.955Z",
+      "op": "transition",
+      "from": "deployed",
+      "to": "done",
       "actor": "cli"
     }
   ],

@@ -97,5 +97,14 @@
     "surface": "editorial",
     "closedAt": "2027-01-02T02:48:24.617Z",
     "path": "tasks/0001-0100/GNM-013.json"
+  },
+  {
+    "id": "GNM-014",
+    "title": "Refactor site architecture to Register x Sequence archival model and remove /dossier",
+    "type": "ui",
+    "status": "done",
+    "surface": "marrowstone-ui",
+    "closedAt": "2027-01-02T03:08:00.955Z",
+    "path": "tasks/0001-0100/GNM-014.json"
   }
 ]
