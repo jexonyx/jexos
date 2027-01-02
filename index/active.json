@@ -34,31 +34,6 @@
     "updatedAt": "2027-01-01T12:29:04.878Z"
   },
   {
-    "id": "GNM-012",
-    "title": "Publish MONO-003 (SEQ-01 Part III: The Prior as a Leak Specification)",
-    "type": "monograph",
-    "status": "ready",
-    "surface": "editorial",
-    "priority": 2,
-    "dependsOn": [
-      {
-        "id": "GNM-010",
-        "kind": "blocks",
-        "reason": "Part II (LOGOS) must precede Part III in the SEQ-01 release sequence"
-      },
-      {
-        "id": "GNM-011",
-        "kind": "blocks",
-        "reason": "MONO-003 embeds EpistemicBoundaryChamber built in GNM-011"
-      }
-    ],
-    "preMergeCount": 5,
-    "postDeployCount": 1,
-    "bucket": "0001-0100",
-    "path": "tasks/0001-0100/GNM-012.json",
-    "updatedAt": "2027-01-01T13:51:46.759Z"
-  },
-  {
     "id": "GNM-013",
     "title": "Publish MONO-004 (SEQ-01 Part IV: The M-Open Wall) and complete SEQ-01",
     "type": "monograph",

@@ -79,5 +79,14 @@
     "surface": "specimen",
     "closedAt": "2027-01-02T02:48:22.361Z",
     "path": "tasks/0001-0100/GNM-011.json"
+  },
+  {
+    "id": "GNM-012",
+    "title": "Publish MONO-003 (SEQ-01 Part III: The Prior as a Leak Specification)",
+    "type": "monograph",
+    "status": "canceled",
+    "surface": "editorial",
+    "closedAt": "2027-01-02T02:48:23.533Z",
+    "path": "tasks/0001-0100/GNM-012.json"
   }
 ]

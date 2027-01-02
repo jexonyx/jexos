@@ -3,7 +3,7 @@
   "id": "GNM-012",
   "title": "Publish MONO-003 (SEQ-01 Part III: The Prior as a Leak Specification)",
   "type": "monograph",
-  "status": "ready",
+  "status": "canceled",
   "surface": "editorial",
   "priority": 2,
   "scope": [
@@ -91,7 +91,7 @@
   "proofs": [],
   "deployEvidence": [],
   "createdAt": "2027-01-01T13:51:36.654Z",
-  "updatedAt": "2027-01-01T13:51:46.759Z",
+  "updatedAt": "2027-01-02T02:48:23.533Z",
   "history": [
     {
       "at": "2027-01-01T13:51:36.654Z",
@@ -109,6 +109,13 @@
       "at": "2027-01-01T13:51:46.759Z",
       "op": "link",
       "note": "GNM-011 blocks GNM-012: MONO-003 embeds EpistemicBoundaryChamber built in GNM-011",
+      "actor": "cli"
+    },
+    {
+      "at": "2027-01-02T02:48:23.533Z",
+      "op": "transition",
+      "from": "ready",
+      "to": "canceled",
       "actor": "cli"
     }
   ]
