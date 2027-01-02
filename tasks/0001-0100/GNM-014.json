@@ -128,6 +128,12 @@
       "evidence": "editorial-red-pen subagent returned APPROVED across Register labels/glosses, migrated MDX dispatches, and site/RSS/OG microcopy",
       "at": "2027-01-02T03:02:07.685Z",
       "actor": "cli"
+    },
+    {
+      "dwId": "DW-6",
+      "evidence": "PR #4 merged (2527ae64), release.yml succeeded (run 53239746907), and local verify:live PASS (7 routes + /rss.xml + 5 OG cards @ https://jexos.io)",
+      "at": "2027-01-02T03:07:33.719Z",
+      "actor": "cli"
     }
   ],
   "deployEvidence": [
@@ -141,7 +147,7 @@
     }
   ],
   "createdAt": "2027-01-01T13:52:06.675Z",
-  "updatedAt": "2027-01-02T03:06:42.961Z",
+  "updatedAt": "2027-01-02T03:07:33.719Z",
   "history": [
     {
       "at": "2027-01-01T13:52:06.675Z",
@@ -214,6 +220,12 @@
       "op": "record-deploy",
       "note": "refs @ 2527ae64: Deployed prebuilt assets to https://jexos.io (awaiting local verify:live)",
       "actor": "release-ci"
+    },
+    {
+      "at": "2027-01-02T03:07:33.719Z",
+      "op": "prove",
+      "note": "DW-6: PR #4 merged (2527ae64), release.yml succeeded (run 53239746907), and local verify:live PASS (7 routes + /rss.xml + 5 OG cards @ https://jexos.io)",
+      "actor": "cli"
     }
   ],
   "review": {

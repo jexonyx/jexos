@@ -6,7 +6,7 @@
 
 | ID | Status | Pri | Type | Surface | Title | DW Proofs | Dependencies |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| GNM-014 | deployed | P1 | ui | marrowstone-ui | Refactor site architecture to Register x Sequence archival model and remove /dossier | 5/6 | — |
+| GNM-014 | deployed | P1 | ui | marrowstone-ui | Refactor site architecture to Register x Sequence archival model and remove /dossier | 6/6 | — |
 | GNM-015 | ready | P1 | monograph | editorial | Archive bootstrap content and launch SEQ-01 with MONO-001 (The Medium Fallacy) | 0/6 | blocks:GNM-014 |
 | GNM-006 | in_progress | P2 | harness | harness | Isolate gnomon implementation sessions into dedicated git worktrees | 0/3 | — |
 | GNM-016 | ready | P2 | monograph | editorial | Publish MONO-002 (SEQ-01 Part II: Signal Abstraction and the Epistemic Router) | 0/6 | blocks:GNM-015 |
