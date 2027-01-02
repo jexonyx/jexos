@@ -104,11 +104,17 @@
       "evidence": "Verified src/pages/dossier.astro removed, zero href=\"/dossier\" in src/ or public/rss.xsl, and registers.ts, archive.ts, sequences/, registers/ routes created",
       "at": "2027-01-02T03:02:04.532Z",
       "actor": "cli"
+    },
+    {
+      "dwId": "DW-2",
+      "evidence": "pnpm typecheck, pnpm build (6 pages + rss.xml), OG sequences.png present / dossier.png absent, pnpm format:check, pnpm ms-audit (0 blockers), pnpm verify:integrity (0 errors), and pnpm harness:check (16/16 pass) all exited 0",
+      "at": "2027-01-02T03:02:05.336Z",
+      "actor": "cli"
     }
   ],
   "deployEvidence": [],
   "createdAt": "2027-01-01T13:52:06.675Z",
-  "updatedAt": "2027-01-02T03:02:04.532Z",
+  "updatedAt": "2027-01-02T03:02:05.336Z",
   "history": [
     {
       "at": "2027-01-01T13:52:06.675Z",
@@ -143,6 +149,12 @@
       "at": "2027-01-02T03:02:04.532Z",
       "op": "prove",
       "note": "DW-1: Verified src/pages/dossier.astro removed, zero href=\"/dossier\" in src/ or public/rss.xsl, and registers.ts, archive.ts, sequences/, registers/ routes created",
+      "actor": "cli"
+    },
+    {
+      "at": "2027-01-02T03:02:05.336Z",
+      "op": "prove",
+      "note": "DW-2: pnpm typecheck, pnpm build (6 pages + rss.xml), OG sequences.png present / dossier.png absent, pnpm format:check, pnpm ms-audit (0 blockers), pnpm verify:integrity (0 errors), and pnpm harness:check (16/16 pass) all exited 0",
       "actor": "cli"
     }
   ],
