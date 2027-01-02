@@ -512,8 +512,8 @@
         <footer class="ms-footer">
           <span>JEXOS // MARROWSTONE SPEC V2.0 // SYNDICATION LAYER</span>
           <div class="ms-footer-links">
-            <a href="/">01 / MONOGRAPHS</a>
-            <a href="/dossier">02 / DOSSIER</a>
+            <a href="/">01 / ARCHIVE</a>
+            <a href="/sequences">02 / SEQUENCES</a>
             <a href="/lab">03 / LAB</a>
           </div>
         </footer>

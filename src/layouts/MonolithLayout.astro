@@ -7,6 +7,7 @@ import { SURFACE_PALETTES } from '../marrowstone/tokens/index.js';
 import type { CommandHeading, SurfaceMode } from '../marrowstone/ui/index.js';
 import GnomonMark from '../components/GnomonMark';
 import SiteChrome from '../components/SiteChrome';
+import { getSiteCommandRoutes } from '../lib/archive';
 
 interface Props {
   title: string;
@@ -25,7 +26,7 @@ interface Props {
 
 const {
   title,
-  description = 'Technical monographs, public dossier, and interactive systems lab built on the Marrowstone v2.0 architecture.',
+  description = 'Technical monographs, conceptual sequences, and an interactive systems lab built on the Marrowstone v2.0 architecture.',
   defaultSurface = 'daylight',
   currentPath = '/',
   headings = [],
@@ -42,6 +43,7 @@ const siteOrigin = Astro.site ?? new URL('https://jexos.io');
 const canonicalUrl = new URL(currentPath, siteOrigin).toString();
 const ogImageUrl = new URL(ogImage, siteOrigin).toString();
 const pageTitle = `${title} — JEXOS`;
+const routeActions = await getSiteCommandRoutes();
 ---
 
 <!doctype html>
@@ -155,6 +157,7 @@ const pageTitle = `${title} — JEXOS`;
       currentPath={currentPath}
       defaultSurface={defaultSurface}
       headings={headings}
+      routeActions={routeActions}
     />
 
     <main>
@@ -167,8 +170,8 @@ const pageTitle = `${title} — JEXOS`;
         <span>JEXOS // MARROWSTONE SPEC V2.0 // ARCHIVAL SYSTEMS MONOLITH</span>
       </span>
       <div class="ms-site-footer-links">
-        <a href="/">01 / MONOGRAPHS</a>
-        <a href="/dossier">02 / DOSSIER</a>
+        <a href="/">01 / ARCHIVE</a>
+        <a href="/sequences">02 / SEQUENCES</a>
         <a href="/lab">03 / LAB</a>
         <a href="/rss.xml">RSS FEED</a>
       </div>

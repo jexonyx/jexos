@@ -421,32 +421,32 @@ function main() {
       {
         out: path.join(OG_DIR, 'default.png'),
         kicker: 'ARCHIVE // JEXOS.IO',
-        title: 'Monographs, Dossier & Systems Lab',
+        title: 'Archive, Sequences & Systems Lab',
         subtitle:
-          'Long-form technical monographs, architectural proofs, and short-form systems engineering dispatches.',
-        metaStrip: 'ARCHIVE // MONOGRAPHS & DISPATCHES',
+          'Long-form technical monographs, conceptual sequences, and short-form dispatches across orthogonal Registers.',
+        metaStrip: 'ARCHIVE // REGISTER × SEQUENCE',
         routeLabel: 'jexos.io/',
-        tags: ['APPLIED AI', 'CONTAINMENT', 'SYSTEMS'],
+        tags: ['ARCHIVE', 'SEQUENCES', 'SYSTEMS'],
       },
       {
         out: path.join(OG_DIR, 'home.png'),
-        kicker: '01 / MONOGRAPHS & DISPATCHES',
+        kicker: '01 / ARCHIVE & DISPATCHES',
         title: 'Technical Monographs & Field Dispatches',
         subtitle:
-          'Long-form technical monographs, interactive containment specimens, and operational systems notes.',
+          'Long-form technical monographs, interactive specimens, and field notes organized by Register and Sequence.',
         metaStrip: 'SECTION 01 // ARCHIVE INDEX',
         routeLabel: 'jexos.io/',
-        tags: ['MONOGRAPHS', 'DISPATCHES', 'SPECIMENS'],
+        tags: ['MONOGRAPHS', 'DISPATCHES', 'REGISTERS'],
       },
       {
-        out: path.join(OG_DIR, 'dossier.png'),
-        kicker: '02 / PUBLIC DOSSIER // REV 2026.12',
-        title: 'Jex Fatin — Executive Engineering Dossier',
+        out: path.join(OG_DIR, 'sequences.png'),
+        kicker: '02 / CONCEPTUAL SEQUENCES',
+        title: 'Conceptual Sequences & Reading Arcs',
         subtitle:
-          'Engineering leadership career ledger and reference architectures for applied AI in regulated production.',
-        metaStrip: 'SECTION 02 // CAREER LEDGER',
-        routeLabel: 'jexos.io/dossier',
-        tags: ['APPLIED AI', 'ARCHITECTURE', 'LEADERSHIP'],
+          'Ordered multi-part monographs traversing Registers with strict reading-flow containment.',
+        metaStrip: 'SECTION 02 // SEQUENCE LEDGER',
+        routeLabel: 'jexos.io/sequences',
+        tags: ['SEQUENCES', 'REGISTERS', 'SPECIMENS'],
       },
       {
         out: path.join(OG_DIR, 'lab.png'),
@@ -470,9 +470,10 @@ function main() {
         const slug = file.replace(/\.(md|mdx)$/, '');
         const fm = parseFrontmatter(fs.readFileSync(path.join(MONOGRAPHS_DIR, file), 'utf8'));
         if (fm.status === 'DRAFT') continue;
+        const domainOrRegister = (fm.domain ?? fm.register ?? 'ARCHIVE').toUpperCase();
         cards.push({
           out: path.join(OG_MONOGRAPHS_DIR, `${slug}.png`),
-          kicker: `${fm.idCode ?? 'MONO'} // ${fm.domain ?? 'SYSTEMS ARCHITECTURE'}`,
+          kicker: `${fm.idCode ?? 'MONO'} // ${domainOrRegister}`,
           title: fm.title ?? slug,
           subtitle: fm.subtitle ?? '',
           metaStrip: `SPECIMEN ${fm.idCode ?? ''} // ${fm.readTime ?? '6 MIN'} READ`,

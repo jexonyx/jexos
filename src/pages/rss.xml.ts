@@ -1,26 +1,29 @@
 import rss from '@astrojs/rss';
-import { getCollection } from 'astro:content';
 import type { APIContext } from 'astro';
+import { getRegister } from '../data/registers';
+import { entrySlug, getPublishedMonographs } from '../lib/archive';
 
 export async function GET(context: APIContext) {
-  const monographs = (await getCollection('monographs'))
-    .filter((post) => post.data.status !== 'DRAFT')
-    .sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime());
+  const monographs = (await getPublishedMonographs()).filter(
+    (post) => post.data.status !== 'DRAFT'
+  );
 
   return rss({
     title: 'JEXOS — Monographs',
     description:
-      'Long-form technical and philosophical monographs on AI stewardship, deterministic containment, and systems architecture.',
+      'Long-form technical and epistemic monographs organized across orthogonal Registers and Sequences.',
     site: context.site ?? 'https://jexos.io',
     stylesheet: '/rss.xsl',
     items: monographs.map((post) => {
-      const slug = post.id.replace(/\.mdx?$/, '');
+      const slug = entrySlug(post);
+      const register = getRegister(post.data.register);
+      const categories = Array.from(new Set([register.name, ...post.data.tags]));
       return {
         title: `${post.data.idCode} — ${post.data.title}`,
         pubDate: post.data.pubDate,
-        description: `${post.data.subtitle} [Static fallback note: ${post.data.interactiveFallbackNote}]`,
+        description: `${post.data.subtitle} [Register: ${register.name} (${register.label})] [Static fallback note: ${post.data.interactiveFallbackNote}]`,
         link: `/monographs/${slug}/`,
-        categories: post.data.tags,
+        categories,
       };
     }),
   });

@@ -1,26 +1,66 @@
 #!/usr/bin/env node
 // scripts/verify-live.mjs
-// Post-deploy live verification probe run by `.github/workflows/release.yml` (and `pnpm gnomon live`).
-// Verifies HTTP 200 across core routes & published monographs, live privacy/bot headers,
-// RSS XML validity, and OG image delivery under a permitted messenger preview User-Agent.
+// Post-deploy live verification probe run locally via `gnomon-watch-release` (and `pnpm verify:live`).
+// Verifies HTTP 200 across core routes, active registers, published sequences & monographs,
+// live privacy/bot headers, RSS XML validity, and OG image delivery under a permitted preview UA.
 
-import { readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
+
+const ACTIVE_REGISTERS = new Set(['praxis', 'logos']);
 
 function parseArg(name, fallback) {
   const idx = process.argv.indexOf(name);
   return idx >= 0 && process.argv[idx + 1] ? process.argv[idx + 1] : fallback;
 }
 
-function discoverPublishedMonographSlugs(repoRoot) {
+function extractFrontmatterField(raw, key) {
+  const m = raw.match(new RegExp(`^${key}:\\s*["']?([^"'\\r\\n]+)["']?`, 'm'));
+  return m ? m[1].trim() : null;
+}
+
+function discoverPublishedMonographs(repoRoot) {
   const dir = path.resolve(repoRoot, 'src/content/monographs');
-  const slugs = [];
+  if (!existsSync(dir)) return [];
+  const items = [];
   for (const file of readdirSync(dir)
     .filter((f) => /\.(md|mdx)$/.test(f))
     .sort()) {
     const raw = readFileSync(path.join(dir, file), 'utf8');
-    if (/^status:\s*["']?DRAFT["']?/m.test(raw)) continue;
-    slugs.push(file.replace(/\.(md|mdx)$/, ''));
+    if (extractFrontmatterField(raw, 'status') === 'DRAFT') continue;
+    items.push({
+      slug: file.replace(/\.(md|mdx)$/, ''),
+      register: extractFrontmatterField(raw, 'register'),
+    });
+  }
+  return items;
+}
+
+function discoverPublishedDispatchRegisters(repoRoot) {
+  const dir = path.resolve(repoRoot, 'src/content/dispatches');
+  if (!existsSync(dir)) return [];
+  const registers = [];
+  for (const file of readdirSync(dir)
+    .filter((f) => /\.(md|mdx)$/.test(f))
+    .sort()) {
+    const raw = readFileSync(path.join(dir, file), 'utf8');
+    if (extractFrontmatterField(raw, 'status') === 'DRAFT') continue;
+    const reg = extractFrontmatterField(raw, 'register');
+    if (reg) registers.push(reg);
+  }
+  return registers;
+}
+
+function discoverPublishedSequenceSlugs(repoRoot) {
+  const dir = path.resolve(repoRoot, 'src/content/sequences');
+  if (!existsSync(dir)) return [];
+  const slugs = [];
+  for (const file of readdirSync(dir)
+    .filter((f) => /\.json$/.test(f))
+    .sort()) {
+    const parsed = JSON.parse(readFileSync(path.join(dir, file), 'utf8'));
+    if (parsed.status === 'DRAFT') continue;
+    slugs.push(file.replace(/\.json$/, ''));
   }
   return slugs;
 }
@@ -36,13 +76,23 @@ async function probe(url, headers = {}) {
 
 async function main() {
   const baseUrl = parseArg('--url', 'https://jexos.io').replace(/\/$/, '');
-  const slugs = discoverPublishedMonographSlugs(process.cwd());
+  const monographs = discoverPublishedMonographs(process.cwd());
+  const slugs = monographs.map((m) => m.slug);
+  const dispatchRegisters = discoverPublishedDispatchRegisters(process.cwd());
+  const activeRegisterSlugs = [
+    ...new Set([...monographs.map((m) => m.register).filter(Boolean), ...dispatchRegisters]),
+  ]
+    .filter((reg) => ACTIVE_REGISTERS.has(reg))
+    .sort();
+  const sequenceSlugs = discoverPublishedSequenceSlugs(process.cwd());
   const errors = [];
 
   const isolatedRoutes = ['/curved-triangle/'];
   const htmlRoutes = [
     '/',
-    '/dossier',
+    '/sequences',
+    ...sequenceSlugs.map((s) => `/sequences/${s}`),
+    ...activeRegisterSlugs.map((r) => `/registers/${r}`),
     '/lab',
     ...slugs.map((s) => `/monographs/${s}`),
     ...isolatedRoutes,
@@ -73,7 +123,13 @@ async function main() {
   }
 
   // Verify OG cards with permitted preview unfurler UA
-  for (const ogRoute of ['/og/home.png', ...slugs.map((s) => `/og/monographs/${s}.png`)]) {
+  const ogRoutes = [
+    '/og/home.png',
+    '/og/sequences.png',
+    '/og/lab.png',
+    ...slugs.map((s) => `/og/monographs/${s}.png`),
+  ];
+  for (const ogRoute of ogRoutes) {
     const res = await fetch(`${baseUrl}${ogRoute}`, {
       headers: { 'User-Agent': 'Slackbot-LinkExpanding 1.0' },
       signal: AbortSignal.timeout(15_000),
@@ -89,7 +145,7 @@ async function main() {
     process.exit(1);
   }
   console.log(
-    `verify-live PASS (${htmlRoutes.length} routes + /rss.xml + ${slugs.length + 1} OG cards @ ${baseUrl})`
+    `verify-live PASS (${htmlRoutes.length} routes + /rss.xml + ${ogRoutes.length} OG cards @ ${baseUrl})`
   );
 }
 

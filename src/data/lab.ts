@@ -32,7 +32,7 @@ export const LAB_PROJECTS: LabProject[] = [
     summary:
       'Zero-tolerance static design and architecture auditor enforcing 12 deterministic contract rules across token packages, UI primitives, and templates.',
     metrics: ['12 RULES', '0 HEX LEAKS', 'CI BLOCKING'],
-    href: '/dossier',
+    href: '/registers/praxis',
   },
   {
     id: 'LAB-04',
@@ -65,6 +65,6 @@ export const LAB_PROJECTS: LabProject[] = [
     summary:
       'Sovereign three-region cloud identity consolidation replacing static service credentials with short-lived workload attestation across tenant boundaries.',
     metrics: ['3 REGIONS', '0 STATIC SECRETS'],
-    href: '/dossier',
+    href: '/registers/praxis',
   },
 ];

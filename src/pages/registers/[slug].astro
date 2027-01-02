@@ -1,0 +1,216 @@
+---
+import { render } from 'astro:content';
+import { DispatchEntry, SpecimenStrip, type CommandHeading } from '../../marrowstone/ui/index.js';
+import MonolithLayout from '../../layouts/MonolithLayout.astro';
+import {
+  entrySlug,
+  findMonographSequence,
+  formatIsoDate,
+  getActiveRegistersWithCounts,
+  getPublishedDispatches,
+  getPublishedMonographs,
+  getPublishedSequences,
+  resolveAllSequences,
+} from '../../lib/archive';
+
+export async function getStaticPaths() {
+  const [monographs, sequences, dispatches] = await Promise.all([
+    getPublishedMonographs(),
+    getPublishedSequences(),
+    getPublishedDispatches(),
+  ]);
+
+  const activeRegisters = getActiveRegistersWithCounts(monographs, dispatches);
+  const manifests = resolveAllSequences(sequences, monographs);
+
+  return activeRegisters.map((item) => ({
+    params: { slug: item.register.slug },
+    props: {
+      register: item.register,
+      activeRegisters,
+      monographs: monographs.filter((m) => m.data.register === item.register.slug),
+      dispatches: dispatches.filter((d) => d.data.register === item.register.slug),
+      manifests,
+    },
+  }));
+}
+
+const { register, activeRegisters, monographs, dispatches, manifests } = Astro.props;
+
+const renderedDispatches = await Promise.all(
+  dispatches.map(async (entry) => {
+    const { Content } = await render(entry);
+    return {
+      entry,
+      Content,
+      isoDate: formatIsoDate(entry.data.pubDate),
+    };
+  })
+);
+
+const pageHeadings: CommandHeading[] = [
+  { id: 'register-overview', label: `${register.name} — ${register.label}`, level: 1 },
+  { id: 'register-monographs', label: `Monographs in ${register.name}`, level: 2 },
+  ...(renderedDispatches.length > 0
+    ? [{ id: 'register-dispatches', label: `Dispatches in ${register.name}`, level: 2 }]
+    : []),
+];
+---
+
+<MonolithLayout
+  title={`${register.name} — ${register.label}`}
+  description={register.gloss}
+  defaultSurface="daylight"
+  currentPath={`/registers/${register.slug}`}
+  headings={pageHeadings}
+  ogType="website"
+  ogImage="/og/home.png"
+  ogImageAlt={`${register.code} // ${register.name} — ${register.label}`}
+>
+  <div class="ms-grid">
+    <div class="ms-span-12">
+      <SpecimenStrip
+        items={[
+          { label: 'REGISTER', value: register.name, tone: register.tone },
+          { label: 'CODE', value: register.code },
+          { label: 'MONOGRAPHS', value: String(monographs.length).padStart(2, '0') },
+          { label: 'DISPATCHES', value: String(dispatches.length).padStart(2, '0') },
+        ]}
+      />
+    </div>
+
+    <header class="ms-span-8 ms-cell" aria-labelledby="register-overview">
+      <div class="ms-section-kicker" data-tone={register.tone === 'signal' ? 'signal' : undefined}>
+        <a href="/">← ARCHIVE</a> // {register.code} // REGISTER
+      </div>
+      <h1 id="register-overview" class="ms-h1">
+        {register.name} — {register.label}
+      </h1>
+      <p class="ms-lead">{register.gloss}</p>
+    </header>
+
+    <aside class="ms-span-4 ms-cell ms-cell-right" aria-label="Active registers">
+      <div class="ms-rail-section">
+        <div class="ms-section-kicker" data-tone="signal">
+          ACTIVE REGISTERS
+        </div>
+        <ol class="ms-monograph-toc">
+          {activeRegisters.map((item) => (
+            <li>
+              <a
+                href={`/registers/${item.register.slug}`}
+                aria-current={item.register.slug === register.slug ? 'page' : undefined}
+                data-current={item.register.slug === register.slug ? 'true' : undefined}
+              >
+                {item.register.code} // {item.register.name} — {item.register.label} (
+                {String(item.totalCount).padStart(2, '0')})
+              </a>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </aside>
+
+    <div class="ms-span-12 ms-section-bar">
+      <span>
+        SECTION 01 // <strong>MONOGRAPHS IN {register.name}</strong>
+      </span>
+      <span>{monographs.length} PUBLISHED SPECIMENS · CHRONOLOGICAL</span>
+    </div>
+
+    <section class="ms-span-12 ms-cell-flush" aria-labelledby="register-monographs">
+      <h2 id="register-monographs" class="ms-sr-only">
+        Monographs in {register.name}
+      </h2>
+
+      {monographs.length === 0 ? (
+        <div class="ms-empty-plate">
+          <p class="ms-archive-subtitle">
+            No monographs have been released under {register.name} yet.
+          </p>
+        </div>
+      ) : (
+        <div class="ms-archive-list">
+          {monographs.map((entry) => {
+            const slug = entrySlug(entry);
+            const isoDate = formatIsoDate(entry.data.pubDate);
+            const seqMatch = findMonographSequence(entry, manifests);
+            return (
+              <article class="ms-archive-item">
+                <div class="ms-archive-meta">
+                  <span class="ms-archive-code">{entry.data.idCode}</span>
+                  <time datetime={isoDate}>{isoDate}</time>
+                  <span>{entry.data.readTime}</span>
+                  <span
+                    class="ms-badge"
+                    data-tone={entry.data.status === 'PUBLISHED' ? 'organic' : 'signal'}
+                  >
+                    {entry.data.status}
+                  </span>
+                </div>
+
+                <div class="ms-archive-main">
+                  {seqMatch && (
+                    <div class="ms-archive-badges">
+                      <a
+                        class="ms-badge ms-badge-link"
+                        href={`/sequences/${seqMatch.manifest.slug}`}
+                      >
+                        {seqMatch.manifest.entry.data.idCode} · {seqMatch.slot.label}
+                      </a>
+                    </div>
+                  )}
+                  <h3 class="ms-archive-title">
+                    <a href={`/monographs/${slug}`}>{entry.data.title}</a>
+                  </h3>
+                  <p class="ms-archive-subtitle">{entry.data.subtitle}</p>
+                  <ul class="ms-tag-list" aria-label={`${entry.data.idCode} tags`}>
+                    {entry.data.tags.map((tag) => (
+                      <li class="ms-tag-chip">{tag}</li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div class="ms-archive-cta">
+                  <a class="ms-btn ms-hero-link-btn" href={`/monographs/${slug}`}>
+                    OPEN SPECIMEN →
+                  </a>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      )}
+    </section>
+
+    {renderedDispatches.length > 0 && (
+      <>
+        <div class="ms-span-12 ms-section-bar">
+          <span>
+            SECTION 02 // <strong>DISPATCHES IN {register.name}</strong>
+          </span>
+          <span>{renderedDispatches.length} FIELD LOGS</span>
+        </div>
+
+        <section class="ms-span-12 ms-cell" aria-labelledby="register-dispatches">
+          <h2 id="register-dispatches" class="ms-sr-only">
+            Dispatches in {register.name}
+          </h2>
+          <div class="ms-dispatch-list">
+            {renderedDispatches.map(({ entry, Content, isoDate }) => (
+              <DispatchEntry
+                id={entry.data.idCode}
+                date={isoDate}
+                tags={entry.data.tags}
+                title={entry.data.title}
+                href={entry.data.href}
+              >
+                <Content />
+              </DispatchEntry>
+            ))}
+          </div>
+        </section>
+      </>
+    )}
+  </div>
+</MonolithLayout>

@@ -8,87 +8,81 @@ import {
   type SpineNavItem,
   type SurfaceMode,
 } from '../marrowstone/ui/index.js';
+import type { SerializableRouteAction } from '../lib/archive';
 import GnomonMark from './GnomonMark';
 
 export interface SiteChromeProps {
   currentPath: string;
   defaultSurface?: SurfaceMode;
   headings?: CommandHeading[];
+  routeActions?: SerializableRouteAction[];
 }
 
+const FALLBACK_ROUTE_ACTIONS: SerializableRouteAction[] = [
+  {
+    id: 'route-archive',
+    label: '01 / Archive & Dispatches',
+    category: 'ROUTE',
+    description: '/',
+    href: '/',
+    keywords: ['home', 'archive', 'index', 'monographs', 'dispatches'],
+  },
+  {
+    id: 'route-sequences',
+    label: '02 / Conceptual Sequences',
+    category: 'ROUTE',
+    description: '/sequences',
+    href: '/sequences',
+    keywords: ['sequences', 'series', 'arcs', 'manifest'],
+  },
+  {
+    id: 'route-lab',
+    label: '03 / Systems & Code Lab',
+    category: 'ROUTE',
+    description: '/lab',
+    href: '/lab',
+    keywords: ['lab', 'projects', 'table', 'architecture', 'subterranean'],
+  },
+  {
+    id: 'route-rss',
+    label: 'RSS // Monographs Syndication Feed',
+    category: 'ROUTE',
+    description: '/rss.xml',
+    href: '/rss.xml',
+    keywords: ['rss', 'feed', 'xml', 'subscribe'],
+  },
+];
+
 function resolveActiveNavId(currentPath: string): string {
-  if (currentPath.startsWith('/dossier')) return 'dossier';
+  if (currentPath.startsWith('/sequences')) return 'sequences';
   if (currentPath.startsWith('/lab')) return 'lab';
-  return 'monographs';
+  return 'archive';
 }
 
 export function SiteChrome({
   currentPath,
   defaultSurface = 'daylight',
   headings = [],
+  routeActions,
 }: SiteChromeProps) {
   const { surface, setSurface, toggleSurface } = useSurface(defaultSurface);
   const [paletteOpen, setPaletteOpen] = useState(false);
 
   const navItems = useMemo<SpineNavItem[]>(
     () => [
-      { id: 'monographs', label: '01 / MONOGRAPHS', href: '/' },
-      { id: 'dossier', label: '02 / DOSSIER', href: '/dossier' },
+      { id: 'archive', label: '01 / ARCHIVE', href: '/' },
+      { id: 'sequences', label: '02 / SEQUENCES', href: '/sequences' },
       { id: 'lab', label: '03 / LAB', href: '/lab' },
     ],
     []
   );
 
-  const actions = useMemo<CommandAction[]>(
-    () => [
-      {
-        id: 'route-home',
-        label: '01 / Monograph Archive & Dispatches',
-        category: 'ROUTE',
-        description: '/',
-        href: '/',
-        keywords: ['home', 'archive', 'index', 'monographs', 'dispatches'],
-      },
-      {
-        id: 'route-mono-001',
-        label: 'MONO-001 // Deterministic Containment for Probabilistic Systems',
-        category: 'ROUTE',
-        description: '/monographs/deterministic-containment',
-        href: '/monographs/deterministic-containment',
-        keywords: ['monograph', 'containment', 'specimen', 'cantilever', 'opa'],
-      },
-      {
-        id: 'route-mono-002',
-        label: 'MONO-002 // Entropic Context Decay in Long-Horizon Agent Loops',
-        category: 'ROUTE',
-        description: '/monographs/entropic-context-decay',
-        href: '/monographs/entropic-context-decay',
-        keywords: ['monograph', 'entropy', 'context', 'decay', 'compaction'],
-      },
-      {
-        id: 'route-dossier',
-        label: '02 / Public Dossier & Career Ledger',
-        category: 'ROUTE',
-        description: '/dossier',
-        href: '/dossier',
-        keywords: ['dossier', 'cv', 'ledger', 'resume', 'print'],
-      },
-      {
-        id: 'route-lab',
-        label: '03 / Systems & Code Lab',
-        category: 'ROUTE',
-        description: '/lab',
-        href: '/lab',
-        keywords: ['lab', 'projects', 'table', 'architecture', 'subterranean'],
-      },
-      {
-        id: 'route-rss',
-        label: 'RSS // Monographs Syndication Feed',
-        category: 'ROUTE',
-        description: '/rss.xml',
-        href: '/rss.xml',
-        keywords: ['rss', 'feed', 'xml', 'subscribe'],
-      },
+  const actions = useMemo<CommandAction[]>(() => {
+    const resolvedRoutes: CommandAction[] =
+      routeActions && routeActions.length > 0 ? routeActions : FALLBACK_ROUTE_ACTIONS;
+
+    return [
+      ...resolvedRoutes,
       {
         id: 'surface-toggle',
         label:
@@ -130,9 +124,8 @@ export function SiteChrome({
           }
         },
       },
-    ],
-    [setSurface, surface, toggleSurface]
-  );
+    ];
+  }, [routeActions, setSurface, surface, toggleSurface]);
 
   return (
     <>

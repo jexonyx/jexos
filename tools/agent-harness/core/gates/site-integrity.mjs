@@ -150,7 +150,8 @@ export function verifySiteIntegrity(repoRoot) {
     }
   }
 
-  // 3. Monographs: unique idCode, OG card existence, SpecimenChamber fallback note, RSS draft check
+  // 3. Monographs: unique idCode, canonical register, OG card existence, SpecimenChamber fallback note, RSS draft check
+  const validRegisters = new Set(['praxis', 'logos', 'ethos', 'morphe', 'topos', 'mythos']);
   const monoDir = path.resolve(repoRoot, 'src/content/monographs');
   const seenIdCodes = new Set();
   const draftSlugs = [];
@@ -174,6 +175,12 @@ export function verifySiteIntegrity(repoRoot) {
         errors.push(`monograph.idCode: duplicate idCode "${idCode}" in ${f}`);
       }
       seenIdCodes.add(idCode);
+
+      if (!fm.register || !validRegisters.has(fm.register)) {
+        errors.push(
+          `monograph.register: ${f} has invalid or missing register "${fm.register ?? ''}"`
+        );
+      }
 
       if (
         raw.includes('<SpecimenChamber') &&
@@ -202,7 +209,7 @@ export function verifySiteIntegrity(repoRoot) {
   for (const rel of [
     'public/og/default.png',
     'public/og/home.png',
-    'public/og/dossier.png',
+    'public/og/sequences.png',
     'public/og/lab.png',
     'public/favicon.svg',
     'public/favicon-light.svg',
