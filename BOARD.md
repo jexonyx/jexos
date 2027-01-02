@@ -2,22 +2,22 @@
 
 > Generated deterministically by `gnomon`. Do not hand-edit this branch. Updated: `2027-01-01T13:52:11.292Z`
 
-## Active Tasks (7)
+## Active Tasks (6)
 
 | ID | Status | Pri | Type | Surface | Title | DW Proofs | Dependencies |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | GNM-015 | ready | P1 | monograph | editorial | Archive bootstrap content and launch SEQ-01 with MONO-001 (The Medium Fallacy) | 0/6 | blocks:GNM-014 |
-| GNM-006 | in_review | P2 | harness | harness | Isolate gnomon implementation sessions into dedicated git worktrees | 3/3 | — |
 | GNM-016 | ready | P2 | monograph | editorial | Publish MONO-002 (SEQ-01 Part II: Signal Abstraction and the Epistemic Router) | 0/6 | blocks:GNM-015 |
 | GNM-017 | ready | P2 | artifact | specimen | Build interactive EpistemicBoundaryChamber specimen with archival SVG plate | 0/5 | blocks:GNM-015 |
 | GNM-018 | ready | P2 | monograph | editorial | Publish MONO-003 (SEQ-01 Part III: The Prior as a Leak Specification) | 0/6 | blocks:GNM-016, blocks:GNM-017 |
 | GNM-019 | ready | P2 | monograph | editorial | Publish MONO-004 (SEQ-01 Part IV: The M-Open Wall) and complete SEQ-01 | 0/6 | blocks:GNM-018 |
 | GNM-007 | ready | P3 | harness | harness | Rename jexos-* workflow skills to gnomon-* prefix | 0/6 | blocks:GNM-006 |
 
-## Recently Closed (12)
+## Recently Closed (13)
 
 | ID | Status | Pri | Type | Surface | Title | DW Proofs | Dependencies |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| GNM-006 | done | P2 | harness | harness | Isolate gnomon implementation sessions into dedicated git worktrees | 3/3 | — |
 | GNM-014 | done | P1 | ui | marrowstone-ui | Refactor site architecture to Register x Sequence archival model and remove /dossier | 6/6 | — |
 | GNM-013 | canceled | P2 | monograph | editorial | Publish MONO-004 (SEQ-01 Part IV: The M-Open Wall) and complete SEQ-01 | 0/6 | blocks:GNM-012 |
 | GNM-012 | canceled | P2 | monograph | editorial | Publish MONO-003 (SEQ-01 Part III: The Prior as a Leak Specification) | 0/6 | blocks:GNM-010, blocks:GNM-011 |

@@ -3,7 +3,7 @@
   "id": "GNM-006",
   "title": "Isolate gnomon implementation sessions into dedicated git worktrees",
   "type": "harness",
-  "status": "in_review",
+  "status": "done",
   "surface": "harness",
   "priority": 2,
   "scope": [
@@ -75,9 +75,18 @@
       "actor": "cli"
     }
   ],
-  "deployEvidence": [],
+  "deployEvidence": [
+    {
+      "sha": "79add41369c02e66c375de93fa1a834e941ff4c6",
+      "directive": "closes",
+      "runUrl": "https://github.com/jexonyx/jexos/actions/runs/53240737001",
+      "liveOk": false,
+      "summary": "Deployed prebuilt assets to https://jexos.io (awaiting local verify:live)",
+      "at": "2027-01-02T03:15:51.078Z"
+    }
+  ],
   "createdAt": "2027-01-01T12:28:16.962Z",
-  "updatedAt": "2027-01-02T03:12:18.527Z",
+  "updatedAt": "2027-01-02T03:15:51.078Z",
   "history": [
     {
       "at": "2027-01-01T12:28:16.962Z",
@@ -122,6 +131,20 @@
       "from": "in_progress",
       "to": "in_review",
       "actor": "cli"
+    },
+    {
+      "at": "2027-01-02T03:15:51.078Z",
+      "op": "record-deploy",
+      "note": "closes @ 79add413: Deployed prebuilt assets to https://jexos.io (awaiting local verify:live)",
+      "actor": "release-ci"
+    },
+    {
+      "at": "2027-01-02T03:15:51.078Z",
+      "op": "transition",
+      "from": "in_review",
+      "to": "done",
+      "actor": "release-ci",
+      "note": "Auto-closed on merge deploy"
     }
   ],
   "review": {
