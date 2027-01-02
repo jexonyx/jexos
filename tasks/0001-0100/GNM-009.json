@@ -3,7 +3,7 @@
   "id": "GNM-009",
   "title": "Archive bootstrap content and launch SEQ-01 with MONO-001 (The Medium Fallacy)",
   "type": "monograph",
-  "status": "ready",
+  "status": "canceled",
   "surface": "editorial",
   "priority": 1,
   "scope": [
@@ -99,7 +99,7 @@
   "proofs": [],
   "deployEvidence": [],
   "createdAt": "2027-01-01T13:51:34.336Z",
-  "updatedAt": "2027-01-01T13:51:42.932Z",
+  "updatedAt": "2027-01-02T02:48:19.883Z",
   "history": [
     {
       "at": "2027-01-01T13:51:34.336Z",
@@ -111,6 +111,13 @@
       "at": "2027-01-01T13:51:42.932Z",
       "op": "link",
       "note": "GNM-008 blocks GNM-009: New Register x Sequence schema and routes must land before archiving bootstrap content and launching SEQ-01",
+      "actor": "cli"
+    },
+    {
+      "at": "2027-01-02T02:48:19.883Z",
+      "op": "transition",
+      "from": "ready",
+      "to": "canceled",
       "actor": "cli"
     }
   ]
