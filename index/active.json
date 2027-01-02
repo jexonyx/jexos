@@ -34,26 +34,6 @@
     "updatedAt": "2027-01-01T12:29:04.878Z"
   },
   {
-    "id": "GNM-010",
-    "title": "Publish MONO-002 (SEQ-01 Part II: Signal Abstraction and the Epistemic Router)",
-    "type": "monograph",
-    "status": "ready",
-    "surface": "editorial",
-    "priority": 2,
-    "dependsOn": [
-      {
-        "id": "GNM-009",
-        "kind": "blocks",
-        "reason": "SEQ-01 manifest and clean genesis baseline must exist before publishing Part II"
-      }
-    ],
-    "preMergeCount": 4,
-    "postDeployCount": 1,
-    "bucket": "0001-0100",
-    "path": "tasks/0001-0100/GNM-010.json",
-    "updatedAt": "2027-01-01T13:51:43.896Z"
-  },
-  {
     "id": "GNM-011",
     "title": "Build interactive EpistemicBoundaryChamber specimen with archival SVG plate",
     "type": "artifact",

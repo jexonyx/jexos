@@ -3,7 +3,7 @@
   "id": "GNM-010",
   "title": "Publish MONO-002 (SEQ-01 Part II: Signal Abstraction and the Epistemic Router)",
   "type": "monograph",
-  "status": "ready",
+  "status": "canceled",
   "surface": "editorial",
   "priority": 2,
   "scope": [
@@ -79,7 +79,7 @@
   "proofs": [],
   "deployEvidence": [],
   "createdAt": "2027-01-01T13:51:35.083Z",
-  "updatedAt": "2027-01-01T13:51:43.896Z",
+  "updatedAt": "2027-01-02T02:48:21.040Z",
   "history": [
     {
       "at": "2027-01-01T13:51:35.083Z",
@@ -91,6 +91,13 @@
       "at": "2027-01-01T13:51:43.896Z",
       "op": "link",
       "note": "GNM-009 blocks GNM-010: SEQ-01 manifest and clean genesis baseline must exist before publishing Part II",
+      "actor": "cli"
+    },
+    {
+      "at": "2027-01-02T02:48:21.040Z",
+      "op": "transition",
+      "from": "ready",
+      "to": "canceled",
       "actor": "cli"
     }
   ]
