@@ -67,11 +67,17 @@
       "evidence": "pnpm harness:check exited 0 (~1637 always_on tokens, 7 skills, 3 subagents, 18/18 parity tests passing)",
       "at": "2027-01-02T03:09:03.646Z",
       "actor": "cli"
+    },
+    {
+      "dwId": "DW-3",
+      "evidence": "pnpm format:check, ms-audit (0 blockers/0 warnings), verify:integrity (0 errors), and gnomon verify (19 tasks, 0 errors) exited 0",
+      "at": "2027-01-02T03:09:04.419Z",
+      "actor": "cli"
     }
   ],
   "deployEvidence": [],
   "createdAt": "2027-01-01T12:28:16.962Z",
-  "updatedAt": "2027-01-02T03:09:03.646Z",
+  "updatedAt": "2027-01-02T03:09:04.419Z",
   "history": [
     {
       "at": "2027-01-01T12:28:16.962Z",
@@ -102,6 +108,12 @@
       "at": "2027-01-02T03:09:03.646Z",
       "op": "prove",
       "note": "DW-2: pnpm harness:check exited 0 (~1637 always_on tokens, 7 skills, 3 subagents, 18/18 parity tests passing)",
+      "actor": "cli"
+    },
+    {
+      "at": "2027-01-02T03:09:04.419Z",
+      "op": "prove",
+      "note": "DW-3: pnpm format:check, ms-audit (0 blockers/0 warnings), verify:integrity (0 errors), and gnomon verify (19 tasks, 0 errors) exited 0",
       "actor": "cli"
     }
   ],
