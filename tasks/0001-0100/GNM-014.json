@@ -3,7 +3,7 @@
   "id": "GNM-014",
   "title": "Refactor site architecture to Register x Sequence archival model and remove /dossier",
   "type": "ui",
-  "status": "in_progress",
+  "status": "in_review",
   "surface": "marrowstone-ui",
   "priority": 1,
   "scope": [
@@ -132,7 +132,7 @@
   ],
   "deployEvidence": [],
   "createdAt": "2027-01-01T13:52:06.675Z",
-  "updatedAt": "2027-01-02T03:02:07.685Z",
+  "updatedAt": "2027-01-02T03:05:04.302Z",
   "history": [
     {
       "at": "2027-01-01T13:52:06.675Z",
@@ -191,6 +191,13 @@
       "at": "2027-01-02T03:02:07.685Z",
       "op": "prove",
       "note": "DW-5: editorial-red-pen subagent returned APPROVED across Register labels/glosses, migrated MDX dispatches, and site/RSS/OG microcopy",
+      "actor": "cli"
+    },
+    {
+      "at": "2027-01-02T03:05:04.302Z",
+      "op": "transition",
+      "from": "in_progress",
+      "to": "in_review",
       "actor": "cli"
     }
   ],
