@@ -116,11 +116,17 @@
       "evidence": "pnpm verify:visual passed 22/22 Playwright parity tests across /, /sequences, /registers/praxis, /lab, monographs, dynamic Cmd+K, Register filters, @media print, /rss.xml, and /curved-triangle/ isolation",
       "at": "2027-01-02T03:02:06.127Z",
       "actor": "cli"
+    },
+    {
+      "dwId": "DW-4",
+      "evidence": "surface-critic subagent returned APPROVED after fixing .ms-seq-rail-muted contrast and [hidden] cascade rule in src/styles/site.css",
+      "at": "2027-01-02T03:02:06.904Z",
+      "actor": "cli"
     }
   ],
   "deployEvidence": [],
   "createdAt": "2027-01-01T13:52:06.675Z",
-  "updatedAt": "2027-01-02T03:02:06.127Z",
+  "updatedAt": "2027-01-02T03:02:06.904Z",
   "history": [
     {
       "at": "2027-01-01T13:52:06.675Z",
@@ -167,6 +173,12 @@
       "at": "2027-01-02T03:02:06.127Z",
       "op": "prove",
       "note": "DW-3: pnpm verify:visual passed 22/22 Playwright parity tests across /, /sequences, /registers/praxis, /lab, monographs, dynamic Cmd+K, Register filters, @media print, /rss.xml, and /curved-triangle/ isolation",
+      "actor": "cli"
+    },
+    {
+      "at": "2027-01-02T03:02:06.904Z",
+      "op": "prove",
+      "note": "DW-4: surface-critic subagent returned APPROVED after fixing .ms-seq-rail-muted contrast and [hidden] cascade rule in src/styles/site.css",
       "actor": "cli"
     }
   ],
