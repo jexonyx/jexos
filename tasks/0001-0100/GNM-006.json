@@ -55,10 +55,17 @@
       "when": "before_merge"
     }
   ],
-  "proofs": [],
+  "proofs": [
+    {
+      "dwId": "DW-1",
+      "evidence": "node assertion exited 0: jexos-next/SKILL.md and shards 01/05 use git worktree add without git checkout -b; jexos-pr/SKILL.md documents git worktree remove",
+      "at": "2027-01-02T03:09:02.867Z",
+      "actor": "cli"
+    }
+  ],
   "deployEvidence": [],
   "createdAt": "2027-01-01T12:28:16.962Z",
-  "updatedAt": "2027-01-02T03:01:05.376Z",
+  "updatedAt": "2027-01-02T03:09:02.867Z",
   "history": [
     {
       "at": "2027-01-01T12:28:16.962Z",
@@ -77,6 +84,12 @@
       "op": "transition",
       "from": "ready",
       "to": "in_progress",
+      "actor": "cli"
+    },
+    {
+      "at": "2027-01-02T03:09:02.867Z",
+      "op": "prove",
+      "note": "DW-1: node assertion exited 0: jexos-next/SKILL.md and shards 01/05 use git worktree add without git checkout -b; jexos-pr/SKILL.md documents git worktree remove",
       "actor": "cli"
     }
   ],
