@@ -3,7 +3,7 @@
   "id": "GNM-006",
   "title": "Isolate gnomon implementation sessions into dedicated git worktrees",
   "type": "harness",
-  "status": "in_progress",
+  "status": "in_review",
   "surface": "harness",
   "priority": 2,
   "scope": [
@@ -77,7 +77,7 @@
   ],
   "deployEvidence": [],
   "createdAt": "2027-01-01T12:28:16.962Z",
-  "updatedAt": "2027-01-02T03:09:04.419Z",
+  "updatedAt": "2027-01-02T03:12:18.527Z",
   "history": [
     {
       "at": "2027-01-01T12:28:16.962Z",
@@ -114,6 +114,13 @@
       "at": "2027-01-02T03:09:04.419Z",
       "op": "prove",
       "note": "DW-3: pnpm format:check, ms-audit (0 blockers/0 warnings), verify:integrity (0 errors), and gnomon verify (19 tasks, 0 errors) exited 0",
+      "actor": "cli"
+    },
+    {
+      "at": "2027-01-02T03:12:18.527Z",
+      "op": "transition",
+      "from": "in_progress",
+      "to": "in_review",
       "actor": "cli"
     }
   ],
