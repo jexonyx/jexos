@@ -15,7 +15,7 @@ description: "Activate when planning GNM tasks, opening pull requests, publishin
 
 ## 2. Implementation & PR Session (`/jexos-next` -> `/jexos-pr`)
 
-1. Pick the top unblocked task (`pnpm gnomon next`), transition it (`pnpm gnomon transition GNM-NNN in_progress`), and branch `gnm-<n>/<kebab-slug>` from `origin/main`.
+1. Keep the primary checkout parked on `main`. Pick the top unblocked task (`pnpm gnomon next`), transition it (`pnpm gnomon transition GNM-NNN in_progress`), create an isolated sibling worktree (`git worktree add -b gnm-<n>/<kebab-slug> ../jexos-wt/gnm-<n> origin/main`), bootstrap dependencies (`pnpm install --frozen-lockfile`), and open/run the implementation session inside that worktree.
 2. Implement strictly within `scope`. Run `pnpm generate:brand` if published monographs, tokens, or brand SVGs changed.
 3. Run deterministic verification suite: `pnpm format:check`, `pnpm ms-audit`, `pnpm verify:integrity`, `pnpm typecheck`, `pnpm build`, `pnpm verify:visual`, `pnpm harness:check`.
 4. Run applicable semantic reviewers (`editorial-red-pen`, `surface-critic`).
@@ -28,3 +28,4 @@ description: "Activate when planning GNM tasks, opening pull requests, publishin
 - Once `PR Gate` passes, GitHub squash-merges into `main` and `.github/workflows/release.yml` deploys `jexos.io` and stamps `deployed` onto `gnomon-ledger` (`--live-ok false` for `Refs` tasks; `Closes` tasks auto-close to `done`).
 - The local background watcher automatically executes `pnpm verify:live --url https://jexos.io` from the local network once `release.yml` succeeds (waking the session immediately on any PR/release/live failure).
 - On `LIVE_VERIFIED`, sync the ledger (`pnpm gnomon sync --no-push`), record `after_deploy` `DW-n` proof (`pnpm gnomon prove`), transition `GNM-NNN` to `done`, and `pnpm gnomon sync`.
+- Once merged (and closed out for `Refs` tasks), return to the primary checkout on `main` and remove the task worktree (`git worktree remove ../jexos-wt/gnm-<n>`).

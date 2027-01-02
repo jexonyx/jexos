@@ -16,8 +16,8 @@ Ensure every pull request landing on `main` carries complete deterministic proof
 
 ## Pre-PR Verification Protocol
 
-1. **Confirm Branch & Task Context:**
-   Verify branch matches `gnm-<n>/<kebab-slug>` and inspect `pnpm gnomon show <GNM-NNN> --context`.
+1. **Confirm Worktree, Branch & Task Context:**
+   Verify the session is running inside the task's dedicated worktree (`../jexos-wt/gnm-NNN`) on a branch matching `gnm-<n>/<kebab-slug>` and inspect `pnpm gnomon show <GNM-NNN> --context`.
 2. **Regenerate Derived Assets (if needed):**
    If tokens, brand SVGs, or published monograph frontmatter changed, run `pnpm generate:brand`.
 3. **Run Full Deterministic Verification Suite:**
@@ -52,3 +52,9 @@ Ensure every pull request landing on `main` carries complete deterministic proof
    - Never run local `cf deploy`. Merging to `main` triggers `.github/workflows/release.yml`, which deploys `jexos.io` and stamps `deployed` onto `gnomon-ledger` (`--live-ok false` for `Refs` tasks).
    - Immediately launch the background watcher (`node tools/agent-harness/bin/gnomon-watch-release.mjs <pr-number>`) prompted by `pr-release-watch`. It polls PR CI/merge, waits for `release.yml`, and runs `pnpm verify:live --url https://jexos.io` locally.
    - When the watcher exits `0` (`LIVE_VERIFIED`), run `pnpm gnomon sync --no-push`, record the `after_deploy` `DW-n` proof (`pnpm gnomon prove`), transition `<GNM-NNN>` to `done`, and `pnpm gnomon sync`. If the watcher exits non-zero, diagnose and fix directly in this session.
+8. **Remove Finished Worktree:**
+   - Once the PR is merged (and after Phase B live verification completes for `Refs` tasks), switch back to the primary checkout (parked on `main`) and remove the task worktree:
+     ```bash
+     git worktree remove ../jexos-wt/gnm-NNN
+     git worktree prune
+     ```
