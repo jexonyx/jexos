@@ -122,11 +122,17 @@
       "evidence": "surface-critic subagent returned APPROVED after fixing .ms-seq-rail-muted contrast and [hidden] cascade rule in src/styles/site.css",
       "at": "2027-01-02T03:02:06.904Z",
       "actor": "cli"
+    },
+    {
+      "dwId": "DW-5",
+      "evidence": "editorial-red-pen subagent returned APPROVED across Register labels/glosses, migrated MDX dispatches, and site/RSS/OG microcopy",
+      "at": "2027-01-02T03:02:07.685Z",
+      "actor": "cli"
     }
   ],
   "deployEvidence": [],
   "createdAt": "2027-01-01T13:52:06.675Z",
-  "updatedAt": "2027-01-02T03:02:06.904Z",
+  "updatedAt": "2027-01-02T03:02:07.685Z",
   "history": [
     {
       "at": "2027-01-01T13:52:06.675Z",
@@ -179,6 +185,12 @@
       "at": "2027-01-02T03:02:06.904Z",
       "op": "prove",
       "note": "DW-4: surface-critic subagent returned APPROVED after fixing .ms-seq-rail-muted contrast and [hidden] cascade rule in src/styles/site.css",
+      "actor": "cli"
+    },
+    {
+      "at": "2027-01-02T03:02:07.685Z",
+      "op": "prove",
+      "note": "DW-5: editorial-red-pen subagent returned APPROVED across Register labels/glosses, migrated MDX dispatches, and site/RSS/OG microcopy",
       "actor": "cli"
     }
   ],
