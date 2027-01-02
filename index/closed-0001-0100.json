@@ -88,5 +88,14 @@
     "surface": "editorial",
     "closedAt": "2027-01-02T02:48:23.533Z",
     "path": "tasks/0001-0100/GNM-012.json"
+  },
+  {
+    "id": "GNM-013",
+    "title": "Publish MONO-004 (SEQ-01 Part IV: The M-Open Wall) and complete SEQ-01",
+    "type": "monograph",
+    "status": "canceled",
+    "surface": "editorial",
+    "closedAt": "2027-01-02T02:48:24.617Z",
+    "path": "tasks/0001-0100/GNM-013.json"
   }
 ]

@@ -3,7 +3,7 @@
   "id": "GNM-013",
   "title": "Publish MONO-004 (SEQ-01 Part IV: The M-Open Wall) and complete SEQ-01",
   "type": "monograph",
-  "status": "ready",
+  "status": "canceled",
   "surface": "editorial",
   "priority": 2,
   "scope": [
@@ -87,7 +87,7 @@
   "proofs": [],
   "deployEvidence": [],
   "createdAt": "2027-01-01T13:51:37.471Z",
-  "updatedAt": "2027-01-01T13:51:47.700Z",
+  "updatedAt": "2027-01-02T02:48:24.617Z",
   "history": [
     {
       "at": "2027-01-01T13:51:37.471Z",
@@ -99,6 +99,13 @@
       "at": "2027-01-01T13:51:47.700Z",
       "op": "link",
       "note": "GNM-012 blocks GNM-013: Part III must precede Part IV to complete SEQ-01",
+      "actor": "cli"
+    },
+    {
+      "at": "2027-01-02T02:48:24.617Z",
+      "op": "transition",
+      "from": "ready",
+      "to": "canceled",
       "actor": "cli"
     }
   ]
