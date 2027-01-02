@@ -3,7 +3,7 @@
   "id": "GNM-011",
   "title": "Build interactive EpistemicBoundaryChamber specimen with archival SVG plate",
   "type": "artifact",
-  "status": "ready",
+  "status": "canceled",
   "surface": "specimen",
   "priority": 2,
   "scope": [
@@ -80,7 +80,7 @@
   "proofs": [],
   "deployEvidence": [],
   "createdAt": "2027-01-01T13:51:35.869Z",
-  "updatedAt": "2027-01-01T13:51:44.838Z",
+  "updatedAt": "2027-01-02T02:48:22.361Z",
   "history": [
     {
       "at": "2027-01-01T13:51:35.869Z",
@@ -92,6 +92,13 @@
       "at": "2027-01-01T13:51:44.838Z",
       "op": "link",
       "note": "GNM-009 blocks GNM-011: Clean /lab deck and archive baseline must exist before mounting EpistemicBoundaryChamber",
+      "actor": "cli"
+    },
+    {
+      "at": "2027-01-02T02:48:22.361Z",
+      "op": "transition",
+      "from": "ready",
+      "to": "canceled",
       "actor": "cli"
     }
   ]

@@ -34,26 +34,6 @@
     "updatedAt": "2027-01-01T12:29:04.878Z"
   },
   {
-    "id": "GNM-011",
-    "title": "Build interactive EpistemicBoundaryChamber specimen with archival SVG plate",
-    "type": "artifact",
-    "status": "ready",
-    "surface": "specimen",
-    "priority": 2,
-    "dependsOn": [
-      {
-        "id": "GNM-009",
-        "kind": "blocks",
-        "reason": "Clean /lab deck and archive baseline must exist before mounting EpistemicBoundaryChamber"
-      }
-    ],
-    "preMergeCount": 4,
-    "postDeployCount": 1,
-    "bucket": "0001-0100",
-    "path": "tasks/0001-0100/GNM-011.json",
-    "updatedAt": "2027-01-01T13:51:44.838Z"
-  },
-  {
     "id": "GNM-012",
     "title": "Publish MONO-003 (SEQ-01 Part III: The Prior as a Leak Specification)",
     "type": "monograph",
