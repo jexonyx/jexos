@@ -295,6 +295,97 @@ describe('4. Contribution, Blast-Radius, Ledger Guard & Marrowstone Gates', () =
     );
   });
 
+  it('enforces lineage rules for git worktree add branches and -C worktree commits', () => {
+    const mk = (cmd) => ({
+      tool: { kind: 'shell', command: cmd },
+      cwd: REPO_ROOT,
+      projectDir: REPO_ROOT,
+    });
+    assert.equal(
+      evaluateLineageGate(
+        mk('git worktree add -b gnm-006/worktree-isolation ../jexos-wt/gnm-006 origin/main'),
+        () => 'main'
+      ).decision,
+      'allow'
+    );
+    assert.equal(
+      evaluateLineageGate(
+        mk('git worktree add -B gnm-006/worktree-isolation ../jexos-wt/gnm-006 origin/main'),
+        () => 'main'
+      ).decision,
+      'allow'
+    );
+    assert.equal(
+      evaluateLineageGate(
+        mk('git worktree add -b worktree-scratch ../jexos-wt/scratch origin/main'),
+        () => 'main'
+      ).decision,
+      'allow'
+    );
+    assert.equal(
+      evaluateLineageGate(
+        mk('git worktree add -b GNM-006-bad ../jexos-wt/gnm-006 origin/main'),
+        () => 'main'
+      ).decision,
+      'deny'
+    );
+    assert.equal(
+      evaluateLineageGate(
+        mk('git worktree add -b gnm-6/short ../jexos-wt/gnm-006 origin/main'),
+        () => 'main'
+      ).decision,
+      'deny'
+    );
+    const seenCwds = [];
+    assert.equal(
+      evaluateLineageGate(
+        mk('git -C ../jexos-wt/gnm-006 commit -m "GNM-006: isolated commit"'),
+        (cwd) => {
+          seenCwds.push(cwd);
+          return 'gnm-006/worktree-isolation';
+        }
+      ).decision,
+      'allow'
+    );
+    assert.deepEqual(seenCwds, ['../jexos-wt/gnm-006']);
+    assert.equal(
+      evaluateLineageGate(
+        mk('git -C ../jexos-wt/gnm-006 commit -m "GNM-006: accidental main"'),
+        () => 'main'
+      ).decision,
+      'deny'
+    );
+  });
+
+  it('documents worktree isolation and cleanup consistently across skills and compiled shards', () => {
+    for (const rel of [
+      '.claude/skills/jexos-next/SKILL.md',
+      'tools/agent-harness/shards/01-gnomon-lifecycle.md',
+      'tools/agent-harness/shards/05-publishing-release.md',
+      'CLAUDE.md',
+      'GEMINI.md',
+      '.agents/rules/publishing-release.md',
+    ]) {
+      const content = readFileSync(path.resolve(REPO_ROOT, rel), 'utf8');
+      assert.match(content, /git worktree add/, `${rel} must instruct git worktree add`);
+      assert.doesNotMatch(content, /git checkout -b/, `${rel} must not instruct git checkout -b`);
+      assert.match(
+        content,
+        /pnpm (?:--dir \S+ )?install --frozen-lockfile/,
+        `${rel} must document frozen-lockfile dependency bootstrap`
+      );
+    }
+    const prSkill = readFileSync(
+      path.resolve(REPO_ROOT, '.claude/skills/jexos-pr/SKILL.md'),
+      'utf8'
+    );
+    assert.match(
+      prSkill,
+      /git worktree remove/,
+      'jexos-pr/SKILL.md must document worktree removal'
+    );
+  });
+
   it('enforces GNM-NNN commit messages and blocks --no-verify', () => {
     const mk = (cmd) => ({ tool: { kind: 'shell', command: cmd } });
     assert.equal(
