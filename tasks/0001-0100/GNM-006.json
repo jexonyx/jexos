@@ -61,11 +61,17 @@
       "evidence": "node assertion exited 0: jexos-next/SKILL.md and shards 01/05 use git worktree add without git checkout -b; jexos-pr/SKILL.md documents git worktree remove",
       "at": "2027-01-02T03:09:02.867Z",
       "actor": "cli"
+    },
+    {
+      "dwId": "DW-2",
+      "evidence": "pnpm harness:check exited 0 (~1637 always_on tokens, 7 skills, 3 subagents, 18/18 parity tests passing)",
+      "at": "2027-01-02T03:09:03.646Z",
+      "actor": "cli"
     }
   ],
   "deployEvidence": [],
   "createdAt": "2027-01-01T12:28:16.962Z",
-  "updatedAt": "2027-01-02T03:09:02.867Z",
+  "updatedAt": "2027-01-02T03:09:03.646Z",
   "history": [
     {
       "at": "2027-01-01T12:28:16.962Z",
@@ -90,6 +96,12 @@
       "at": "2027-01-02T03:09:02.867Z",
       "op": "prove",
       "note": "DW-1: node assertion exited 0: jexos-next/SKILL.md and shards 01/05 use git worktree add without git checkout -b; jexos-pr/SKILL.md documents git worktree remove",
+      "actor": "cli"
+    },
+    {
+      "at": "2027-01-02T03:09:03.646Z",
+      "op": "prove",
+      "note": "DW-2: pnpm harness:check exited 0 (~1637 always_on tokens, 7 skills, 3 subagents, 18/18 parity tests passing)",
       "actor": "cli"
     }
   ],
